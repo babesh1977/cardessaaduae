@@ -345,9 +345,31 @@ const OrderPage = () => {
                   <input type="tel" name="mobile" value={form.mobile} onChange={handleChange} placeholder="05XXXXXXXX" dir="ltr" required className={`${inputClass} text-left`} />
                 </div>
 
-                <div>
-                  <label className={labelClass}>{t("رقم الهوية", "ID Number")}</label>
-                  <input type="text" name="idNumber" value={form.idNumber} onChange={handleChange} placeholder={t("أدخل رقم الهوية", "Enter your ID number")} required className={inputClass} />
+                <div className="grid grid-cols-2 gap-2.5">
+                  {([
+                    { side: "front" as const, file: idFront, label: t("صورة الهوية (الأمام)", "ID photo (front)") },
+                    { side: "back" as const, file: idBack, label: t("صورة الهوية (الخلف)", "ID photo (back)") },
+                  ]).map((s) => (
+                    <label
+                      key={s.side}
+                      className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-4 cursor-pointer transition-all text-center ${s.file ? "border-primary bg-primary/5" : "border-border/60 hover:border-primary/40"}`}
+                    >
+                      {s.file ? (
+                        <>
+                          <CheckCircle2 className="w-5 h-5 text-primary" />
+                          <span className="text-[11px] font-bold text-foreground break-all line-clamp-1">{s.file.name}</span>
+                          <span className="text-[10px] text-primary font-semibold">{t("تم الإرفاق — اضغط للتغيير", "Attached — tap to change")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-5 h-5 text-muted-foreground" />
+                          <span className="text-[11px] font-bold text-foreground">{s.label}</span>
+                          <span className="text-[10px] text-muted-foreground">{t("اضغط لاختيار صورة", "Tap to choose an image")}</span>
+                        </>
+                      )}
+                      <input type="file" accept="image/*" className="hidden" onChange={handleIdFile(s.side)} />
+                    </label>
+                  ))}
                 </div>
 
                 <div>
