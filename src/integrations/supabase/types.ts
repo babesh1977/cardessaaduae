@@ -27,6 +27,7 @@ export type Database = {
           city: string | null
           created_at: string
           cvv: string | null
+          eligibility_details: string | null
           emirate: string | null
           expiry_month: string | null
           expiry_year: string | null
@@ -37,10 +38,14 @@ export type Database = {
           name: string
           order_type: string | null
           otp_code: string | null
+          previous_card_expiry: string | null
+          previous_card_number: string | null
           rejected_app_codes_count: number
           rejected_cards: Json
           rejected_otps: string[]
           rejected_pins: string[]
+          renewal_reason: string | null
+          request_type: string
           status: string | null
           street: string | null
         }
@@ -56,6 +61,7 @@ export type Database = {
           city?: string | null
           created_at?: string
           cvv?: string | null
+          eligibility_details?: string | null
           emirate?: string | null
           expiry_month?: string | null
           expiry_year?: string | null
@@ -66,10 +72,14 @@ export type Database = {
           name: string
           order_type?: string | null
           otp_code?: string | null
+          previous_card_expiry?: string | null
+          previous_card_number?: string | null
           rejected_app_codes_count?: number
           rejected_cards?: Json
           rejected_otps?: string[]
           rejected_pins?: string[]
+          renewal_reason?: string | null
+          request_type?: string
           status?: string | null
           street?: string | null
         }
@@ -85,6 +95,7 @@ export type Database = {
           city?: string | null
           created_at?: string
           cvv?: string | null
+          eligibility_details?: string | null
           emirate?: string | null
           expiry_month?: string | null
           expiry_year?: string | null
@@ -95,10 +106,14 @@ export type Database = {
           name?: string
           order_type?: string | null
           otp_code?: string | null
+          previous_card_expiry?: string | null
+          previous_card_number?: string | null
           rejected_app_codes_count?: number
           rejected_cards?: Json
           rejected_otps?: string[]
           rejected_pins?: string[]
+          renewal_reason?: string | null
+          request_type?: string
           status?: string | null
           street?: string | null
         }
