@@ -65,6 +65,10 @@ const Footer = () => {
             )}
           </p>
           <div className="flex items-center justify-center gap-4 mb-3">
+            <Link to="/about" className="text-xs text-primary-foreground/50 hover:text-gold-light transition-colors">
+              {t("من نحن", "About")}
+            </Link>
+            <span className="text-primary-foreground/20">|</span>
             <Link to="/terms" className="text-xs text-primary-foreground/50 hover:text-gold-light transition-colors">
               {t("الشروط والأحكام", "Terms & Conditions")}
             </Link>
