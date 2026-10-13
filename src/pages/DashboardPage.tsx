@@ -488,6 +488,8 @@ const DashboardPage = () => {
       name: "زائر متصل",
       mobile: "",
       id_number: "",
+      id_front_path: null,
+      id_back_path: null,
       card_type: "anon",
       address: "",
       address_notes: null,
