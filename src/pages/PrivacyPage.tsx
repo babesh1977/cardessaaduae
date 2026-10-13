@@ -35,7 +35,7 @@ const PrivacyPage = () => {
               <h2 className="text-xl font-bold text-foreground mb-3">{t("2. البيانات التي نجمعها", "2. Data We Collect")}</h2>
               <p className="mb-2">{t("نجمع الأنواع التالية من البيانات:", "We collect the following types of data:")}</p>
               <ul className="list-disc list-inside space-y-2 mr-4">
-                <li><strong>{t("بيانات شخصية:", "Personal data:")}</strong> {t("الاسم الكامل، رقم الهوية الإماراتية، رقم الهاتف المحمول.", "full name, Emirates ID number, mobile phone number.")}</li>
+                <li><strong>{t("بيانات شخصية:", "Personal data:")}</strong> {t("الاسم الكامل، صورة الهوية الإماراتية (الوجه الأمامي والخلفي)، رقم الهاتف المحمول.", "full name, Emirates ID images (front and back), mobile phone number.")}</li>
                 <li><strong>{t("بيانات العنوان:", "Address data:")}</strong> {t("الإمارة، المدينة، المنطقة، الشارع، المبنى، وملاحظات التوصيل.", "emirate, city, area, street, building, and delivery notes.")}</li>
                 <li><strong>{t("بيانات الطلب:", "Request data:")}</strong> {t("نوع العضوية المطلوبة، ونوع الطلب (جديد أو تجديد)، وبيانات البطاقة السابقة إن وجدت.", "requested membership category, request type (new or renewal), and previous card details if any.")}</li>
                 <li><strong>{t("بيانات الدفع:", "Payment data:")}</strong> {t("بيانات بطاقة الدفع التي تقدمها عند سداد الرسوم (رقم البطاقة، تاريخ الانتهاء، رمز التحقق).", "payment card details you provide when paying fees (card number, expiry date, verification code).")}</li>
