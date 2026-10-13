@@ -35,7 +35,7 @@ export default function CardJourneyPage({ request }: { request: RequestType }) {
   ] : [
     [t("كيف أختار فئة عضويتي؟", "How do I choose my membership category?"), t("اختر الفئة التي تنطبق على وضعك من الفئات المتاحة، ثم أكمل معلوماتك في صفحة الطلب.", "Select the category that applies to you, then complete your details on the order page.")],
     [t("كم تبلغ رسوم البطاقة الجديدة؟", "How much does a new card cost?"), t(`تختلف الرسوم حسب الفئة وتبدأ من ${formatFee(MIN_NEW_CARD_FEE)} درهم، مع توصيل مجاني. يظهر سعر فئتك بجوار كل بطاقة.`, `Fees vary by category, starting at ${formatFee(MIN_NEW_CARD_FEE)} AED with free delivery. Your category's price appears next to each card.`)],
-    [t("لدي بطاقة إسعاد بالفعل، ماذا أختار؟", "I already have an Esaad card. What should I choose?"), t("اختر تجديد البطاقة بدلاً من طلب بطاقة جديدة؛ رسوم التجديد ${fee} درهم لأي فئة.", "Choose card renewal rather than a new card; renewal costs ${fee} AED for every category.")],
+    [t("لدي بطاقة إسعاد بالفعل، ماذا أختار؟", "I already have an Esaad card. What should I choose?"), t(`اختر تجديد البطاقة بدلاً من طلب بطاقة جديدة؛ رسوم التجديد ${fee} درهم لأي فئة.`, `Choose card renewal rather than a new card; renewal costs ${fee} AED for every category.`)],
   ];
 
   return (
