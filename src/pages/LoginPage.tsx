@@ -7,7 +7,7 @@ import logo from "@/assets/esaad-logo-v4.png";
 /** Usernames map to an internal email address used by the auth system. */
 const toAuthEmail = (username: string) => {
   const u = username.trim().toLowerCase();
-  return u.includes("@") ? u : `${u}@esaad.local`;
+  return u.includes("@") ? u : `${u}@fazaa.local`;
 };
 
 const LoginPage = () => {
