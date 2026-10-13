@@ -76,7 +76,7 @@ export default function CreditCard3D({ cardNumber, cardName, expiryMonth, expiry
 
             {/* Card number */}
             <div className="relative z-10 my-auto">
-              <p className="text-white/90 text-lg tracking-[0.2em] font-mono text-center" dir="ltr">
+              <p className="text-white/90 text-base sm:text-lg tracking-[0.2em] font-mono text-center" dir="ltr">
                 {displayNumber}
               </p>
             </div>

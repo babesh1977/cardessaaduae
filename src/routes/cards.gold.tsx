@@ -3,8 +3,8 @@ import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
 const tier = getTierBySlug("gold")!;
-const title = "العضوية الذهبية - فزعة الإمارات";
-const description = "تفاصيل العضوية الذهبية: خصومات حتى 70% على التذاكر ومزايا موسّعة للأسر من 1 إلى 3 أبناء. البطاقة مجانية ورسوم التوصيل 5 درهم.";
+const title = "بطاقة فزعة لموظفي حكومة دبي - فزعة الإمارات";
+const description = "تفاصيل بطاقة فزعة لموظفي حكومة دبي: خصومات حتى 70% في آلاف المتاجر والمطاعم والفنادق. الإصدار 49.99 درهم والتجديد 4.99 درهم.";
 
 export const Route = createFileRoute("/cards/gold")({
   head: () => ({

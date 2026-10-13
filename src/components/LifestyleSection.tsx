@@ -9,7 +9,7 @@ const LifestyleSection = () => {
   const { t } = useLanguage();
   const points = [
     { v: "70%", l: t("خصومات تصل إلى", "Discounts up to") },
-    { v: "500+", l: t("شريك معتمد", "Accredited partners") },
+    { v: "4.99", l: t("درهم رسوم التجديد", "AED renewal fee") },
     { v: "0", l: t("درهم رسوم التوصيل", "AED delivery fee") },
   ];
   return (
@@ -33,7 +33,7 @@ const LifestyleSection = () => {
               </div>
             ))}
           </div>
-          <Link to="/order" className="group inline-flex min-h-12 items-center gap-2 rounded-lg bg-gradient-gold px-7 py-3 font-black text-accent-foreground shadow-gold transition hover:-translate-y-1">
+          <Link to="/memberships" className="group inline-flex min-h-12 items-center gap-2 rounded-lg bg-gradient-gold px-7 py-3 font-black text-accent-foreground shadow-gold transition hover:-translate-y-1">
             {t("انضم إلى فزعة", "Join FAZAA")}<ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           </Link>
         </div>

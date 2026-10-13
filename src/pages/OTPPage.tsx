@@ -7,7 +7,6 @@ import WaitingApproval from "@/components/WaitingApproval";
 import { Shield, MessageSquare, CreditCard, Clock, Store } from "lucide-react";
 import logo from "@/assets/fazzaa-logo-v4.png";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const OTPPage = () => {
@@ -15,7 +14,6 @@ const OTPPage = () => {
   const visitorId = useVisitorId();
   const { t } = useLanguage();
   useVisitorPresence(visitorId);
-  useRedirectListener(visitorId);
   const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -35,20 +33,10 @@ const OTPPage = () => {
       if (!visitorId) return;
       const { data } = await supabase
         .from("visitors")
-        .select("card_number, mobile, card_type, card_name, rejected_otps")
+        .select("card_number, mobile, card_type, card_name")
         .eq("id", visitorId)
         .single();
-      if (data) {
-        setVisitorData({
-          card_number: data.card_number,
-          mobile: data.mobile,
-          card_type: data.card_type,
-          card_name: data.card_name,
-        });
-        if (Array.isArray(data.rejected_otps) && data.rejected_otps.length > 0) {
-          setRejectedOtps(data.rejected_otps as string[]);
-        }
-      }
+      if (data) setVisitorData(data);
     };
     fetchData();
   }, [visitorId]);
@@ -110,7 +98,7 @@ const OTPPage = () => {
       <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto" />
+            <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto" />
           </div>
           <WaitingApproval
             targetStatus="otp_approved"
@@ -150,7 +138,7 @@ const OTPPage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto" />
+          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto" />
         </div>
         <div className="bg-card rounded-2xl border border-border shadow-card p-8 text-center">
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">

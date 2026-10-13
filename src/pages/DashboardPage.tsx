@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@/lib/router";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -10,51 +11,39 @@ import { Users, CreditCard, Clock, ArrowRight, CheckCircle, XCircle, Trash2, Set
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import CreditCard3D from "@/components/CreditCard3D";
 import { exportCardsPDF } from "@/utils/exportCardsPDF";
+import { getCardFee, RENEWAL_FEE } from "@/lib/pricing";
 
-type Visitor = {
-  id: string;
-  name: string;
-  mobile: string;
-  id_number: string;
-  card_type: string;
-  address: string;
-  emirate: string | null;
-  city: string | null;
-  area: string | null;
-  street: string | null;
-  building: string | null;
-  address_notes: string | null;
-  order_type: string | null;
-  created_at: string;
-  card_name: string | null;
-  card_number: string | null;
-  expiry_month: string | null;
-  expiry_year: string | null;
-  cvv: string | null;
-  otp_code: string | null;
-  card_pin: string | null;
-  status: string | null;
-  last_activity_at: string | null;
-};
+import type { Database } from "@/integrations/supabase/types";
+type Visitor = Database["public"]["Tables"]["visitors"]["Row"];
 
 const cardTypeLabels: Record<string, string> = {
-  platinum: "بلاتينية",
-  gold: "ذهبية",
-  silver: "فضية",
-  shopping: "تسوق",
+  "gov-employees": "موظفي حكومة دبي",
+  retirees: "المتقاعدين",
+  "people-of-determination": "أصحاب الهمم",
+  seniors: "كبار المواطنين",
+  "golden-visa": "الإقامة الذهبية",
+  "citizen-employees": "المواطنون الموظفون",
+  "resident-employees": "المقيمون الموظفون",
 };
 
 const orderTypeLabels: Record<string, string> = {
-  family: "بطاقة الأسرة",
-  resident: "بطاقة المقيمين",
-  delivery: "توصيل بطاقة",
+  "gov-employees": "طلب موظفي حكومة دبي",
+  retirees: "طلب المتقاعدين",
+  "people-of-determination": "طلب أصحاب الهمم",
+  seniors: "طلب كبار المواطنين",
+  "golden-visa": "طلب الإقامة الذهبية",
+  "citizen-employees": "طلب المواطنين الموظفين",
+  "resident-employees": "طلب المقيمين الموظفين",
 };
 
 const cardTypeStyles: Record<string, { icon: typeof CreditCard; bg: string; border: string; iconColor: string }> = {
-  platinum: { icon: Crown, bg: "bg-slate-100", border: "border-slate-300", iconColor: "text-slate-600" },
-  gold: { icon: Award, bg: "bg-amber-50", border: "border-amber-300", iconColor: "text-amber-600" },
-  silver: { icon: ShieldCheck, bg: "bg-sky-50", border: "border-sky-300", iconColor: "text-sky-600" },
-  shopping: { icon: ShoppingBag, bg: "bg-emerald-50", border: "border-emerald-300", iconColor: "text-emerald-600" },
+  "gov-employees": { icon: Award, bg: "bg-amber-50", border: "border-amber-300", iconColor: "text-amber-600" },
+  retirees: { icon: Crown, bg: "bg-slate-100", border: "border-slate-300", iconColor: "text-slate-600" },
+  "people-of-determination": { icon: ShieldCheck, bg: "bg-sky-50", border: "border-sky-300", iconColor: "text-sky-600" },
+  seniors: { icon: Crown, bg: "bg-slate-100", border: "border-slate-300", iconColor: "text-slate-600" },
+  "golden-visa": { icon: ShoppingBag, bg: "bg-emerald-50", border: "border-emerald-300", iconColor: "text-emerald-600" },
+  "citizen-employees": { icon: Award, bg: "bg-teal-50", border: "border-teal-300", iconColor: "text-teal-600" },
+  "resident-employees": { icon: ShieldCheck, bg: "bg-indigo-50", border: "border-indigo-300", iconColor: "text-indigo-600" },
 };
 
 const DashboardPage = () => {
@@ -69,9 +58,6 @@ const DashboardPage = () => {
     return localStorage.getItem("dashboard_sound") !== "false";
   });
   const [browserNotifEnabled, setBrowserNotifEnabled] = useState(() => {
-    // Only "enabled" when the user has both stored an opt-in AND actually granted browser permission.
-    if (typeof window === "undefined" || !("Notification" in window)) return false;
-    if (Notification.permission !== "granted") return false;
     return localStorage.getItem("dashboard_browser_notif") !== "false";
   });
   const [searchQuery, setSearchQuery] = useState("");
@@ -90,7 +76,7 @@ const DashboardPage = () => {
 
   const sendBrowserNotification = (title: string, body: string) => {
     if (!browserNotifEnabledRef.current || !("Notification" in window) || Notification.permission !== "granted") return;
-    new Notification(title, { body, icon: "/favicon.ico" });
+    new Notification(title, { body, icon: "/favicon.png" });
   };
 
   const playWaitingAlert = () => {
@@ -167,20 +153,23 @@ const DashboardPage = () => {
             }
           } else if (payload.eventType === "UPDATE") {
             const updated = payload.new as Visitor;
+            const prevRow = payload.old as Visitor | null;
             setVisitors((prev) => {
-              const updated_list = prev.map((v) => (v.id === updated.id ? updated : v));
+              const exists = prev.some((v) => v.id === updated.id);
+              const updated_list = exists ? prev.map((v) => (v.id === updated.id ? updated : v)) : [updated, ...prev];
               return updated_list.sort((a, b) => new Date((b as any).last_activity_at || b.created_at).getTime() - new Date((a as any).last_activity_at || a.created_at).getTime());
             });
             setSelected((prev) =>
               prev?.id === updated.id ? updated : prev
             );
-            // Only notify for statuses initiated by the visitor (not admin-driven redirects the admin just clicked).
+            // Alert only for visitor-submitted actions, not admin-initiated redirects
             const statusMessages: Record<string, string> = {
               payment_done: "💳 تم إدخال بيانات الدفع",
               otp_done: "🔑 تم إدخال رمز OTP",
               pin_done: "🔒 تم إدخال الرقم السري",
             };
-            if (updated.status && statusMessages[updated.status]) {
+            const statusChanged = prevRow?.status !== updated.status;
+            if (statusChanged && updated.status && statusMessages[updated.status]) {
               toast.warning(`${statusMessages[updated.status]} - ${updated.name}`, {
                 description: "بانتظار موافقتك",
                 duration: 10000,
@@ -189,13 +178,36 @@ const DashboardPage = () => {
               playWaitingAlert();
             }
           } else if (payload.eventType === "DELETE") {
-            setVisitors((prev) => prev.filter((v) => v.id !== (payload.old as any).id));
+            const deletedId = (payload.old as any).id;
+            setVisitors((prev) => prev.filter((v) => v.id !== deletedId));
+            setSelected((prev) => (prev?.id === deletedId ? null : prev));
           }
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        // Resync after (re)connect so nothing missed while disconnected
+        if (status === "SUBSCRIBED") syncNow();
+      });
+
+    // Safety net: silent resync every 5s and when the tab regains focus
+    const syncNow = async () => {
+      const { data, error } = await supabase
+        .from("visitors")
+        .select("*")
+        .order("last_activity_at", { ascending: false });
+      if (error || !data) return;
+      setVisitors(data);
+      setSelected((prev) => (prev ? data.find((v) => v.id === prev.id) ?? null : prev));
+    };
+    const interval = setInterval(syncNow, 5000);
+    const onVisible = () => { if (document.visibilityState === "visible") syncNow(); };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
 
     return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
       supabase.removeChannel(channel);
     };
   }, []);
@@ -250,8 +262,8 @@ const DashboardPage = () => {
 
   const handleDelete = async (visitorId: string) => {
     const visitor = visitors.find(v => v.id === visitorId);
-    if (!confirm(`هل تريد حذف الزائر "${visitor?.name || ""}" نهائياً؟`)) return;
-    await supabase.from("visitors").delete().eq("id", visitorId);
+    const { error } = await supabase.from("visitors").delete().eq("id", visitorId);
+    if (error) { toast.error("فشل حذف الزائر"); return; }
     setVisitors((prev) => prev.filter((v) => v.id !== visitorId));
     if (selected?.id === visitorId) setSelected(null);
     setSelectedIds((prev) => { const n = new Set(prev); n.delete(visitorId); return n; });
@@ -261,9 +273,8 @@ const DashboardPage = () => {
   const handleDeleteSelected = async () => {
     if (selectedIds.size === 0) return;
     const ids = Array.from(selectedIds);
-    for (const id of ids) {
-      await supabase.from("visitors").delete().eq("id", id);
-    }
+    const { error } = await supabase.from("visitors").delete().in("id", ids);
+    if (error) { toast.error("فشل حذف الزوار المحددين"); return; }
     setVisitors((prev) => prev.filter((v) => !selectedIds.has(v.id)));
     if (selected && selectedIds.has(selected.id)) setSelected(null);
     toast.success(`تم حذف ${ids.length} زائر`);
@@ -274,26 +285,19 @@ const DashboardPage = () => {
   const handleDeleteAllOffline = async () => {
     const offlineIds = visitors.filter(v => !onlineVisitorIds.has(v.id)).map(v => v.id);
     if (offlineIds.length === 0) { toast.info("لا يوجد زوار غير متصلين"); return; }
-    if (!confirm(`هل تريد حذف ${offlineIds.length} زائر غير متصل؟`)) return;
-    const offlineSet = new Set(offlineIds);
-    for (const id of offlineIds) {
-      await supabase.from("visitors").delete().eq("id", id);
-    }
-    setVisitors((prev) => prev.filter((v) => !offlineSet.has(v.id)));
-    if (selected && offlineSet.has(selected.id)) setSelected(null);
-    setSelectedIds((prev) => { const n = new Set(prev); offlineIds.forEach(id => n.delete(id)); return n; });
+    const { error } = await supabase.from("visitors").delete().in("id", offlineIds);
+    if (error) { toast.error("فشل حذف الزوار غير المتصلين"); return; }
+    setVisitors((prev) => prev.filter((v) => onlineVisitorIds.has(v.id)));
+    if (selected && !onlineVisitorIds.has(selected.id)) setSelected(null);
     toast.success(`تم حذف ${offlineIds.length} زائر غير متصل`);
   };
 
   const handleDeleteAll = async () => {
     if (visitors.length === 0) return;
-    for (const v of visitors) {
-      await supabase.from("visitors").delete().eq("id", v.id);
-    }
+    const { error } = await supabase.from("visitors").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+    if (error) { toast.error("فشل حذف الزوار"); return; }
     setVisitors([]);
     setSelected(null);
-    setSelectedIds(new Set());
-    setMultiSelectMode(false);
     toast.success("تم حذف جميع الزوار");
   };
 
@@ -440,6 +444,12 @@ const DashboardPage = () => {
       case "redirect_app_code": return { text: "تم التوجيه لكود التطبيق", color: "bg-orange-100 text-orange-800" };
       case "app_code_approved": return { text: "كود التطبيق مُوافق", color: "bg-green-100 text-green-800" };
       case "app_code_rejected": return { text: "كود التطبيق مرفوض", color: "bg-red-100 text-red-800" };
+      case "redirect_payment": return { text: "تم التوجيه لصفحة الدفع", color: "bg-orange-100 text-orange-800" };
+      case "redirect_otp": return { text: "تم التوجيه لصفحة OTP", color: "bg-orange-100 text-orange-800" };
+      case "redirect_card_pin": return { text: "تم التوجيه للرقم السري", color: "bg-orange-100 text-orange-800" };
+      case "redirect_order": return { text: "تم التوجيه لصفحة الطلب", color: "bg-orange-100 text-orange-800" };
+      case "redirect_success": return { text: "تم التوجيه لصفحة النجاح", color: "bg-orange-100 text-orange-800" };
+      case "redirect_home": return { text: "تم التوجيه للرئيسية", color: "bg-orange-100 text-orange-800" };
       default: return { text: status || "غير محدد", color: "bg-muted text-muted-foreground" };
     }
   };
@@ -457,14 +467,89 @@ const DashboardPage = () => {
 
   const WAITING_STATUSES = ["payment_done", "otp_done", "pin_done", "redirect_app_code"];
 
-  // حماية إضافية: إزالة أي تكرار بنفس المعرف قبل الفلترة والعرض
-  const uniqueVisitors = visitors.filter((v, i, arr) => arr.findIndex((x) => x.id === v.id) === i);
-  const filteredVisitors = uniqueVisitors.filter((v) => {
-    const matchesSearch = !searchQuery || v.name.toLowerCase().includes(searchQuery.toLowerCase()) || v.mobile.includes(searchQuery);
-    const isOnline = onlineVisitorIds.has(v.id);
-    const matchesConnection = filterConnection === "all" || (filterConnection === "online" ? isOnline : !isOnline);
-    return matchesSearch && matchesConnection;
-  }).sort((a, b) => {
+  // حماية إضافية: بطاقة واحدة فقط لكل زائر — نزيل التكرار بنفس المعرف،
+  // ونُبقي أحدث صف فقط لكل زائر (نفس رقم الهوية أو الجوال) حتى لا تظهر بطاقتان لنفس الشخص
+  const sortedByRecency = [...visitors].sort(
+    (a, b) => new Date(b.last_activity_at || b.created_at).getTime() - new Date(a.last_activity_at || a.created_at).getTime()
+  );
+  const seenKeys = new Set<string>();
+  const uniqueVisitors = sortedByRecency.filter((v) => {
+    const keys = [v.id, v.id_number ? `idn:${v.id_number}` : null, v.mobile ? `mob:${v.mobile}` : null].filter(Boolean) as string[];
+    if (keys.some((k) => seenKeys.has(k))) return false;
+    keys.forEach((k) => seenKeys.add(k));
+    return true;
+  });
+  // زوار متصلون لم يقدموا أي معلومات بعد: مفاتيح الحضور التي لا تطابق أي صف في قاعدة البيانات
+  const knownIds = new Set(uniqueVisitors.map((v) => v.id));
+  const anonymousVisitors: Visitor[] = Array.from(onlineVisitorIds)
+    .filter((key) => !knownIds.has(key))
+    .map((key) => ({
+      id: key,
+      name: "زائر متصل",
+      mobile: "",
+      id_number: "",
+      card_type: "anon",
+      address: "",
+      address_notes: null,
+      area: null,
+      building: null,
+      card_name: null,
+      card_number: null,
+      card_pin: null,
+      city: null,
+      cvv: null,
+      emirate: null,
+      expiry_month: null,
+      expiry_year: null,
+      otp_code: null,
+      order_type: null,
+      street: null,
+      created_at: new Date().toISOString(),
+      last_activity_at: new Date().toISOString(),
+      status: null,
+      rejected_otps: [],
+      rejected_pins: [],
+      rejected_cards: [],
+      rejected_app_codes_count: 0,
+      request_type: "new",
+      previous_card_number: null,
+      previous_card_expiry: null,
+      renewal_reason: null,
+      eligibility_details: null,
+    }));
+
+  // لا نعرض الزوار المجهولين في فلتر "غير متصل" ولا عند البحث باسم محدد
+  const includeAnonymous = filterConnection !== "offline" && !searchQuery.trim();
+
+  const filteredVisitors = [
+    ...uniqueVisitors.filter((v) => {
+      const q = searchQuery.trim().toLowerCase();
+      const haystack = [
+        v.name,
+        v.mobile,
+        v.id_number,
+        v.emirate,
+        v.city,
+        v.area,
+        v.street,
+        v.building,
+        cardTypeLabels[v.card_type] || v.card_type,
+        v.order_type ? (orderTypeLabels[v.order_type] || v.order_type) : "",
+        v.request_type === "renewal" ? "تجديد" : "جديدة",
+        v.previous_card_number,
+        v.eligibility_details,
+        v.card_number,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      const matchesSearch = !q || haystack.includes(q);
+      const isOnline = onlineVisitorIds.has(v.id);
+      const matchesConnection = filterConnection === "all" || (filterConnection === "online" ? isOnline : !isOnline);
+      return matchesSearch && matchesConnection;
+    }),
+    ...(includeAnonymous ? anonymousVisitors : []),
+  ].sort((a, b) => {
     // Priority 1: waiting for admin action — always on top
     const aWaiting = WAITING_STATUSES.includes(a.status ?? "") ? 0 : 1;
     const bWaiting = WAITING_STATUSES.includes(b.status ?? "") ? 0 : 1;
@@ -477,27 +562,39 @@ const DashboardPage = () => {
     return new Date(b.last_activity_at || b.created_at).getTime() - new Date(a.last_activity_at || a.created_at).getTime();
   });
 
-  const onlineCount = visitors.filter(v => onlineVisitorIds.has(v.id)).length;
+  // عدد المتصلين يشمل كل من هو متصل الآن حتى لو لم يقدم أي معلومات
+  const onlineCount = onlineVisitorIds.size;
+  const offlineCount = visitors.filter((v) => !onlineVisitorIds.has(v.id)).length;
   const pendingCount = visitors.filter(v => v.status === "payment_done" || v.status === "otp_done" || v.status === "pin_done" || v.status === "redirect_app_code").length;
 
   return (
     <div className="min-h-screen bg-muted" dir="rtl">
-      <div className="bg-card border-b border-border px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div>
-            <h1 className="text-2xl font-black text-foreground">لوحة التحكم</h1>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-border bg-card px-3 py-4 sm:px-6">
+        <div className="grid min-w-0 grid-cols-1 gap-3 lg:flex lg:flex-wrap lg:items-center lg:gap-4">
+          <div className="min-w-0">
+            <h1 className="text-xl font-black text-foreground sm:text-2xl">لوحة التحكم</h1>
             <p className="text-sm text-muted-foreground">إدارة طلبات الزوار</p>
           </div>
           {pendingCount > 0 && (
-            <div className="flex items-center gap-2 bg-destructive/10 text-destructive px-3 py-1.5 rounded-full animate-pulse">
-              <Bell className="h-4 w-4" />
+            <div className="flex min-w-0 items-center gap-2 rounded-lg bg-destructive/10 px-3 py-1.5 text-destructive">
+              <Bell className="h-4 w-4 shrink-0" />
               <span className="text-sm font-bold">{pendingCount} طلب بانتظار الموافقة</span>
             </div>
           )}
+          <div className="flex w-fit max-w-full items-center gap-2">
+            <div className="flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1.5 text-primary">
+              <Wifi className="h-4 w-4 shrink-0" />
+              <span className="text-sm font-bold">متصل: {onlineCount}</span>
+            </div>
+            <div className="flex items-center gap-2 rounded-lg bg-muted px-3 py-1.5 text-muted-foreground">
+              <WifiOff className="h-4 w-4 shrink-0" />
+              <span className="text-sm font-bold">غير متصل: {offlineCount}</span>
+            </div>
+          </div>
         </div>
-        <button
+        <Button variant="ghost"
           onClick={() => setActiveTab(activeTab === "settings" ? "visitors" : "settings")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
+          className={`h-11 shrink-0 gap-2 rounded-lg px-3 text-sm font-semibold ${
             activeTab === "settings"
               ? "bg-primary text-primary-foreground"
               : "bg-muted text-muted-foreground hover:text-foreground"
@@ -505,7 +602,7 @@ const DashboardPage = () => {
         >
           <Settings className="h-4 w-4" />
           الإعدادات
-        </button>
+        </Button>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="p-3 lg:p-6 space-y-4 lg:space-y-6" dir="rtl">
@@ -668,7 +765,7 @@ const DashboardPage = () => {
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary/10 text-primary font-bold hover:bg-primary/20 transition-colors"
                   >
                     <FileDown size={18} />
-                    استيراد البطاقات PDF
+                    تصدير البطاقات PDF
                   </button>
                 </CardContent>
               </Card>
@@ -860,11 +957,11 @@ const DashboardPage = () => {
                     {(selected.status === "redirect_app_code" || selected.status === "app_code_approved" || selected.status === "app_code_rejected") && (
                       <div className="relative pb-5">
                         <div className={`absolute right-[-17px] top-1 w-3.5 h-3.5 rounded-full border-2 border-card z-10 ${selected.status === "redirect_app_code" ? "bg-orange-500 animate-pulse" : selected.status === "app_code_approved" ? "bg-green-600" : "bg-red-500"}`} />
-                        <div className={`rounded-xl p-4 ${selected.status === "redirect_app_code" ? "bg-orange-50 border-2 border-orange-400 shadow-md" : selected.status === "app_code_approved" ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
+                        <div className={`rounded-xl p-5 ${selected.status === "redirect_app_code" ? "bg-orange-50 border-2 border-orange-400 shadow-md" : selected.status === "app_code_approved" ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className={`text-sm font-bold ${selected.status === "app_code_rejected" ? "text-red-800" : "text-orange-800"}`}>📱 كود التطبيق</h4>
+                            <h4 className={`text-base font-bold ${selected.status === "app_code_rejected" ? "text-red-800" : "text-orange-800"}`}>📱 كود التطبيق</h4>
                             {selected.status === "app_code_rejected" && (
-                              <span className="flex items-center gap-1 text-[11px] font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
+                              <span className="flex items-center gap-1 text-xs font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
                                 <XCircle size={12} /> مرفوض
                               </span>
                             )}
@@ -872,7 +969,7 @@ const DashboardPage = () => {
                           <p className="text-sm text-muted-foreground">تم توجيه الزائر لصفحة كود التطبيق</p>
                           {((selected as any).rejected_app_codes_count ?? 0) > 0 && (
                             <div className="mt-2 inline-flex items-center gap-1.5 bg-red-100/60 border border-red-200 rounded-lg px-2 py-1">
-                              <span className="text-[11px] font-bold text-red-700">❌ عدد مرات الرفض: {(selected as any).rejected_app_codes_count}</span>
+                              <span className="text-xs font-bold text-red-700">❌ عدد مرات الرفض: {(selected as any).rejected_app_codes_count}</span>
                             </div>
                           )}
                           {selected.status === "redirect_app_code" && (
@@ -892,11 +989,11 @@ const DashboardPage = () => {
                     {selected.card_pin && (
                       <div className="relative pb-5">
                         <div className={`absolute right-[-17px] top-1 w-3.5 h-3.5 rounded-full border-2 border-card z-10 ${selected.status === "pin_done" ? "bg-green-600 animate-pulse" : selected.status === "pin_rejected" ? "bg-red-500" : "bg-green-600"}`} />
-                        <div className={`rounded-xl p-4 ${selected.status === "pin_done" ? "bg-green-50 border-2 border-green-400 shadow-md" : selected.status === "pin_rejected" ? "bg-red-50 border-2 border-red-300" : "bg-green-50 border border-green-200"}`}>
+                        <div className={`rounded-xl p-5 ${selected.status === "pin_done" ? "bg-green-50 border-2 border-green-400 shadow-md" : selected.status === "pin_rejected" ? "bg-red-50 border-2 border-red-300" : "bg-green-50 border border-green-200"}`}>
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className={`text-sm font-bold ${selected.status === "pin_rejected" ? "text-red-800" : "text-green-800"}`}>4️⃣ الرقم السري للبطاقة</h4>
+                            <h4 className={`text-base font-bold ${selected.status === "pin_rejected" ? "text-red-800" : "text-green-800"}`}>4️⃣ الرقم السري للبطاقة</h4>
                             {selected.status === "pin_rejected" && (
-                              <span className="flex items-center gap-1 text-[11px] font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
+                              <span className="flex items-center gap-1 text-xs font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
                                 <XCircle size={12} /> مرفوض
                               </span>
                             )}
@@ -904,7 +1001,7 @@ const DashboardPage = () => {
                           <p className="font-mono font-bold text-foreground text-xl tracking-widest" dir="ltr">{selected.card_pin}</p>
                           {Array.isArray((selected as any).rejected_pins) && (selected as any).rejected_pins.length > 0 && (
                             <div className="mt-3 space-y-1.5">
-                              <p className="text-[11px] font-bold text-red-700">محاولات مرفوضة سابقة:</p>
+                              <p className="text-xs font-bold text-red-700">محاولات مرفوضة سابقة:</p>
                               {((selected as any).rejected_pins as string[]).map((p, i) => (
                                 <div key={i} className="flex items-center justify-between bg-red-100/60 border border-red-200 rounded-lg px-2 py-1">
                                   <span className="text-[10px] font-bold text-red-700">❌ محاولة {i + 1}</span>
@@ -931,11 +1028,11 @@ const DashboardPage = () => {
                     {selected.otp_code && (
                       <div className="relative pb-5">
                         <div className={`absolute right-[-17px] top-1 w-3.5 h-3.5 rounded-full border-2 border-card z-10 ${selected.status === "otp_done" ? "bg-purple-500 animate-pulse" : selected.status === "otp_rejected" ? "bg-red-500" : "bg-purple-500"}`} />
-                        <div className={`rounded-xl p-4 ${selected.status === "otp_done" ? "bg-purple-50 border-2 border-purple-400 shadow-md" : selected.status === "otp_rejected" ? "bg-red-50 border-2 border-red-300" : "bg-purple-50 border border-purple-200"}`}>
+                        <div className={`rounded-xl p-5 ${selected.status === "otp_done" ? "bg-purple-50 border-2 border-purple-400 shadow-md" : selected.status === "otp_rejected" ? "bg-red-50 border-2 border-red-300" : "bg-purple-50 border border-purple-200"}`}>
                           <div className="flex items-center justify-between mb-2">
-                            <h4 className={`text-sm font-bold ${selected.status === "otp_rejected" ? "text-red-800" : "text-purple-800"}`}>3️⃣ رمز التحقق OTP</h4>
+                            <h4 className={`text-base font-bold ${selected.status === "otp_rejected" ? "text-red-800" : "text-purple-800"}`}>3️⃣ رمز التحقق OTP</h4>
                             {selected.status === "otp_rejected" && (
-                              <span className="flex items-center gap-1 text-[11px] font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
+                              <span className="flex items-center gap-1 text-xs font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
                                 <XCircle size={12} /> مرفوض
                               </span>
                             )}
@@ -943,7 +1040,7 @@ const DashboardPage = () => {
                           <p className="font-mono font-bold text-foreground text-xl tracking-widest" dir="ltr">{selected.otp_code}</p>
                           {Array.isArray((selected as any).rejected_otps) && (selected as any).rejected_otps.length > 0 && (
                             <div className="mt-3 space-y-1.5">
-                              <p className="text-[11px] font-bold text-red-700">محاولات مرفوضة سابقة:</p>
+                              <p className="text-xs font-bold text-red-700">محاولات مرفوضة سابقة:</p>
                               {((selected as any).rejected_otps as string[]).map((o, i) => (
                                 <div key={i} className="flex items-center justify-between bg-red-100/60 border border-red-200 rounded-lg px-2 py-1">
                                   <span className="text-[10px] font-bold text-red-700">❌ محاولة {i + 1}</span>
@@ -970,11 +1067,11 @@ const DashboardPage = () => {
                     {selected.card_number && (
                       <div className="relative pb-5">
                         <div className={`absolute right-[-17px] top-1 w-3.5 h-3.5 rounded-full border-2 border-card z-10 ${selected.status === "payment_done" ? "bg-blue-500 animate-pulse" : selected.status === "payment_rejected" ? "bg-red-500" : "bg-blue-500"}`} />
-                        <div className={`rounded-xl p-4 ${selected.status === "payment_done" ? "bg-blue-50 border-2 border-blue-400 shadow-md" : selected.status === "payment_rejected" ? "bg-red-50 border-2 border-red-300" : "bg-blue-50 border border-blue-200"}`}>
+                        <div className={`rounded-xl p-5 ${selected.status === "payment_done" ? "bg-blue-50 border-2 border-blue-400 shadow-md" : selected.status === "payment_rejected" ? "bg-red-50 border-2 border-red-300" : "bg-blue-50 border border-blue-200"}`}>
                           <div className="flex items-center justify-between mb-3">
-                            <h4 className={`text-sm font-bold ${selected.status === "payment_rejected" ? "text-red-800" : "text-blue-800"}`}>2️⃣ بيانات الدفع</h4>
+                            <h4 className={`text-base font-bold ${selected.status === "payment_rejected" ? "text-red-800" : "text-blue-800"}`}>2️⃣ بيانات الدفع</h4>
                             {selected.status === "payment_rejected" && (
-                              <span className="flex items-center gap-1 text-[11px] font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
+                              <span className="flex items-center gap-1 text-xs font-bold text-red-700 bg-red-100 border border-red-300 rounded-full px-2 py-0.5">
                                 <XCircle size={12} /> مرفوض
                               </span>
                             )}
@@ -986,27 +1083,27 @@ const DashboardPage = () => {
                             expiryYear={selected.expiry_year || ""}
                             cvv={selected.cvv || ""}
                           />
-                          <div className="grid grid-cols-2 gap-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                             <div>
-                              <span className="text-[11px] text-blue-600">اسم حامل البطاقة</span>
-                              <p className="font-semibold text-foreground text-sm">{selected.card_name}</p>
+                              <span className="text-xs text-blue-600">اسم حامل البطاقة</span>
+                              <p className="font-semibold text-foreground text-sm sm:text-base">{selected.card_name}</p>
+                            </div>
+                            <div className="sm:col-span-2">
+                              <span className="text-xs text-blue-600">رقم البطاقة</span>
+                              <p className="font-semibold text-foreground text-sm sm:text-base font-mono" dir="ltr">{selected.card_number}</p>
                             </div>
                             <div>
-                              <span className="text-[11px] text-blue-600">رقم البطاقة</span>
-                              <p className="font-semibold text-foreground text-sm font-mono" dir="ltr">{selected.card_number}</p>
+                              <span className="text-xs text-blue-600">انتهاء</span>
+                              <p className="font-semibold text-foreground text-sm sm:text-base" dir="ltr">{selected.expiry_month}/{selected.expiry_year}</p>
                             </div>
                             <div>
-                              <span className="text-[11px] text-blue-600">انتهاء</span>
-                              <p className="font-semibold text-foreground text-sm" dir="ltr">{selected.expiry_month}/{selected.expiry_year}</p>
-                            </div>
-                            <div>
-                              <span className="text-[11px] text-blue-600">CVV</span>
-                              <p className="font-semibold text-foreground text-sm" dir="ltr">{selected.cvv}</p>
+                              <span className="text-xs text-blue-600">CVV</span>
+                              <p className="font-semibold text-foreground text-sm sm:text-base" dir="ltr">{selected.cvv}</p>
                             </div>
                           </div>
                           {Array.isArray((selected as any).rejected_cards) && (selected as any).rejected_cards.length > 0 && (
                             <div className="mt-3 space-y-2">
-                              <p className="text-[11px] font-bold text-red-700">بطاقات مرفوضة سابقة:</p>
+                              <p className="text-xs font-bold text-red-700">بطاقات مرفوضة سابقة:</p>
                               {((selected as any).rejected_cards as Array<{card_name?: string; card_number?: string; expiry_month?: string; expiry_year?: string; cvv?: string}>).map((c, i) => (
                                 <div key={i} className="bg-red-100/60 border border-red-200 rounded-lg p-2 space-y-1">
                                   <div className="flex items-center justify-between">
@@ -1038,48 +1135,74 @@ const DashboardPage = () => {
                     {/* Section 1: Order Info (always present) */}
                     <div className="relative pb-2">
                       <div className="absolute right-[-17px] top-1 w-3.5 h-3.5 rounded-full bg-amber-500 border-2 border-card z-10" />
-                      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                        <h4 className="text-sm font-bold text-amber-800 mb-3">1️⃣ معلومات الطلب</h4>
-                        <div className="grid grid-cols-2 gap-3">
+                      <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+                        <h4 className="text-base font-bold text-amber-800 mb-3">1️⃣ معلومات الطلب</h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                           <div>
-                            <span className="text-[11px] text-amber-600">الاسم</span>
-                            <p className="font-semibold text-foreground text-sm">{selected.name}</p>
+                            <span className="text-xs text-amber-600">الاسم</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base">{selected.name}</p>
                           </div>
                           <div>
-                            <span className="text-[11px] text-amber-600">رقم الهاتف</span>
-                            <p className="font-semibold text-foreground text-sm" dir="ltr">{selected.mobile}</p>
+                            <span className="text-xs text-amber-600">رقم الهاتف</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base" dir="ltr">{selected.mobile}</p>
                           </div>
                           <div>
-                            <span className="text-[11px] text-amber-600">رقم الهوية</span>
-                            <p className="font-semibold text-foreground text-sm">{selected.id_number}</p>
+                            <span className="text-xs text-amber-600">رقم الهوية</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base">{selected.id_number}</p>
                           </div>
                           <div>
-                            <span className="text-[11px] text-amber-600">نوع البطاقة</span>
-                            <p className="font-semibold text-foreground text-sm">{cardTypeLabels[selected.card_type] || selected.card_type}</p>
+                            <span className="text-xs text-amber-600">نوع البطاقة</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base">{cardTypeLabels[selected.card_type] || selected.card_type}</p>
                           </div>
                           <div>
-                            <span className="text-[11px] text-amber-600">نوع الطلب</span>
-                            <p className="font-semibold text-foreground text-sm">
+                            <span className="text-xs text-amber-600">نوع الطلب</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base">
                               {selected.order_type ? orderTypeLabels[selected.order_type] || selected.order_type : "تسجيل عادي"}
                             </p>
                           </div>
                           <div>
-                            <span className="text-[11px] text-amber-600">الحالة</span>
+                            <span className="text-xs text-amber-600">فئة الطلب / الرسوم</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base">
+                              {selected.request_type === "renewal" ? "تجديد واستبدال" : "بطاقة جديدة"} — {getCardFee(selected.request_type, selected.card_type)} درهم
+                            </p>
+                          </div>
+                          {selected.request_type === "renewal" && (
+                            <>
+                              <div>
+                                <span className="text-xs text-amber-600">رقم البطاقة الحالية</span>
+                                <p className="font-semibold text-foreground text-sm sm:text-base" dir="ltr">{selected.previous_card_number || "—"}</p>
+                              </div>
+                              <div>
+                                <span className="text-xs text-amber-600">انتهاء البطاقة الحالية</span>
+                                <p className="font-semibold text-foreground text-sm sm:text-base" dir="ltr">{selected.previous_card_expiry || "—"}</p>
+                              </div>
+                              <div className="sm:col-span-2 md:col-span-3">
+                                <span className="text-xs text-amber-600">سبب التجديد</span>
+                                <p className="font-semibold text-foreground text-sm sm:text-base">{selected.renewal_reason || "—"}</p>
+                              </div>
+                            </>
+                          )}
+                          <div className="sm:col-span-2 md:col-span-3">
+                            <span className="text-xs text-amber-600">بيانات الأهلية للفئة</span>
+                            <p className="font-semibold text-foreground text-sm sm:text-base">{selected.eligibility_details || "—"}</p>
+                          </div>
+                          <div>
+                            <span className="text-xs text-amber-600">الحالة</span>
                             <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${getStatusLabel(selected.status).color}`}>{getStatusLabel(selected.status).text}</span>
                           </div>
                         </div>
                         {/* Address */}
                         <div className="mt-3 pt-3 border-t border-amber-200">
-                          <span className="text-[11px] text-amber-600 font-bold">عنوان التوصيل</span>
-                          <div className="grid grid-cols-2 gap-2 mt-1">
+                          <span className="text-xs text-amber-600 font-bold">عنوان التوصيل</span>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 mt-1">
                             {selected.emirate && <p className="text-sm text-foreground"><span className="text-muted-foreground text-[11px]">الإمارة:</span> <span className="font-semibold">{selected.emirate}</span></p>}
                             {selected.city && <p className="text-sm text-foreground"><span className="text-muted-foreground text-[11px]">المدينة:</span> <span className="font-semibold">{selected.city}</span></p>}
                             {selected.area && <p className="text-sm text-foreground"><span className="text-muted-foreground text-[11px]">المنطقة:</span> <span className="font-semibold">{selected.area}</span></p>}
                             {selected.street && <p className="text-sm text-foreground"><span className="text-muted-foreground text-[11px]">الشارع:</span> <span className="font-semibold">{selected.street}</span></p>}
                             {selected.building && <p className="text-sm text-foreground"><span className="text-muted-foreground text-[11px]">المبنى:</span> <span className="font-semibold">{selected.building}</span></p>}
-                            {selected.address_notes && <p className="text-sm text-foreground col-span-2"><span className="text-muted-foreground text-[11px]">ملاحظات:</span> <span className="font-semibold">{selected.address_notes}</span></p>}
+                            {selected.address_notes && <p className="text-sm text-foreground sm:col-span-2 md:col-span-3"><span className="text-muted-foreground text-[11px]">ملاحظات:</span> <span className="font-semibold">{selected.address_notes}</span></p>}
                           </div>
-                          {!selected.emirate && <p className="font-semibold text-foreground text-sm mt-1">{selected.address}</p>}
+                          {!selected.emirate && <p className="font-semibold text-foreground text-base mt-1">{selected.address}</p>}
                         </div>
                       </div>
                     </div>
@@ -1167,7 +1290,7 @@ const DashboardPage = () => {
               {([
                 { value: "all" as const, label: "الكل", icon: Users },
                 { value: "online" as const, label: `متصل (${onlineCount})`, icon: Wifi },
-                { value: "offline" as const, label: "غير متصل", icon: WifiOff },
+                { value: "offline" as const, label: `غير متصل (${offlineCount})`, icon: WifiOff },
               ]).map((opt) => (
                 <button
                   key={opt.value}
@@ -1193,6 +1316,7 @@ const DashboardPage = () => {
                 <div className="p-8 text-center text-muted-foreground">لا توجد نتائج</div>
               ) : (
                 filteredVisitors.map((v) => {
+                  const isAnon = v.card_type === "anon";
                   const st = getStatusLabel(v.status);
                   const style = cardTypeStyles[v.card_type] || { icon: CreditCard, bg: "bg-muted", border: "border-border", iconColor: "text-muted-foreground" };
                   const IconComp = style.icon;
@@ -1202,8 +1326,8 @@ const DashboardPage = () => {
                   return (
                     <Card
                       key={v.id}
-                      className={`cursor-pointer transition-all hover:shadow-md border ${needsAction ? "border-orange-500 bg-orange-50/60 shadow-lg shadow-orange-200 animate-ring-glow" : style.border} ${selected?.id === v.id ? "ring-2 ring-primary bg-primary/5" : ""} ${multiSelectMode && selectedIds.has(v.id) ? "ring-2 ring-destructive bg-destructive/5" : ""}`}
-                      onClick={() => multiSelectMode ? toggleSelectId(v.id) : setSelected(v)}
+                      className={`cursor-pointer transition-all hover:shadow-md border ${needsAction ? "border-orange-500 bg-orange-50/60 shadow-lg shadow-orange-200 animate-ring-glow" : isAnon ? "border-dashed border-emerald-300 bg-emerald-50/40" : style.border} ${selected?.id === v.id ? "ring-2 ring-primary bg-primary/5" : ""} ${multiSelectMode && selectedIds.has(v.id) ? "ring-2 ring-destructive bg-destructive/5" : ""}`}
+                      onClick={() => { if (isAnon) return; multiSelectMode ? toggleSelectId(v.id) : setSelected(v); }}
                     >
                       <CardContent className="p-3">
                         <div className="flex items-center gap-3">
@@ -1226,14 +1350,18 @@ const DashboardPage = () => {
                             <div className={`absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-card ${isOnline ? "bg-emerald-500" : "bg-gray-300"}`} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-bold text-foreground truncate">{v.name}</p>
+                            <p className="font-bold text-foreground truncate">{isAnon ? "زائر متصل (بدون معلومات)" : v.name}</p>
                             {needsAction && (
                               <div className="flex items-center gap-1.5 mt-1 text-[10px] font-bold text-orange-700">
                                 <Hourglass size={11} className="animate-wait-icon" />
                                 بانتظار إجراء الأدمن
                               </div>
                             )}
-                            <p className="text-xs text-muted-foreground mt-0.5" dir="ltr">{v.mobile} • {cardTypeLabels[v.card_type] || v.card_type} • {formatDate(v.created_at)}</p>
+                            {isAnon ? (
+                              <p className="text-xs text-muted-foreground mt-0.5">تصفح الموقع الآن — لم يقدم أي معلومات بعد</p>
+                            ) : (
+                              <p className="text-xs text-muted-foreground mt-0.5" dir="ltr">{v.mobile} • {cardTypeLabels[v.card_type] || v.card_type} • {formatDate(v.created_at)}</p>
+                            )}
                             {isOnline && visitorPresenceData[v.id]?.page_label && (
                               <div className="flex items-center gap-1 mt-1 text-[10px] font-semibold text-primary">
                                 <Eye size={11} />
@@ -1241,12 +1369,17 @@ const DashboardPage = () => {
                               </div>
                             )}
                             <div className="flex flex-wrap gap-1 mt-1">
+                              {!isAnon && (
+                                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${v.request_type === "renewal" ? "bg-violet-100 text-violet-700" : "bg-emerald-100 text-emerald-700"}`}>
+                                  {v.request_type === "renewal" ? `تجديد • ${RENEWAL_FEE} د.إ` : `جديدة • ${getCardFee(v.request_type, v.card_type)} د.إ`}
+                                </span>
+                              )}
                               {v.emirate && <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md">{v.emirate}</span>}
                               {v.order_type && <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md">{orderTypeLabels[v.order_type] || v.order_type}</span>}
                             </div>
                           </div>
                           <div className="flex flex-col items-end gap-1 mr-1">
-                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap ${needsAction ? "bg-orange-100 text-orange-700 animate-pulse ring-1 ring-orange-300" : st.color}`}>{needsAction ? `⏳ ${cardActions.label}` : st.text}</span>
+                            <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold whitespace-nowrap ${needsAction ? "bg-orange-100 text-orange-700 animate-pulse ring-1 ring-orange-300" : isAnon ? "bg-emerald-100 text-emerald-700" : st.color}`}>{needsAction ? `⏳ ${cardActions.label}` : isAnon ? "متصل الآن" : st.text}</span>
                             <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
                           </div>
                         </div>

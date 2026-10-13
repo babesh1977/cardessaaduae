@@ -1,7 +1,6 @@
 import { useVisitorId } from "@/lib/visitor";
 import { CheckCircle2, CreditCard, Clock, Hash, MapPin, Phone, Home } from "lucide-react";
 import { useMemo } from "react";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 import { usePageTransition } from "@/components/PageTransition";
 import logo from "@/assets/fazzaa-logo-v4.png";
@@ -9,21 +8,24 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 
 const SuccessPage = () => {
   const visitorId = useVisitorId();
-  useRedirectListener(visitorId);
   useVisitorPresence(visitorId);
   const { startTransition, transitionOverlay } = usePageTransition();
   const { t } = useLanguage();
 
   const orderNumber = useMemo(() => {
-    return "ORD-" + Math.random().toString(36).substring(2, 8).toUpperCase();
-  }, []);
+    // Deterministic per visitor so server and browser render the same number.
+    const src = visitorId || "fazaa";
+    let h = 0;
+    for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
+    return "ORD-" + h.toString(36).toUpperCase().padStart(6, "0").slice(-6);
+  }, [visitorId]);
 
   return (
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
       {transitionOverlay}
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto" />
+          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto" />
         </div>
         <div className="bg-card rounded-2xl border border-border shadow-card p-8 text-center">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 animate-[scale-in_0.3s_ease-out]">
@@ -91,7 +93,7 @@ const SuccessPage = () => {
           <button
             onClick={() => startTransition("/", {
               title: t("جاري العودة إلى الصفحة الرئيسية", "Returning to the home page"),
-              subtitle: t("شكراً لثقتك بفزعة", "Thank you for trusting Fazzaa"),
+              subtitle: t("شكراً لثقتك بفزعة", "Thank you for trusting FAZAA"),
               icon: Home,
             })}
             className="w-full py-4 rounded-xl bg-gradient-gold text-accent-foreground font-bold text-lg hover:opacity-90 transition-opacity"

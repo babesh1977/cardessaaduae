@@ -8,7 +8,9 @@ const Footer = () => {
 
   const footerLinks = [
     { label: t("الرئيسية", "Home"), href: "/" },
-    { label: t("العضويات", "Memberships"), href: "/order" },
+    { label: t("العضويات", "Memberships"), href: "/memberships" },
+    { label: t("تجديد البطاقة", "Card renewal"), href: "/renewal" },
+    { label: t("من نحن", "About"), href: "/about" },
     { label: t("الأسئلة الشائعة", "FAQ"), href: "/#faq" },
   ];
 

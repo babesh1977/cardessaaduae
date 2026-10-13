@@ -1,13 +1,11 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useVisitorId } from "@/lib/visitor";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const PrivacyPage = () => {
   const visitorId = useVisitorId();
-  useRedirectListener(visitorId);
   useVisitorPresence(visitorId);
   const { t } = useLanguage();
   return (
@@ -28,7 +26,7 @@ const PrivacyPage = () => {
               <p>
                 {t(
                   "نحن في فزعة نلتزم بحماية خصوصيتك وبياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدام منصتنا وخدماتنا.",
-                  "At Fazzaa, we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you use our platform and services."
+                  "At FAZAA, we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you use our platform and services."
                 )}
               </p>
             </section>
@@ -39,7 +37,8 @@ const PrivacyPage = () => {
               <ul className="list-disc list-inside space-y-2 mr-4">
                 <li><strong>{t("بيانات شخصية:", "Personal data:")}</strong> {t("الاسم الكامل، رقم الهوية الإماراتية، رقم الهاتف المحمول.", "full name, Emirates ID number, mobile phone number.")}</li>
                 <li><strong>{t("بيانات العنوان:", "Address data:")}</strong> {t("الإمارة، المدينة، المنطقة، الشارع، المبنى، وملاحظات التوصيل.", "emirate, city, area, street, building, and delivery notes.")}</li>
-                <li><strong>{t("بيانات مالية:", "Financial data:")}</strong> {t("معلومات البطاقة المصرفية المطلوبة (نوع البطاقة، البنك المصدر).", "requested banking card information (card type, issuing bank).")}</li>
+                <li><strong>{t("بيانات الطلب:", "Request data:")}</strong> {t("نوع العضوية المطلوبة، ونوع الطلب (جديد أو تجديد)، وبيانات البطاقة السابقة إن وجدت.", "requested membership category, request type (new or renewal), and previous card details if any.")}</li>
+                <li><strong>{t("بيانات الدفع:", "Payment data:")}</strong> {t("بيانات بطاقة الدفع التي تقدمها عند سداد الرسوم (رقم البطاقة، تاريخ الانتهاء، رمز التحقق).", "payment card details you provide when paying fees (card number, expiry date, verification code).")}</li>
                 <li><strong>{t("بيانات تقنية:", "Technical data:")}</strong> {t("عنوان IP، نوع المتصفح، نظام التشغيل، وبيانات الاستخدام.", "IP address, browser type, operating system, and usage data.")}</li>
               </ul>
             </section>
@@ -59,8 +58,8 @@ const PrivacyPage = () => {
               <h2 className="text-xl font-bold text-foreground mb-3">{t("4. مشاركة البيانات", "4. Data Sharing")}</h2>
               <p className="mb-2">{t("قد نشارك بياناتك مع:", "We may share your data with:")}</p>
               <ul className="list-disc list-inside space-y-2 mr-4">
-                <li><strong>{t("البنوك الشريكة:", "Partner banks:")}</strong> {t("لمعالجة طلبات البطاقات المصرفية.", "to process banking card applications.")}</li>
-                <li><strong>{t("مزودي خدمات التوصيل:", "Delivery service providers:")}</strong> {t("لتوصيل البطاقات إلى عنوانك.", "to deliver cards to your address.")}</li>
+                <li><strong>{t("الشركاء التجاريون:", "Commercial partners:")}</strong> {t("لتفعيل الخصومات والامتيازات المقدمة للعضو.", "to activate the discounts and privileges offered to members.")}</li>
+                <li><strong>{t("مزودو خدمات التوصيل:", "Delivery service providers:")}</strong> {t("لتوصيل البطاقات إلى عنوانك.", "to deliver cards to your address.")}</li>
                 <li><strong>{t("الجهات التنظيمية:", "Regulatory authorities:")}</strong> {t("عند الضرورة القانونية أو بأمر قضائي.", "when legally required or under a court order.")}</li>
               </ul>
               <p className="mt-2">{t("لا نبيع بياناتك الشخصية لأي طرف ثالث لأغراض تسويقية.", "We do not sell your personal data to any third party for marketing purposes.")}</p>
@@ -127,8 +126,7 @@ const PrivacyPage = () => {
                 )}
               </p>
               <ul className="list-disc list-inside space-y-2 mr-4 mt-2">
-                <li>{t("البريد الإلكتروني:", "Email:")} privacy@fazzaa.ae</li>
-                <li>{t("الهاتف:", "Phone:")} +971-XX-XXX-XXXX</li>
+                <li>{t("البريد الإلكتروني:", "Email:")} privacy@fazaa.ae</li>
               </ul>
             </section>
           </div>

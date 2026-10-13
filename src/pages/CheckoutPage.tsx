@@ -1,11 +1,11 @@
 import { useVisitorId } from "@/lib/visitor";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@/lib/router";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import logo from "@/assets/fazaa-logo.png";
+import logo from "@/assets/fazzaa-logo-v4.png";
 import {
   CreditCard,
   MapPin,
@@ -17,12 +17,11 @@ import {
   BadgeCheck,
   Loader2,
 } from "lucide-react";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 import { usePageTransition } from "@/components/PageTransition";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
-const DELIVERY_FEE = 5;
+import { getCardFee, formatFee, MAX_DISCOUNT } from "@/lib/pricing";
 
 interface VisitorSummary {
   name: string | null;
@@ -35,21 +34,25 @@ interface VisitorSummary {
   street: string | null;
   building: string | null;
   address_notes: string | null;
+  request_type: string | null;
+  previous_card_number: string | null;
 }
 
 const CheckoutPage = () => {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const visitorId = useVisitorId();
-  useRedirectListener(visitorId);
   useVisitorPresence(visitorId);
   const { startTransition, transitionOverlay } = usePageTransition();
 
   const cardTypeLabels: Record<string, string> = {
-    platinum: t("بلاتينية", "Platinum"),
-    gold: t("ذهبية", "Gold"),
-    silver: t("فضية", "Silver"),
-    shopping: t("تسوق", "Shopping"),
+    "gov-employees": t("لموظفي حكومة دبي", "for Dubai Government Employees"),
+    retirees: t("للمتقاعدين", "for Retirees"),
+    "people-of-determination": t("لأصحاب الهمم", "for People of Determination"),
+    seniors: t("لكبار المواطنين", "for Senior Citizens"),
+    "golden-visa": t("لحاملي الإقامة الذهبية", "for Golden Visa Holders"),
+    "citizen-employees": t("للمواطنين الموظفين", "for Citizen Employees"),
+    "resident-employees": t("للمقيمين الموظفين", "for Resident Employees"),
   };
 
   const [visitor, setVisitor] = useState<VisitorSummary | null>(null);
@@ -60,33 +63,48 @@ const CheckoutPage = () => {
     setMounted(true);
   }, []);
 
+  const redirectedRef = useRef(false);
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || redirectedRef.current) return;
+    let cancelled = false;
+    const goOrder = () => {
+      if (redirectedRef.current) return;
+      redirectedRef.current = true;
+      navigate("/order");
+    };
     const fetchVisitor = async () => {
       if (!visitorId) {
-        navigate("/order");
+        goOrder();
         return;
       }
       const { data, error } = await supabase
         .from("visitors")
-        .select("name, mobile, id_number, card_type, emirate, city, area, street, building, address_notes")
+        .select("name, mobile, id_number, card_type, emirate, city, area, street, building, address_notes, request_type, previous_card_number")
         .eq("id", visitorId)
-        .single();
+        .maybeSingle();
+      if (cancelled) return;
       if (error || !data) {
         toast.error(t("تعذر تحميل ملخص الطلب، يرجى إعادة تعبئة الطلب", "Failed to load the order summary, please fill out the order again"));
-        navigate("/order");
+        goOrder();
         return;
       }
       setVisitor(data);
       setLoading(false);
     };
     fetchVisitor();
-  }, [visitorId, navigate, mounted]);
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visitorId, mounted]);
+
+  const isRenewal = visitor?.request_type === "renewal";
+  const fee = getCardFee(visitor?.request_type, visitor?.card_type);
 
   const handleConfirm = () => {
     startTransition("/payment", {
       title: t("تم تأكيد طلبك", "Your order has been confirmed"),
-      subtitle: t("جاري تحويلك إلى صفحة الدفع الآمنة لدفع رسوم التوصيل", "Redirecting you to the secure payment page to pay the delivery fee"),
+      subtitle: t("جاري تحويلك إلى صفحة الدفع الآمنة", "Redirecting you to the secure payment page"),
       icon: ShieldCheck,
     });
   };
@@ -109,7 +127,7 @@ const CheckoutPage = () => {
 
           <div className="container mx-auto px-4 pt-8 pb-10 relative z-10">
             <div className="text-center">
-              <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
+              <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
               <div className="flex items-center justify-center gap-2 mb-1.5">
                 <Receipt className="w-5 h-5 text-[hsl(var(--gold))]" />
                 <h1 className="text-xl md:text-2xl font-black text-primary-foreground drop-shadow-sm">
@@ -158,7 +176,7 @@ const CheckoutPage = () => {
                 <div className={rowClass}>
                   <span className={labelClass}>{t("نوع البطاقة", "Card Type")}</span>
                   <span className={valueClass}>
-                    {t("بطاقة فزعة", "Fazzaa Card")} {visitor.card_type ? (cardTypeLabels[visitor.card_type] || visitor.card_type) : ""}
+                    {t("بطاقة فزعة", "FAZAA Card")} {visitor.card_type ? (cardTypeLabels[visitor.card_type] || visitor.card_type) : ""}
                   </span>
                 </div>
               </div>
@@ -204,22 +222,36 @@ const CheckoutPage = () => {
                   <span className="text-sm font-bold text-foreground">{t("تفاصيل التكلفة", "Cost Details")}</span>
                 </div>
                 <div className={rowClass}>
-                  <span className={labelClass}>{t("سعر البطاقة", "Card Price")}</span>
-                  <span className="text-sm font-bold text-green-600 flex items-center gap-1">
-                    <BadgeCheck className="w-4 h-4" />
-                    {t("مجانية", "Free")}
+                  <span className={labelClass}>{t("نوع الطلب", "Request Type")}</span>
+                  <span className={valueClass}>
+                    {isRenewal ? t("تجديد واستبدال بطاقة", "Card renewal & replacement") : t("إصدار بطاقة جديدة", "New card issuance")}
                   </span>
                 </div>
+                {isRenewal && visitor.previous_card_number && (
+                  <div className={rowClass}>
+                    <span className={labelClass}>{t("رقم البطاقة الحالية", "Current Card Number")}</span>
+                    <span className={valueClass} dir="ltr">{visitor.previous_card_number}</span>
+                  </div>
+                )}
                 <div className={rowClass}>
-                  <span className={labelClass}>{t("رسوم التوصيل (أرامكس)", "Delivery Fee (Aramex)")}</span>
-                  <span className={valueClass}>{DELIVERY_FEE} {t("درهم", "AED")}</span>
+                  <span className={labelClass}>{isRenewal ? t("رسوم التجديد", "Renewal Fee") : t("رسوم الإصدار", "Issuance Fee")}</span>
+                  <span className={valueClass}>{formatFee(fee)} {t("درهم", "AED")}</span>
+                </div>
+                <div className={rowClass}>
+                  <span className={labelClass}>{t("التوصيل (أرامكس)", "Delivery (Aramex)")}</span>
+                  <span className="text-sm font-bold text-green-600 flex items-center gap-1">
+                    <BadgeCheck className="w-4 h-4" />
+                    {t("مجاني", "Free")}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between gap-3 pt-3 mt-1 border-t-2 border-dashed border-border/50">
                   <span className="text-sm font-black text-foreground">{t("الإجمالي المطلوب دفعه", "Total Amount Due")}</span>
-                  <span className="text-lg font-black text-[hsl(var(--gold))]">{DELIVERY_FEE} {t("درهم", "AED")}</span>
+                  <span className="text-lg font-black text-[hsl(var(--gold))]">{formatFee(fee)} {t("درهم", "AED")}</span>
                 </div>
                 <p className="text-[11px] text-muted-foreground leading-relaxed pt-1">
-                  {t("البطاقة مجانية بالكامل، والمبلغ المطلوب هو رسوم التوصيل فقط عبر شركة أرامكس.", "The card is completely free; the amount due is only the delivery fee via Aramex.")}
+                  {isRenewal
+                    ? t(`رسوم ثابتة لتجديد أي فئة، وتمنحك الخصومات الجديدة التي تصل إلى ${MAX_DISCOUNT}%. يتم إلغاء بطاقتك القديمة تلقائياً عند إصدار الجديدة.`, `A flat fee to renew any category, unlocking the new discounts of up to ${MAX_DISCOUNT}%. Your old card is cancelled automatically once the new one is issued.`)
+                    : t("رسوم ثابتة لإصدار البطاقة بغض النظر عن فئتها، والتوصيل مجاني إلى عنوانك.", "A flat issuance fee regardless of category, with free delivery to your address.")}
                 </p>
               </div>
 

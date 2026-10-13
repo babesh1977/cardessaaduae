@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
-const tier = getTierBySlug("family")!;
-const title = "بطاقة الأسرة - فزعة الإمارات";
-const description = "تفاصيل بطاقة الأسرة: مزايا شاملة لجميع أفراد الأسرة وخصومات عائلية في أكثر من 30,000 منفذ. البطاقة مجانية ورسوم التوصيل 5 درهم.";
+const tier = getTierBySlug("golden-visa")!;
+const title = "بطاقة فزعة لحاملي الإقامة الذهبية - فزعة الإمارات";
+const description = "تفاصيل بطاقة فزعة لحاملي الإقامة الذهبية: خصومات حصرية على المتاجر والفنادق والخدمات. الإصدار 99.99 درهم والتجديد 4.99 درهم.";
 
-export const Route = createFileRoute("/cards/family")({
+export const Route = createFileRoute("/cards/golden-visa")({
   head: () => ({
     meta: [
       { title },

@@ -4,7 +4,6 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import WaitingApproval from "@/components/WaitingApproval";
 import { Shield, Smartphone, Bell } from "lucide-react";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
 import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/fazzaa-logo-v4.png";
 
@@ -12,14 +11,13 @@ const AppCodePage = () => {
   const visitorId = useVisitorId();
   const { t } = useLanguage();
   useVisitorPresence(visitorId);
-  useRedirectListener(visitorId);
   const [rejectionWarning, setRejectionWarning] = useState(false);
 
   return (
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto" />
+          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto" />
         </div>
 
         <div className="bg-card rounded-2xl border border-border shadow-card p-4 text-center">
