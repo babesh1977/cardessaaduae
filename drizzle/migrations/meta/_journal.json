@@ -15,6 +15,13 @@
       "when": 1791927474974,
       "tag": "0001_add_id_document_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791927889015,
+      "tag": "0002_allow_admins_delete_id_documents",
+      "breakpoints": true
     }
   ]
 }
