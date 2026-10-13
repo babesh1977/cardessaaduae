@@ -38,7 +38,6 @@ const Navbar = () => {
   const navLinks = [
     { label: t("الرئيسية", "Home"), href: isHome ? "#hero" : "/" },
     { label: t("أنواع العضويات", "Memberships"), href: "/order" },
-    { label: t("من نحن", "About"), href: "/about" },
     { label: t("الأسئلة الشائعة", "FAQ"), href: isHome ? "#faq" : "/#faq" },
     { label: t("تواصل معنا", "Contact us"), href: "#contact" },
   ];
