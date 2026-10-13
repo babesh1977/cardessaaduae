@@ -170,8 +170,8 @@ const CheckoutPage = () => {
                   <span className={valueClass} dir="ltr">{visitor.mobile}</span>
                 </div>
                 <div className={rowClass}>
-                  <span className={labelClass}>{t("رقم الهوية", "ID Number")}</span>
-                  <span className={valueClass} dir="ltr">{visitor.id_number}</span>
+                  <span className={labelClass}>{t("صور الهوية", "ID Photos")}</span>
+                  <span className={valueClass}>{visitor.id_front_path && visitor.id_back_path ? t("مرفقة (أمام وخلف)", "Attached (front & back)") : "—"}</span>
                 </div>
                 <div className={rowClass}>
                   <span className={labelClass}>{t("نوع البطاقة", "Card Type")}</span>

@@ -9,7 +9,7 @@ import cardsAll from "@/assets/card-esaad-green.png";
 import logo from "@/assets/esaad-logo-v4.png";
 import {
   MapPin, User, ChevronLeft, ShieldCheck, RefreshCw, BadgePercent,
-  Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText,
+  Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText, Upload,
 } from "lucide-react";
 import { CATEGORY_CARD_FEES, NEW_CARD_FEE, RENEWAL_FEE, MAX_DISCOUNT, formatFee, normalizeRequestType, type RequestType } from "@/lib/pricing";
 import { getEmirates, getCities, getAreas } from "@/lib/uae-locations";
