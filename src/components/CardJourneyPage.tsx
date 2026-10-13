@@ -9,8 +9,8 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 import { useVisitorId } from "@/lib/visitor";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 import { formatFee, getRequestFee, MAX_DISCOUNT, MIN_NEW_CARD_FEE, type RequestType } from "@/lib/pricing";
-import dubaiPhoto from "@/assets/membership-dubai.jpg.asset.json";
-import resortPhoto from "@/assets/renewal-resort.jpg.asset.json";
+import dubaiPhoto from "@/assets/membership-dubai.jpg";
+import resortPhoto from "@/assets/renewal-resort.jpg";
 import cardImage from "@/assets/card-esaad-green.png";
 
 export default function CardJourneyPage({ request }: { request: RequestType }) {
