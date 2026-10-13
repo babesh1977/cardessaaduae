@@ -177,7 +177,7 @@ const OTPPage = () => {
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <Store className="text-primary mx-auto mb-1" size={16} />
               <p className="text-[10px] text-muted-foreground">{t("المارشانت", "Merchant")}</p>
-              <p className="text-xs font-bold text-foreground truncate">fazaa</p>
+              <p className="text-xs font-bold text-foreground truncate">esaad</p>
             </div>
             <div className="bg-muted/50 rounded-xl p-3 text-center">
               <CreditCard className="text-primary mx-auto mb-1" size={16} />

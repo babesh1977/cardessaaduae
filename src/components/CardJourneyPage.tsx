@@ -13,7 +13,7 @@ import dubaiPhotoSrc from "@/assets/cards-showcase.jpg";
 const dubaiPhoto = { url: dubaiPhotoSrc };
 import resortPhotoSrc from "@/assets/hero-bg.jpg";
 const resortPhoto = { url: resortPhotoSrc };
-import cardImage from "@/assets/fazaa-cards-hero.jpg";
+import cardImage from "@/assets/card-esaad-green.png";
 
 export default function CardJourneyPage({ request }: { request: RequestType }) {
   const { t, dir } = useLanguage();

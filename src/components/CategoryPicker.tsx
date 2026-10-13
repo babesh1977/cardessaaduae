@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Briefcase, Building2, Crown, HeartHandshake, Info, Landmark, Medal, Users } from "lucide-react";
 import { Link } from "@/lib/router";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import cardESAADGreen from "@/assets/fazaa-cards-hero.jpg";
+import cardESAADGreen from "@/assets/card-esaad-green.png";
 import { CATEGORY_CARD_FEES, RENEWAL_FEE, formatFee, type RequestType } from "@/lib/pricing";
 
 type Props = { request: RequestType };

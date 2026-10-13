@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import cardsAll from "@/assets/fazaa-cards-hero.jpg";
+import cardsAll from "@/assets/card-esaad-green.png";
 import logo from "@/assets/esaad-logo-v4.png";
 import {
   MapPin, User, ChevronLeft, ShieldCheck, RefreshCw, BadgePercent,

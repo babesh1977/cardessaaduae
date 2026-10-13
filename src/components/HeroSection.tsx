@@ -5,7 +5,7 @@ import s4 from "@/assets/slide-family.jpg";
 import s5 from "@/assets/slide-resort.jpg";
 import { useEffect, useState } from "react";
 import logo from "@/assets/esaad-logo-v4.png";
-import cardsImg from "@/assets/fazaa-cards-hero.jpg";
+import cardsImg from "@/assets/card-esaad-green.png";
 import { Link } from "@/lib/router";
 import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles, BadgeCheck, Shield, Users, MapPin, ClipboardList } from "lucide-react";
 import { usePageTransition } from "@/components/PageTransition";

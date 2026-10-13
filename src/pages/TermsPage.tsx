@@ -129,7 +129,7 @@ const TermsPage = () => {
                 )}
               </p>
               <ul className="list-disc list-inside space-y-2 mr-4 mt-2">
-                <li>{t("البريد الإلكتروني:", "Email:")} support@fazaa.ae</li>
+                <li>{t("البريد الإلكتروني:", "Email:")} support@esaad.ae</li>
               </ul>
             </section>
           </div>

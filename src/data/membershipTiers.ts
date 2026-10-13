@@ -1,4 +1,4 @@
-import cardESAADGreen from "@/assets/fazaa-cards-hero.jpg";
+import cardESAADGreen from "@/assets/card-esaad-green.png";
 
 export type Bilingual = { ar: string; en: string };
 
