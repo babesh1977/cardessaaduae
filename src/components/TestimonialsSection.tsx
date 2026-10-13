@@ -7,7 +7,7 @@ import { useLanguage } from "@/i18n/LanguageProvider";
 const TestimonialsSection = () => {
   const { t } = useLanguage();
   const items = [
-    { img: p1, name: t("خالد المنصوري", "Khalid Al Mansoori"), role: t("عضو البطاقة الذهبية • دبي", "Gold member • Dubai"), text: t("جدّدت بطاقتي بـ 4.99 درهم فقط، ووصلتني لباب البيت خلال أيام. الخصومات على المقاهي والمطاعم وفّرت عليّ الكثير.", "I renewed my card for just AED 4.99 and it arrived at my door within days. The café and restaurant discounts save me a lot.") },
+    { img: p1, name: t("خالد المنصوري", "Khalid Al Mansoori"), role: t("عضو البطاقة الذهبية • دبي", "Gold member • Dubai"), text: t("طلبت بطاقتي مجاناً، ووصلتني لباب البيت خلال أيام. الخصومات على المقاهي والمطاعم وفّرت عليّ الكثير.", "I got my card for free and it arrived at my door within days. The café and restaurant discounts save me a lot.") },
     { img: p2, name: t("مريم الكعبي", "Maryam Al Kaabi"), role: t("عضو البطاقة البلاتينية • أبوظبي", "Platinum member • Abu Dhabi"), text: t("أفضل قرار اتخذته! خصومات حقيقية في أرقى المحلات والعلامات التجارية، والتسجيل كان سهلاً وسريعاً.", "Best decision I made! Real discounts at the finest stores and brands, and registration was quick and easy.") },
     { img: p3, name: t("سعيد الشامسي", "Saeed Al Shamsi"), role: t("بطاقة كبار المواطنين • الشارقة", "Senior citizens card • Sharjah"), text: t("أستخدم البطاقة مع عائلتي في المطاعم والفنادق. خدمة راقية تليق بأهل الإمارات.", "I use the card with my family at restaurants and hotels. A refined service worthy of the UAE.") },
   ];
