@@ -26,7 +26,7 @@ const PrivacyPage = () => {
               <p>
                 {t(
                   "نحن في إسعاد نلتزم بحماية خصوصيتك وبياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدام منصتنا وخدماتنا.",
-                  "At ESAAD, we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you use our platform and services."
+                  "At Esaad, we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you use our platform and services."
                 )}
               </p>
             </section>

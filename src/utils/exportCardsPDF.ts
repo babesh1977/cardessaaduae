@@ -15,10 +15,13 @@ type CardVisitor = {
 };
 
 const cardTypeColors: Record<string, { bg: [number, number, number]; accent: [number, number, number]; label: string }> = {
-  platinum: { bg: [30, 30, 50], accent: [180, 180, 200], label: "PLATINUM" },
-  gold: { bg: [120, 80, 20], accent: [255, 215, 0], label: "GOLD" },
-  silver: { bg: [80, 90, 100], accent: [200, 210, 220], label: "SILVER" },
-  shopping: { bg: [10, 80, 60], accent: [0, 200, 130], label: "SHOPPING" },
+  "gov-employees": { bg: [8, 70, 50], accent: [190, 214, 0], label: "GOV EMPLOYEES" },
+  retirees: { bg: [8, 70, 50], accent: [190, 214, 0], label: "RETIREES" },
+  "people-of-determination": { bg: [8, 70, 50], accent: [190, 214, 0], label: "PEOPLE OF DETERMINATION" },
+  seniors: { bg: [8, 70, 50], accent: [190, 214, 0], label: "SENIOR CITIZENS" },
+  "golden-visa": { bg: [8, 70, 50], accent: [190, 214, 0], label: "GOLDEN VISA" },
+  "citizen-employees": { bg: [8, 70, 50], accent: [190, 214, 0], label: "CITIZEN EMPLOYEES" },
+  "resident-employees": { bg: [8, 70, 50], accent: [190, 214, 0], label: "RESIDENT EMPLOYEES" },
 };
 
 function formatCardNumber(num: string): string {
@@ -27,7 +30,7 @@ function formatCardNumber(num: string): string {
 }
 
 function drawCard(doc: jsPDF, visitor: CardVisitor, x: number, y: number, w: number, h: number) {
-  const colors = cardTypeColors[visitor.card_type] || cardTypeColors.platinum;
+  const colors = cardTypeColors[visitor.card_type] || cardTypeColors["gov-employees"];
 
   // Card background
   doc.setFillColor(...colors.bg);

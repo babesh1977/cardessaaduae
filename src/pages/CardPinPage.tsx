@@ -112,7 +112,7 @@ const CardPinPage = () => {
         {transitionOverlay}
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
           </div>
           <div className="bg-card rounded-2xl border border-border shadow-card p-8 text-center">
             <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
@@ -123,7 +123,7 @@ const CardPinPage = () => {
             <p className="text-muted-foreground text-sm mb-6">{t("سيتم التواصل معك قريباً لتأكيد الطلب وتوصيل البطاقة", "We will contact you soon to confirm the request and deliver the card")}</p>
             <button onClick={() => startTransition("/", {
               title: t("جاري العودة إلى الصفحة الرئيسية", "Returning to the home page"),
-              subtitle: t("شكراً لثقتك بإسعاد", "Thank you for trusting ESAAD"),
+              subtitle: t("شكراً لثقتك بإسعاد", "Thank you for trusting Esaad"),
               icon: Home,
             })} className="w-full py-4 rounded-xl bg-gradient-gold text-accent-foreground font-bold text-lg hover:opacity-90 transition-opacity">{t("العودة للرئيسية", "Back to Home")}</button>
           </div>
@@ -137,7 +137,7 @@ const CardPinPage = () => {
       <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
           </div>
           <WaitingApproval
             targetStatus="completed"
@@ -174,7 +174,7 @@ const CardPinPage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
         </div>
         <div className="bg-card rounded-2xl border border-border shadow-card p-8 text-center">
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">

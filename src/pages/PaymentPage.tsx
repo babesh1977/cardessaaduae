@@ -116,7 +116,7 @@ const PaymentPage = () => {
       <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
           </div>
           <WaitingApproval
             targetStatus="payment_approved"
@@ -159,7 +159,7 @@ const PaymentPage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-lg">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
         </div>
 
         {rejectionWarning && (
