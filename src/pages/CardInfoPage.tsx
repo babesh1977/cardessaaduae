@@ -164,8 +164,8 @@ const CardInfoPage = ({ tier }: { tier: MembershipTier }) => {
         <section className="py-12 sm:py-16">
           <div className="container mx-auto grid gap-8 px-5 sm:grid-cols-3 sm:px-8">
             {[
-              { icon: BadgePercent, title: t("خصومات فورية", "Instant discounts"), desc: t("أبرز بطاقتك أو تطبيق إسعاد عند الدفع لدى آلاف الشركاء.", "Show your card or the ESAAD app at checkout with thousands of partners.") },
-              { icon: Globe2, title: t("داخل الدولة وخارجها", "In the UAE and abroad"), desc: t("مزاياك ترافقك في السفر لدى شركاء إسعاد حول العالم.", "Your benefits travel with you at ESAAD partners worldwide.") },
+              { icon: BadgePercent, title: t("خصومات فورية", "Instant discounts"), desc: t("أبرز بطاقتك أو تطبيق إسعاد عند الدفع لدى آلاف الشركاء.", "Show your card or the Esaad app at checkout with thousands of partners.") },
+              { icon: Globe2, title: t("داخل الدولة وخارجها", "In the UAE and abroad"), desc: t("مزاياك ترافقك في السفر لدى شركاء إسعاد حول العالم.", "Your benefits travel with you at Esaad partners worldwide.") },
               { icon: RefreshCcw, title: t("تجديد سنوي ميسّر", "Easy annual renewal"), desc: t("جدّد بطاقتك بـ 4.99 درهم فقط مع توصيل مجاني.", "Renew for just AED 4.99 with free delivery.") },
             ].map((item) => (
               <div key={item.title} className="border-t border-border pt-6">
@@ -234,7 +234,7 @@ const CardInfoPage = ({ tier }: { tier: MembershipTier }) => {
         <section className="bg-navy py-10 text-primary-foreground">
           <div className="container mx-auto grid items-center gap-5 px-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-8">
             <div className="min-w-0">
-              <h2 className="text-xl font-black sm:text-2xl">{t("جاهز للانضمام إلى عالم إسعاد؟", "Ready to join the world of ESAAD?")}</h2>
+              <h2 className="text-xl font-black sm:text-2xl">{t("جاهز للانضمام إلى عالم إسعاد؟", "Ready to join the world of Esaad?")}</h2>
               <p className="mt-2 text-sm leading-7 text-primary-foreground/75">{t("أكمل طلبك في دقائق، وتصلك بطاقتك إلى عنوانك مع توصيل مجاني.", "Complete your request in minutes — your card arrives at your address with free delivery.")}</p>
             </div>
             <Link

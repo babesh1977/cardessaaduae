@@ -14,7 +14,7 @@ const SuccessPage = () => {
 
   const orderNumber = useMemo(() => {
     // Deterministic per visitor so server and browser render the same number.
-    const src = visitorId || "fazaa";
+    const src = visitorId || "esaad";
     let h = 0;
     for (let i = 0; i < src.length; i++) h = (h * 31 + src.charCodeAt(i)) >>> 0;
     return "ORD-" + h.toString(36).toUpperCase().padStart(6, "0").slice(-6);
@@ -25,7 +25,7 @@ const SuccessPage = () => {
       {transitionOverlay}
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
         </div>
         <div className="bg-card rounded-2xl border border-border shadow-card p-8 text-center">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5 animate-[scale-in_0.3s_ease-out]">
@@ -93,7 +93,7 @@ const SuccessPage = () => {
           <button
             onClick={() => startTransition("/", {
               title: t("جاري العودة إلى الصفحة الرئيسية", "Returning to the home page"),
-              subtitle: t("شكراً لثقتك بإسعاد", "Thank you for trusting ESAAD"),
+              subtitle: t("شكراً لثقتك بإسعاد", "Thank you for trusting Esaad"),
               icon: Home,
             })}
             className="w-full py-4 rounded-xl bg-gradient-gold text-accent-foreground font-bold text-lg hover:opacity-90 transition-opacity"

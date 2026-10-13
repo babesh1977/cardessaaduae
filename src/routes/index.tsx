@@ -5,7 +5,7 @@ const TITLE = "إسعاد - بطاقة الخصومات والامتيازات |
 const DESC =
   "بطاقة إسعاد الإمارات - بطاقة الخصومات والامتيازات الأولى في الدولة. وفّر أكثر مع مئات الشركاء المعتمدين.";
 const OG_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/HaiairpyKfQOCEy1eJzQI44XYEr1/social-images/social-1775936050787-%D9%81%D8%B2%D8%B9%D8%A9.webp";
+  "https://essaadcardz.lovable.app/__l5e/assets-v1/b613494f-b7e2-4339-932d-b4aa6c3e4254/og-esaad.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({

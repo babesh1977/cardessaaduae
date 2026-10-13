@@ -98,7 +98,7 @@ const OTPPage = () => {
       <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
           </div>
           <WaitingApproval
             targetStatus="otp_approved"
@@ -138,7 +138,7 @@ const OTPPage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
         </div>
         <div className="bg-card rounded-2xl border border-border shadow-card p-8 text-center">
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-5">

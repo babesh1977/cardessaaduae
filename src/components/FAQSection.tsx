@@ -11,17 +11,17 @@ const FAQSection = () => {
 
   const faqs = [
     {
-      question: t("ما هي بطاقة إسعاد؟", "What is the ESAAD card?"),
+      question: t("ما هي بطاقة إسعاد؟", "What is the Esaad card?"),
       answer: t(
         "بطاقة إسعاد هي بطاقة خصومات وامتيازات تمنح حاملها عروضاً حصرية لدى مئات الشركاء المعتمدين في مختلف القطاعات داخل دولة الإمارات العربية المتحدة.",
-        "The ESAAD card is a discounts and privileges card that gives its holder exclusive offers from hundreds of accredited partners across various sectors within the United Arab Emirates.",
+        "The Esaad card is a discounts and privileges card that gives its holder exclusive offers from hundreds of accredited partners across various sectors within the United Arab Emirates.",
       ),
     },
     {
-      question: t("من يحق له الحصول على بطاقة إسعاد؟", "Who is eligible for the ESAAD card?"),
+      question: t("من يحق له الحصول على بطاقة إسعاد؟", "Who is eligible for the Esaad card?"),
       answer: t(
         "تُمنح بطاقة إسعاد لفئات محددة: موظفو حكومة دبي، والمتقاعدون، وأصحاب الهمم، وكبار المواطنين، وحاملو الإقامة الذهبية. اختر الفئة التي تنطبق عليك عند التسجيل.",
-        "The ESAAD card is granted to specific categories: Dubai Government employees, retirees, people of determination, senior citizens, and golden visa holders. Choose the category that applies to you when registering.",
+        "The Esaad card is granted to specific categories: Dubai Government employees, retirees, people of determination, senior citizens, and golden visa holders. Choose the category that applies to you when registering.",
       ),
     },
     {
@@ -73,7 +73,7 @@ const FAQSection = () => {
             {t("كل ما تحتاج", "Everything you need")} <span className="text-gradient-navy">{t("معرفته", "to know")}</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">
-            {t("إجابات على الأسئلة الأكثر شيوعاً حول بطاقة إسعاد", "Answers to the most common questions about the ESAAD card")}
+            {t("إجابات على الأسئلة الأكثر شيوعاً حول بطاقة إسعاد", "Answers to the most common questions about the Esaad card")}
           </p>
         </div>
 

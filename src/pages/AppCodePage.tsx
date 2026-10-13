@@ -17,7 +17,7 @@ const AppCodePage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
         </div>
 
         <div className="bg-card rounded-2xl border border-border shadow-card p-4 text-center">

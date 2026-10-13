@@ -30,7 +30,7 @@ const AboutPage = () => {
         <div className="container relative mx-auto px-4 text-primary-foreground">
           <span className="section-kicker !text-gold-light">{t("من نحن", "About us")}</span>
           <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight md:text-6xl">
-            {t("إسعاد.. برنامج يصنع", "ESAAD.. a program that creates")} <span className="text-gradient-gold">{t("السعادة", "happiness")}</span>
+            {t("إسعاد.. برنامج يصنع", "Esaad.. a program that creates")} <span className="text-gradient-gold">{t("السعادة", "happiness")}</span>
           </h1>
           <p className="mt-5 max-w-2xl leading-8 text-primary-foreground/75">{t("برنامج خصومات وامتيازات إماراتي يمنح أعضاءه تجارب راقية وتوفيراً حقيقياً لدى أكثر من 500 شريك في جميع أنحاء الدولة.", "An Emirati discounts and privileges program giving members refined experiences and real savings at 500+ partners nationwide.")}</p>
         </div>

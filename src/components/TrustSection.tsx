@@ -77,7 +77,7 @@ const TrustSection = () => {
             {t("الأمان والثقة", "Security & Trust")}
           </span>
           <h2 className="mt-4 text-3xl font-black text-foreground md:text-5xl">
-            {t("لماذا تثق في", "Why trust")} <span className="text-gradient-gold">{t("إسعاد", "ESAAD")}</span>؟
+            {t("لماذا تثق في", "Why trust")} <span className="text-gradient-gold">{t("إسعاد", "Esaad")}</span>؟
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">
             {t("نلتزم بأعلى معايير الشفافية والأمان لحماية عملائنا", "We adhere to the highest standards of transparency and security to protect our customers")}
@@ -152,7 +152,7 @@ const TrustSection = () => {
 
         <div className="mt-8 text-center">
           <p className="text-xs text-muted-foreground mb-2">
-            {t("بطاقة إسعاد هي بطاقة خصومات وليست بطاقة مالية أو ائتمانية. الخصومات تعتمد على الشريك التجاري وقد تتغير.", "ESAAD card is a discount card and not a financial or credit card. Discounts depend on the commercial partner and are subject to change.")}
+            {t("بطاقة إسعاد هي بطاقة خصومات وليست بطاقة مالية أو ائتمانية. الخصومات تعتمد على الشريك التجاري وقد تتغير.", "Esaad card is a discount card and not a financial or credit card. Discounts depend on the commercial partner and are subject to change.")}
           </p>
           <div className="flex items-center justify-center gap-3">
             <Link to="/terms" className="text-xs text-primary hover:underline font-medium">

@@ -26,7 +26,7 @@ const TermsPage = () => {
               <p>
                 {t(
                   "مرحباً بكم في منصة إسعاد (\"المنصة\"). باستخدامك لهذه المنصة أو خدماتنا، فإنك توافق على الالتزام بهذه الشروط والأحكام. يُرجى قراءتها بعناية قبل استخدام خدماتنا.",
-                  "Welcome to the ESAAD platform (\"the Platform\"). By using this Platform or our services, you agree to be bound by these Terms & Conditions. Please read them carefully before using our services."
+                  "Welcome to the Esaad platform (\"the Platform\"). By using this Platform or our services, you agree to be bound by these Terms & Conditions. Please read them carefully before using our services."
                 )}
               </p>
             </section>
@@ -34,7 +34,7 @@ const TermsPage = () => {
             <section>
               <h2 className="text-xl font-bold text-foreground mb-3">{t("2. تعريفات", "2. Definitions")}</h2>
               <ul className="list-disc list-inside space-y-2 mr-4">
-                <li><strong>{t("\"إسعاد\" أو \"نحن\"", "\"ESAAD\" or \"we\"")}</strong>: {t("تشير إلى منصة إسعاد لبطاقات الخصومات والامتيازات.", "refers to the ESAAD platform for discounts and privileges cards.")}</li>
+                <li><strong>{t("\"إسعاد\" أو \"نحن\"", "\"Esaad\" or \"we\"")}</strong>: {t("تشير إلى منصة إسعاد لبطاقات الخصومات والامتيازات.", "refers to the Esaad platform for discounts and privileges cards.")}</li>
                 <li><strong>{t("\"المستخدم\" أو \"أنت\"", "\"User\" or \"you\"")}</strong>: {t("أي شخص يستخدم المنصة أو يطلب خدماتنا.", "any person who uses the Platform or requests our services.")}</li>
                 <li><strong>{t("\"الخدمات\"", "\"Services\"")}</strong>: {t("تشمل جميع الخدمات المقدمة عبر المنصة، بما في ذلك طلب بطاقات العضوية وتجديدها وتوصيلها.", "include all services provided through the Platform, including ordering, renewing, and delivering membership cards.")}</li>
               </ul>
@@ -54,7 +54,7 @@ const TermsPage = () => {
               <p className="mb-2">
                 {t(
                   "تقدم إسعاد بطاقات عضوية للخصومات والامتيازات بعدة فئات، تُحدد أهلية كل فئة وفق المستندات المقدمة. يُرجى ملاحظة:",
-                  "ESAAD offers membership discount and privileges cards in several categories, with eligibility for each category determined by the documents submitted. Please note:"
+                  "Esaad offers membership discount and privileges cards in several categories, with eligibility for each category determined by the documents submitted. Please note:"
                 )}
               </p>
               <ul className="list-disc list-inside space-y-2 mr-4">
@@ -84,7 +84,7 @@ const TermsPage = () => {
             <section>
               <h2 className="text-xl font-bold text-foreground mb-3">{t("6. المسؤولية والضمانات", "6. Liability & Warranties")}</h2>
               <ul className="list-disc list-inside space-y-2 mr-4">
-                <li>{t("إسعاد منصة خصومات وامتيازات، وقيمة الخصومات والعروض تعتمد على الشريك التجاري وقد تتغير دون إشعار مسبق.", "ESAAD is a discounts and privileges platform; the value of discounts and offers depends on the commercial partner and may change without prior notice.")}</li>
+                <li>{t("إسعاد منصة خصومات وامتيازات، وقيمة الخصومات والعروض تعتمد على الشريك التجاري وقد تتغير دون إشعار مسبق.", "Esaad is a discounts and privileges platform; the value of discounts and offers depends on the commercial partner and may change without prior notice.")}</li>
                 <li>{t("الأهلية النهائية لأي فئة عضوية تخضع لمراجعة المستندات المقدمة، وقد يُرفض الطلب إذا لم تُستوفَ الشروط.", "Final eligibility for any membership category is subject to review of the submitted documents, and the request may be rejected if the requirements are not met.")}</li>
                 <li>{t("نبذل قصارى جهدنا لضمان دقة المعلومات المعروضة ولكن لا نتحمل مسؤولية أي أخطاء غير مقصودة.", "We make every effort to ensure the accuracy of the information displayed but are not liable for any unintentional errors.")}</li>
               </ul>
@@ -95,7 +95,7 @@ const TermsPage = () => {
               <p>
                 {t(
                   "جميع المحتويات والعلامات التجارية والشعارات المعروضة على المنصة هي ملكية حصرية لإسعاد أو للأطراف المرخصة. يُحظر نسخ أو إعادة إنتاج أي محتوى دون إذن كتابي مسبق.",
-                  "All content, trademarks, and logos displayed on the Platform are the exclusive property of ESAAD or its licensors. Copying or reproducing any content without prior written permission is prohibited."
+                  "All content, trademarks, and logos displayed on the Platform are the exclusive property of Esaad or its licensors. Copying or reproducing any content without prior written permission is prohibited."
                 )}
               </p>
             </section>
