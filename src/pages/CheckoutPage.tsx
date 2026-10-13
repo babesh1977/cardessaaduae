@@ -27,6 +27,8 @@ interface VisitorSummary {
   name: string | null;
   mobile: string | null;
   id_number: string | null;
+  id_front_path: string | null;
+  id_back_path: string | null;
   card_type: string | null;
   emirate: string | null;
   city: string | null;
