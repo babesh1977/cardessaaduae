@@ -22,6 +22,13 @@
       "when": 1791927889015,
       "tag": "0002_allow_admins_delete_id_documents",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791928042755,
+      "tag": "0003_enable_visitors_realtime",
+      "breakpoints": true
     }
   ]
 }
