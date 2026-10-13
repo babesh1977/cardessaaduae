@@ -40,10 +40,29 @@ const OrderPage = () => {
     { value: "resident-employees", label: t("بطاقة إسعاد للمقيمين الموظفين", "Esaad Card for Resident Employees") },
   ];
 
+  const [idFront, setIdFront] = useState<File | null>(null);
+  const [idBack, setIdBack] = useState<File | null>(null);
+
+  const handleIdFile = (side: "front" | "back") => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        toast.error(t("يرجى اختيار ملف صورة فقط", "Please select an image file only"));
+        e.target.value = "";
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        toast.error(t("حجم الصورة يجب ألا يتجاوز 10 ميجابايت", "Image size must not exceed 10MB"));
+        e.target.value = "";
+        return;
+      }
+    }
+    if (side === "front") setIdFront(file); else setIdBack(file);
+  };
+
   const [form, setForm] = useState({
     name: "",
     mobile: "",
-    idNumber: "",
     cardType: orderType && ["gov-employees","retirees","people-of-determination","seniors","golden-visa","citizen-employees","resident-employees"].includes(orderType) ? orderType : "",
     emirate: "",
     city: "",
