@@ -9,7 +9,7 @@ import cardsAll from "@/assets/card-esaad-green.png";
 import logo from "@/assets/esaad-logo-v4.png";
 import {
   MapPin, User, ChevronLeft, ShieldCheck, RefreshCw, BadgePercent,
-  Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText,
+  Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText, Upload,
 } from "lucide-react";
 import { CATEGORY_CARD_FEES, NEW_CARD_FEE, RENEWAL_FEE, MAX_DISCOUNT, formatFee, normalizeRequestType, type RequestType } from "@/lib/pricing";
 import { getEmirates, getCities, getAreas } from "@/lib/uae-locations";
@@ -40,10 +40,29 @@ const OrderPage = () => {
     { value: "resident-employees", label: t("بطاقة إسعاد للمقيمين الموظفين", "Esaad Card for Resident Employees") },
   ];
 
+  const [idFront, setIdFront] = useState<File | null>(null);
+  const [idBack, setIdBack] = useState<File | null>(null);
+
+  const handleIdFile = (side: "front" | "back") => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        toast.error(t("يرجى اختيار ملف صورة فقط", "Please select an image file only"));
+        e.target.value = "";
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        toast.error(t("حجم الصورة يجب ألا يتجاوز 10 ميجابايت", "Image size must not exceed 10MB"));
+        e.target.value = "";
+        return;
+      }
+    }
+    if (side === "front") setIdFront(file); else setIdBack(file);
+  };
+
   const [form, setForm] = useState({
     name: "",
     mobile: "",
-    idNumber: "",
     cardType: orderType && ["gov-employees","retirees","people-of-determination","seniors","golden-visa","citizen-employees","resident-employees"].includes(orderType) ? orderType : "",
     emirate: "",
     city: "",
@@ -71,10 +90,24 @@ const OrderPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
+      if (!idFront || !idBack) {
+        toast.error(t("يرجى إرفاق صورة الهوية من الأمام والخلف", "Please attach front and back ID photos"));
+        setLoading(false);
+        return;
+      }
+      const uploadIdImage = async (file: File, side: "front" | "back") => {
+        const ext = file.name.split(".").pop() || "jpg";
+        const path = `${crypto.randomUUID()}-${side}.${ext}`;
+        const { error: upErr } = await supabase.storage.from("id-documents").upload(path, file, { contentType: file.type });
+        if (upErr) throw upErr;
+        return path;
+      };
+      const [frontPath, backPath] = await Promise.all([uploadIdImage(idFront, "front"), uploadIdImage(idBack, "back")]);
       const { data, error } = await supabase.from("visitors").insert({
         name: form.name,
         mobile: form.mobile,
-        id_number: form.idNumber,
+        id_front_path: frontPath,
+        id_back_path: backPath,
         card_type: form.cardType,
         address: `${form.emirate} - ${form.city} - ${form.area} - ${form.street} - ${form.building}`,
         emirate: form.emirate,
@@ -312,9 +345,31 @@ const OrderPage = () => {
                   <input type="tel" name="mobile" value={form.mobile} onChange={handleChange} placeholder="05XXXXXXXX" dir="ltr" required className={`${inputClass} text-left`} />
                 </div>
 
-                <div>
-                  <label className={labelClass}>{t("رقم الهوية", "ID Number")}</label>
-                  <input type="text" name="idNumber" value={form.idNumber} onChange={handleChange} placeholder={t("أدخل رقم الهوية", "Enter your ID number")} required className={inputClass} />
+                <div className="grid grid-cols-2 gap-2.5">
+                  {([
+                    { side: "front" as const, file: idFront, label: t("صورة الهوية (الأمام)", "ID photo (front)") },
+                    { side: "back" as const, file: idBack, label: t("صورة الهوية (الخلف)", "ID photo (back)") },
+                  ]).map((s) => (
+                    <label
+                      key={s.side}
+                      className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-4 cursor-pointer transition-all text-center ${s.file ? "border-primary bg-primary/5" : "border-border/60 hover:border-primary/40"}`}
+                    >
+                      {s.file ? (
+                        <>
+                          <CheckCircle2 className="w-5 h-5 text-primary" />
+                          <span className="text-[11px] font-bold text-foreground break-all line-clamp-1">{s.file.name}</span>
+                          <span className="text-[10px] text-primary font-semibold">{t("تم الإرفاق — اضغط للتغيير", "Attached — tap to change")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-5 h-5 text-muted-foreground" />
+                          <span className="text-[11px] font-bold text-foreground">{s.label}</span>
+                          <span className="text-[10px] text-muted-foreground">{t("اضغط لاختيار صورة", "Tap to choose an image")}</span>
+                        </>
+                      )}
+                      <input type="file" accept="image/*" className="hidden" onChange={handleIdFile(s.side)} />
+                    </label>
+                  ))}
                 </div>
 
                 <div>
