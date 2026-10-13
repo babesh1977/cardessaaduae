@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Index from "@/pages/Index";
 
-const TITLE = "فزعة - بطاقة الخصومات والامتيازات | FAZAA Card UAE";
+const TITLE = "إسعاد - بطاقة الخصومات والامتيازات | ESAAD Card UAE";
 const DESC =
-  "بطاقة فزعة الإمارات - بطاقة الخصومات والامتيازات الأولى في الدولة. وفّر أكثر مع مئات الشركاء المعتمدين.";
+  "بطاقة إسعاد الإمارات - بطاقة الخصومات والامتيازات الأولى في الدولة. وفّر أكثر مع مئات الشركاء المعتمدين.";
 const OG_IMAGE =
   "https://storage.googleapis.com/gpt-engineer-file-uploads/HaiairpyKfQOCEy1eJzQI44XYEr1/social-images/social-1775936050787-%D9%81%D8%B2%D8%B9%D8%A9.webp";
 
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
-      { name: "author", content: "FAZAA Card UAE" },
+      { name: "author", content: "ESAAD Card UAE" },
       { property: "og:type", content: "website" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },

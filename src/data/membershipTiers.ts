@@ -1,4 +1,4 @@
-import cardFAZAAGreen from "@/assets/fazaa-cards-hero.jpg";
+import cardESAADGreen from "@/assets/fazaa-cards-hero.jpg";
 
 export type Bilingual = { ar: string; en: string };
 
@@ -22,8 +22,8 @@ const sharedFaqs: { q: Bilingual; a: Bilingual }[] = [
   {
     q: { ar: "كم تستغرق مدة توصيل البطاقة؟", en: "How long does card delivery take?" },
     a: {
-      ar: "بعد اعتماد طلبك وإتمام الدفع، تصلك البطاقة إلى عنوانك المسجّل خلال 3 إلى 5 أيام عمل داخل دولة الإمارات، مع توصيل مجاني. كما تحصل على بطاقة رقمية فورية عبر تطبيق فزعة فور قبول الطلب.",
-      en: "Once your request is approved and payment is completed, the card arrives at your registered address within 3–5 business days across the UAE, with free delivery. You also get an instant digital card via the FAZAA app as soon as the request is accepted.",
+      ar: "بعد اعتماد طلبك وإتمام الدفع، تصلك البطاقة إلى عنوانك المسجّل خلال 3 إلى 5 أيام عمل داخل دولة الإمارات، مع توصيل مجاني. كما تحصل على بطاقة رقمية فورية عبر تطبيق إسعاد فور قبول الطلب.",
+      en: "Once your request is approved and payment is completed, the card arrives at your registered address within 3–5 business days across the UAE, with free delivery. You also get an instant digital card via the ESAAD app as soon as the request is accepted.",
     },
   },
   {
@@ -36,15 +36,15 @@ const sharedFaqs: { q: Bilingual; a: Bilingual }[] = [
   {
     q: { ar: "هل يمكنني استخدام البطاقة خارج دولة الإمارات؟", en: "Can I use the card outside the UAE?" },
     a: {
-      ar: "نعم، مزايا فزعة تمتد لدى شركاء البرنامج حول العالم. أبرز بطاقتك أو تطبيق فزعة لدى أي شريك معتمد داخل الدولة أو خارجها للحصول على الخصم.",
-      en: "Yes, FAZAA benefits extend to program partners worldwide. Show your card or the FAZAA app at any approved partner inside or outside the UAE to get your discount.",
+      ar: "نعم، مزايا إسعاد تمتد لدى شركاء البرنامج حول العالم. أبرز بطاقتك أو تطبيق إسعاد لدى أي شريك معتمد داخل الدولة أو خارجها للحصول على الخصم.",
+      en: "Yes, ESAAD benefits extend to program partners worldwide. Show your card or the ESAAD app at any approved partner inside or outside the UAE to get your discount.",
     },
   },
   {
     q: { ar: "ماذا أفعل إذا فقدت بطاقتي؟", en: "What should I do if I lose my card?" },
     a: {
-      ar: "قدّم طلب إصدار بدل فاقد من خلال حسابك في تطبيق فزعة أو عبر التواصل مع فريق الدعم، وستبقى بطاقتك الرقمية فعّالة حتى استلام البديل.",
-      en: "Submit a replacement request through your FAZAA app account or by contacting the support team, and your digital card will remain active until you receive the replacement.",
+      ar: "قدّم طلب إصدار بدل فاقد من خلال حسابك في تطبيق إسعاد أو عبر التواصل مع فريق الدعم، وستبقى بطاقتك الرقمية فعّالة حتى استلام البديل.",
+      en: "Submit a replacement request through your ESAAD app account or by contacting the support team, and your digital card will remain active until you receive the replacement.",
     },
   },
 ];
@@ -52,9 +52,9 @@ const sharedFaqs: { q: Bilingual; a: Bilingual }[] = [
 export const membershipTiers: MembershipTier[] = [
   {
     slug: "gold",
-    name: { ar: "بطاقة فزعة لموظفي حكومة دبي", en: "FAZAA Card for Dubai Government Employees" },
+    name: { ar: "بطاقة إسعاد لموظفي حكومة دبي", en: "ESAAD Card for Dubai Government Employees" },
     shortName: { ar: "موظفي حكومة دبي", en: "Government Employees" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "خصومات حصرية لموظفي حكومة دبي", en: "Exclusive discounts for Dubai government employees" },
     eligibility: {
       ar: "لجميع موظفي الجهات والدوائر الحكومية في إمارة دبي",
@@ -69,7 +69,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "خصومات على التذاكر الترفيهية والمعالم السياحية.", en: "Discounts on entertainment tickets and tourist attractions." },
       { ar: "مزايا في قطاعات الصحة والتعليم والعقارات.", en: "Benefits across health, education, and real estate sectors." },
       { ar: "عروض على إيجار السيارات وخدمات النقل.", en: "Offers on car rentals and transport services." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول", en: "Valid Emirates ID" },
@@ -96,9 +96,9 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     slug: "platinum",
-    name: { ar: "بطاقة فزعة للمتقاعدين", en: "FAZAA Card for Retirees" },
+    name: { ar: "بطاقة إسعاد للمتقاعدين", en: "ESAAD Card for Retirees" },
     shortName: { ar: "المتقاعدين", en: "Retirees" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "تقديراً لسنوات العطاء", en: "In appreciation of years of service" },
     eligibility: {
       ar: "للمتقاعدين من موظفي حكومة دبي والقطاعات المشمولة بالبرنامج",
@@ -111,7 +111,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "عروض مميزة على الفنادق ووجهات السفر.", en: "Special offers on hotels and travel destinations." },
       { ar: "خصومات على الخدمات الصحية والعيادات.", en: "Discounts on health services and clinics." },
       { ar: "مزايا على التذاكر الترفيهية والفعاليات.", en: "Benefits on entertainment tickets and events." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول", en: "Valid Emirates ID" },
@@ -137,9 +137,9 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     slug: "silver",
-    name: { ar: "بطاقة فزعة لأصحاب الهمم", en: "FAZAA Card for People of Determination" },
+    name: { ar: "بطاقة إسعاد لأصحاب الهمم", en: "ESAAD Card for People of Determination" },
     shortName: { ar: "أصحاب الهمم", en: "People of Determination" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "مزايا مخصّصة لأصحاب الهمم", en: "Dedicated benefits for people of determination" },
     eligibility: {
       ar: "لأصحاب الهمم من مواطني دولة الإمارات والمقيمين فيها",
@@ -152,7 +152,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "عروض على المراكز العلاجية والتأهيلية.", en: "Offers on treatment and rehabilitation centers." },
       { ar: "خصومات على الأجهزة والمعدات المساعدة.", en: "Discounts on assistive devices and equipment." },
       { ar: "مزايا على التذاكر الترفيهية والفعاليات العائلية.", en: "Benefits on entertainment tickets and family events." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول", en: "Valid Emirates ID" },
@@ -178,9 +178,9 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     slug: "seniors",
-    name: { ar: "بطاقة فزعة لكبار المواطنين", en: "FAZAA Card for Senior Citizens" },
+    name: { ar: "بطاقة إسعاد لكبار المواطنين", en: "ESAAD Card for Senior Citizens" },
     shortName: { ar: "كبار المواطنين", en: "Senior Citizens" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "تكريماً لكبار المواطنين", en: "Honoring our senior citizens" },
     eligibility: {
       ar: "لكبار المواطنين من مواطني دولة الإمارات ممن تجاوزوا 60 عاماً",
@@ -193,7 +193,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "عروض على الخدمات الصحية والمستشفيات.", en: "Offers on health services and hospitals." },
       { ar: "خصومات على الفنادق ووجهات السفر.", en: "Discounts on hotels and travel destinations." },
       { ar: "مزايا على الفعاليات والأنشطة المجتمعية.", en: "Benefits on community events and activities." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول تثبت تجاوز العمر 60 عاماً", en: "Valid Emirates ID proving age 60 or above" },
@@ -219,9 +219,9 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     slug: "golden-visa",
-    name: { ar: "بطاقة فزعة لحاملي الإقامة الذهبية", en: "FAZAA Card for Golden Visa Holders" },
+    name: { ar: "بطاقة إسعاد لحاملي الإقامة الذهبية", en: "ESAAD Card for Golden Visa Holders" },
     shortName: { ar: "الإقامة الذهبية", en: "Golden Visa" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "مزايا حصرية لحاملي الإقامة الذهبية", en: "Exclusive benefits for golden visa holders" },
     eligibility: {
       ar: "لحاملي الإقامة الذهبية في دولة الإمارات العربية المتحدة",
@@ -234,7 +234,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "عروض مميزة على الفنادق والمنتجعات.", en: "Special offers on hotels and resorts." },
       { ar: "خصومات على الخدمات الصحية والتعليمية.", en: "Discounts on health and education services." },
       { ar: "مزايا على التذاكر الترفيهية والمعالم السياحية.", en: "Benefits on entertainment tickets and tourist attractions." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول", en: "Valid Emirates ID" },
@@ -260,9 +260,9 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     slug: "citizen-employees",
-    name: { ar: "بطاقة فزعة للمواطنين الموظفين", en: "FAZAA Card for Citizen Employees" },
+    name: { ar: "بطاقة إسعاد للمواطنين الموظفين", en: "ESAAD Card for Citizen Employees" },
     shortName: { ar: "المواطنون الموظفون", en: "Citizen Employees" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "مزايا للموظفين المواطنين في كل القطاعات", en: "Benefits for employed citizens across all sectors" },
     eligibility: {
       ar: "للموظفين المواطنين في القطاعين الحكومي والخاص داخل الدولة",
@@ -275,7 +275,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "عروض حصرية على الفنادق والمنتجعات ووجهات السفر.", en: "Exclusive offers on hotels, resorts, and travel destinations." },
       { ar: "خصومات على الخدمات الصحية والتعليمية.", en: "Discounts on health and education services." },
       { ar: "مزايا على التذاكر الترفيهية والفعاليات العائلية.", en: "Benefits on entertainment tickets and family events." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول", en: "Valid Emirates ID" },
@@ -302,9 +302,9 @@ export const membershipTiers: MembershipTier[] = [
   },
   {
     slug: "resident-employees",
-    name: { ar: "بطاقة فزعة للمقيمين الموظفين", en: "FAZAA Card for Resident Employees" },
+    name: { ar: "بطاقة إسعاد للمقيمين الموظفين", en: "ESAAD Card for Resident Employees" },
     shortName: { ar: "المقيمون الموظفون", en: "Resident Employees" },
-    image: cardFAZAAGreen,
+    image: cardESAADGreen,
     tagline: { ar: "خصومات للموظفين المقيمين في الدولة", en: "Discounts for employed residents in the UAE" },
     eligibility: {
       ar: "للموظفين المقيمين في دولة الإمارات بعقود عمل سارية",
@@ -317,7 +317,7 @@ export const membershipTiers: MembershipTier[] = [
       { ar: "عروض مميزة على الفنادق ووجهات السفر.", en: "Special offers on hotels and travel destinations." },
       { ar: "خصومات على التذاكر الترفيهية والمعالم السياحية.", en: "Discounts on entertainment tickets and tourist attractions." },
       { ar: "عروض على إيجار السيارات وخدمات النقل.", en: "Offers on car rentals and transport services." },
-      { ar: "بطاقة رقمية فورية عبر تطبيق فزعة.", en: "Instant digital card via the FAZAA app." },
+      { ar: "بطاقة رقمية فورية عبر تطبيق إسعاد.", en: "Instant digital card via the ESAAD app." },
     ],
     documents: [
       { ar: "بطاقة الهوية الإماراتية سارية المفعول", en: "Valid Emirates ID" },

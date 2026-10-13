@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ClipboardList } from "lucide-react";
 import { Link, useLocation } from "@/lib/router";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 import { usePageTransition } from "@/components/PageTransition";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -56,7 +56,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 md:h-20 md:gap-4 md:px-4">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 ps-2" onClick={() => setIsOpen(false)}>
-          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-10 w-auto max-w-[120px] object-contain md:h-20 md:max-w-none" />
+          <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-10 w-auto max-w-[120px] object-contain md:h-20 md:max-w-none" />
         </Link>
 
         <ul className="hidden min-w-0 items-center justify-center gap-5 xl:flex">

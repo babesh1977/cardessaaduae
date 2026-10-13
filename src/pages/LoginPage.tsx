@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "@/lib/router";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 
 /** Usernames map to an internal email address used by the auth system. */
 const toAuthEmail = (username: string) => {
@@ -35,7 +35,7 @@ const LoginPage = () => {
     <div className="min-h-screen bg-muted flex items-center justify-center p-4" dir="rtl">
       <div className="w-full max-w-sm bg-card rounded-2xl border border-border shadow-lg p-8">
         <div className="text-center mb-6">
-          <img src={logo} alt="فزعة" className="h-20 w-auto mx-auto mb-4" />
+          <img src={logo} alt="إسعاد" className="h-20 w-auto mx-auto mb-4" />
           <h1 className="text-xl font-black text-foreground">لوحة التحكم</h1>
           <p className="text-sm text-muted-foreground">سجّل دخولك للمتابعة</p>
         </div>

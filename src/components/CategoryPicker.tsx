@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, Briefcase, Building2, Crown, HeartHandshake, Info, Landmark, Medal, Users } from "lucide-react";
 import { Link } from "@/lib/router";
 import { useLanguage } from "@/i18n/LanguageProvider";
-import cardFAZAAGreen from "@/assets/fazaa-cards-hero.jpg";
+import cardESAADGreen from "@/assets/fazaa-cards-hero.jpg";
 import { CATEGORY_CARD_FEES, RENEWAL_FEE, formatFee, type RequestType } from "@/lib/pricing";
 
 type Props = { request: RequestType };
@@ -49,7 +49,7 @@ const CategoryPicker = ({ request }: Props) => {
                 {t("الأكثر طلباً", "Most popular")}
               </span>
             )}
-            <img src={cardFAZAAGreen} alt="" loading="lazy" className="h-24 w-auto max-w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105" />
+            <img src={cardESAADGreen} alt="" loading="lazy" className="h-24 w-auto max-w-full object-contain transition-transform duration-500 motion-safe:group-hover:scale-105" />
           </div>
           <div className="flex flex-1 flex-col p-5">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">

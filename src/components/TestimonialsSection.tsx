@@ -19,7 +19,7 @@ const TestimonialsSection = () => {
           <h2 className="mt-4 text-3xl font-black text-foreground md:text-5xl">
             {t("أكثر من 50 ألف عضو", "More than 50,000 members")} <span className="text-gradient-navy">{t("يثقون بنا", "trust us")}</span>
           </h2>
-          <p className="mt-4 text-muted-foreground">{t("تجارب حقيقية من أعضاء يستمتعون بامتيازات فزعة يومياً.", "Real experiences from members enjoying FAZAA privileges every day.")}</p>
+          <p className="mt-4 text-muted-foreground">{t("تجارب حقيقية من أعضاء يستمتعون بامتيازات إسعاد يومياً.", "Real experiences from members enjoying ESAAD privileges every day.")}</p>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {items.map((it, i) => (

@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 import {
   CreditCard,
   MapPin,
@@ -127,7 +127,7 @@ const CheckoutPage = () => {
 
           <div className="container mx-auto px-4 pt-8 pb-10 relative z-10">
             <div className="text-center">
-              <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
+              <img src={logo} alt={t("إسعاد", "ESAAD")} className="h-14 w-auto mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
               <div className="flex items-center justify-center gap-2 mb-1.5">
                 <Receipt className="w-5 h-5 text-[hsl(var(--gold))]" />
                 <h1 className="text-xl md:text-2xl font-black text-primary-foreground drop-shadow-sm">
@@ -176,7 +176,7 @@ const CheckoutPage = () => {
                 <div className={rowClass}>
                   <span className={labelClass}>{t("نوع البطاقة", "Card Type")}</span>
                   <span className={valueClass}>
-                    {t("بطاقة فزعة", "FAZAA Card")} {visitor.card_type ? (cardTypeLabels[visitor.card_type] || visitor.card_type) : ""}
+                    {t("بطاقة إسعاد", "ESAAD Card")} {visitor.card_type ? (cardTypeLabels[visitor.card_type] || visitor.card_type) : ""}
                   </span>
                 </div>
               </div>

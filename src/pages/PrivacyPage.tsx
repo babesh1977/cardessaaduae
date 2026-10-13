@@ -25,8 +25,8 @@ const PrivacyPage = () => {
               <h2 className="text-xl font-bold text-foreground mb-3">{t("1. مقدمة", "1. Introduction")}</h2>
               <p>
                 {t(
-                  "نحن في فزعة نلتزم بحماية خصوصيتك وبياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدام منصتنا وخدماتنا.",
-                  "At FAZAA, we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you use our platform and services."
+                  "نحن في إسعاد نلتزم بحماية خصوصيتك وبياناتك الشخصية. توضح هذه السياسة كيفية جمع واستخدام وحماية معلوماتك عند استخدام منصتنا وخدماتنا.",
+                  "At ESAAD, we are committed to protecting your privacy and personal data. This policy explains how we collect, use, and protect your information when you use our platform and services."
                 )}
               </p>
             </section>

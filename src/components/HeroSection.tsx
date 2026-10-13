@@ -4,7 +4,7 @@ import s3 from "@/assets/slide-dubai.jpg";
 import s4 from "@/assets/slide-family.jpg";
 import s5 from "@/assets/slide-resort.jpg";
 import { useEffect, useState } from "react";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 import cardsImg from "@/assets/fazaa-cards-hero.jpg";
 import { Link } from "@/lib/router";
 import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles, BadgeCheck, Shield, Users, MapPin, ClipboardList } from "lucide-react";
@@ -16,7 +16,7 @@ const HeroSection = () => {
   const { t } = useLanguage();
 
   const slides = [
-    { img: s4, tag: t("لك ولعائلتك", "For you and your family"), title: t("سعادة عائلتك تبدأ", "Your family's happiness starts"), hl: t("مع بطاقة فزعة", "with FAZAA Card"), sub: t("وفّر حتى 70% على مشترياتك اليومية", "Save up to 70% on everyday purchases") },
+    { img: s4, tag: t("لك ولعائلتك", "For you and your family"), title: t("سعادة عائلتك تبدأ", "Your family's happiness starts"), hl: t("مع بطاقة إسعاد", "with ESAAD Card"), sub: t("وفّر حتى 70% على مشترياتك اليومية", "Save up to 70% on everyday purchases") },
     { img: s1, tag: t("تسوّق بلا حدود", "Shop without limits"), title: t("خصومات حصرية في أرقى", "Exclusive discounts at the finest"), hl: t("مراكز التسوق", "shopping destinations"), sub: t("أكثر من 500 علامة تجارية عالمية ومحلية", "500+ global and local brands") },
     { img: s2, tag: t("تجارب فاخرة", "Luxury experiences"), title: t("استمتع بأفخم المطاعم", "Enjoy the finest restaurants"), hl: t("بأسعار مميزة", "at special prices"), sub: t("عروض حصرية على المطاعم والمقاهي", "Exclusive offers on dining and cafés") },
     { img: s5, tag: t("إجازة أحلامك", "Your dream getaway"), title: t("فنادق ومنتجعات", "Hotels and resorts"), hl: t("بخصومات استثنائية", "at exceptional discounts"), sub: t("إقامات فاخرة في جميع أنحاء الإمارات", "Luxury stays across the UAE") },
@@ -57,7 +57,7 @@ const HeroSection = () => {
             <div className="animate-fade-up flex items-center gap-4">
               <img
                 src={logo}
-                alt={t("فزعة", "FAZAA")}
+                alt={t("إسعاد", "ESAAD")}
                 className="h-20 w-auto md:h-28"
               />
               <span className="h-10 w-px bg-gold/40" />
@@ -138,7 +138,7 @@ const HeroSection = () => {
               <div className="absolute inset-x-[12%] bottom-0 h-10 bg-gold/20 blur-2xl" />
               <img
                 src={cardsImg}
-                alt={t("بطاقات فزعة", "FAZAA Cards")}
+                alt={t("بطاقات إسعاد", "ESAAD Cards")}
                 className="relative w-full rounded-xl drop-shadow-2xl animate-float"
                 width={1200}
                 height={800}
