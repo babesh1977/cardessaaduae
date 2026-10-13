@@ -31,7 +31,7 @@ const OrderPage = () => {
   const [eligibility, setEligibility] = useState<Record<string, string>>({});
 
   const cardTypes = [
-    { value: "gov-employees", label: t("بطاقة فزعة لأعضاء فزعة", "FAZAA Card for Dubai Government Employees") },
+    { value: "gov-employees", label: t("بطاقة فزعة لموظفي حكومة دبي", "FAZAA Card for Dubai Government Employees") },
     { value: "retirees", label: t("بطاقة فزعة للمتقاعدين", "FAZAA Card for Retirees") },
     { value: "people-of-determination", label: t("بطاقة فزعة لأصحاب الهمم", "FAZAA Card for People of Determination") },
     { value: "seniors", label: t("بطاقة فزعة لكبار المواطنين", "FAZAA Card for Senior Citizens") },
@@ -108,7 +108,7 @@ const OrderPage = () => {
 
   const getTitle = () => {
     switch (orderType) {
-      case "gov-employees": return t("طلب بطاقة فزعة لأعضاء فزعة", "FAZAA Card Order for Dubai Government Employees");
+      case "gov-employees": return t("طلب بطاقة فزعة لموظفي حكومة دبي", "FAZAA Card Order for Dubai Government Employees");
       case "retirees": return t("طلب بطاقة فزعة للمتقاعدين", "FAZAA Card Order for Retirees");
       case "people-of-determination": return t("طلب بطاقة فزعة لأصحاب الهمم", "FAZAA Card Order for People of Determination");
       case "seniors": return t("طلب بطاقة فزعة لكبار المواطنين", "FAZAA Card Order for Senior Citizens");

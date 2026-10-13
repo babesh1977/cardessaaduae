@@ -46,7 +46,7 @@ const CheckoutPage = () => {
   const { startTransition, transitionOverlay } = usePageTransition();
 
   const cardTypeLabels: Record<string, string> = {
-    "gov-employees": t("لأعضاء فزعة", "for Dubai Government Employees"),
+    "gov-employees": t("لموظفي حكومة دبي", "for Dubai Government Employees"),
     retirees: t("للمتقاعدين", "for Retirees"),
     "people-of-determination": t("لأصحاب الهمم", "for People of Determination"),
     seniors: t("لكبار المواطنين", "for Senior Citizens"),

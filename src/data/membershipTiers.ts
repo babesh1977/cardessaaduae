@@ -52,10 +52,10 @@ const sharedFaqs: { q: Bilingual; a: Bilingual }[] = [
 export const membershipTiers: MembershipTier[] = [
   {
     slug: "gold",
-    name: { ar: "بطاقة فزعة لأعضاء فزعة", en: "FAZAA Card for Dubai Government Employees" },
+    name: { ar: "بطاقة فزعة لموظفي حكومة دبي", en: "FAZAA Card for Dubai Government Employees" },
     shortName: { ar: "موظفي حكومة دبي", en: "Government Employees" },
     image: cardFAZAAGreen,
-    tagline: { ar: "خصومات حصرية لأعضاء فزعة", en: "Exclusive discounts for Dubai government employees" },
+    tagline: { ar: "خصومات حصرية لموظفي حكومة دبي", en: "Exclusive discounts for Dubai government employees" },
     eligibility: {
       ar: "لجميع موظفي الجهات والدوائر الحكومية في إمارة دبي",
       en: "For all employees of government entities and departments in the Emirate of Dubai",
