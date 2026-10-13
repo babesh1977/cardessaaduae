@@ -5,6 +5,7 @@ import logo from "@/assets/fazzaa-logo-v4.png";
 import { usePageTransition } from "@/components/PageTransition";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
+import { Button } from "@/components/ui/button";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,8 +18,8 @@ const Navbar = () => {
     e.preventDefault();
     setIsOpen(false);
     startTransition("/order", {
-      title: t("جاري تجهيز نموذج التسجيل", "Preparing your registration form"),
-      subtitle: t("لحظات وننقلك لصفحة إدخال بياناتك الشخصية", "A moment while we take you to the personal details page"),
+      title: t("جاري عرض أنواع العضويات", "Loading membership types"),
+      subtitle: t("اختر فئة بطاقتك ثم أكمل بيانات الطلب", "Pick your card category, then complete your order"),
       icon: ClipboardList,
     });
   };
@@ -29,14 +30,17 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = isHome
-    ? [
-        { label: t("الرئيسية", "Home"), href: "#hero" },
-        { label: t("العضويات", "Memberships"), href: "#memberships" },
-        { label: t("المميزات", "Features"), href: "#features" },
-        { label: t("تواصل معنا", "Contact us"), href: "#contact" },
-      ]
-    : [];
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpen]);
+
+  const navLinks = [
+    { label: t("الرئيسية", "Home"), href: isHome ? "#hero" : "/" },
+    { label: t("أنواع العضويات", "Memberships"), href: "/order" },
+    { label: t("الأسئلة الشائعة", "FAQ"), href: isHome ? "#faq" : "/#faq" },
+    { label: t("تواصل معنا", "Contact us"), href: "#contact" },
+  ];
 
   return (
     <>
@@ -48,12 +52,12 @@ const Navbar = () => {
           : "border-b border-primary-foreground/10 bg-navy/35 backdrop-blur-md"
       }`}
     >
-      <div className="container mx-auto grid h-18 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 px-4 md:h-20">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-16 w-auto md:h-20" />
+      <div className="container mx-auto grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 md:h-20 md:gap-4 md:px-4">
+        <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 ps-2" onClick={() => setIsOpen(false)}>
+          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-10 w-auto max-w-[120px] object-contain md:h-20 md:max-w-none" />
         </Link>
 
-        <ul className="hidden items-center justify-center gap-8 md:flex">
+        <ul className="hidden min-w-0 items-center justify-center gap-5 xl:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
@@ -70,51 +74,57 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LanguageToggle variant={scrolled ? "dark" : "light"} />
           <Link
           to="/order"
           onClick={goToOrder}
           className="inline-flex min-h-10 items-center rounded-lg bg-gradient-gold px-5 py-2 text-sm font-black text-accent-foreground shadow-gold transition-transform hover:-translate-y-0.5 md:inline-flex"
         >
-          {t("سجّل الآن", "Register now")}
+          {t("طلب بطاقة جديدة", "New card")}
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="col-start-3 flex shrink-0 items-center gap-2 xl:hidden">
           <LanguageToggle variant={scrolled ? "dark" : "light"} />
-          <button
-          className={`flex h-10 w-10 items-center justify-center rounded-lg border md:hidden ${scrolled ? "border-border text-foreground" : "border-primary-foreground/20 text-primary-foreground"}`}
+          <Button variant="ghost" size="icon"
+          className={`h-11 w-11 rounded-lg border xl:hidden ${scrolled || isOpen ? "border-border text-foreground" : "border-primary-foreground/20 text-primary-foreground"}`}
           onClick={() => setIsOpen(!isOpen)}
           aria-label={t("القائمة", "Menu")}
+          aria-expanded={isOpen}
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </Button>
         </div>
       </div>
 
       {isOpen && (
-        <div className="border-b border-border bg-background px-4 pb-5 pt-2 shadow-card md:hidden">
-          <ul className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="block py-2 text-sm font-medium text-foreground/70 hover:text-primary transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Link
-            to="/order"
-            className="mt-3 inline-flex items-center px-5 py-2 rounded-lg bg-gradient-gold text-accent-foreground font-semibold text-sm"
-            onClick={goToOrder}
-          >
-            {t("سجّل الآن", "Register now")}
-          </Link>
+        <div className="fixed inset-x-0 top-16 z-40 h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-background md:top-20 md:h-[calc(100dvh-5rem)] xl:hidden">
+          <div className="flex min-h-full flex-col px-5 pb-8 pt-4">
+            <ul className="flex flex-col divide-y divide-border/60">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="flex items-center justify-between py-4 text-base font-bold text-foreground transition-colors hover:text-primary"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                    <span className="text-gold">←</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-col gap-3 pt-8">
+              <Link
+                to="/order"
+                className="flex min-h-12 items-center justify-center rounded-xl bg-gradient-gold px-5 py-3 text-base font-black text-accent-foreground shadow-gold"
+                onClick={goToOrder}
+              >
+                {t("طلب بطاقة جديدة", "New card")}
+              </Link>
+            </div>
+          </div>
         </div>
       )}
     </nav>
