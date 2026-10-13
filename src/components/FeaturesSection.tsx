@@ -29,7 +29,7 @@ const FeaturesSection = () => {
 
   return (
     <section id="features" className="relative overflow-hidden bg-background py-20 md:py-28">
-      <div className="section-watermark left-0 top-8" aria-hidden="true">FAZAA</div>
+      <div className="section-watermark left-0 top-8" aria-hidden="true">ESAAD</div>
       <div className="container mx-auto px-4">
         <div className="relative mb-12 text-center md:mb-16">
           <span className="section-kicker">

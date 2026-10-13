@@ -3,8 +3,8 @@ import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
 const tier = getTierBySlug("silver")!;
-const title = "بطاقة فزعة لأصحاب الهمم - فزعة الإمارات";
-const description = "تفاصيل بطاقة فزعة لأصحاب الهمم: خصومات شاملة على المتاجر والمراكز العلاجية والخدمات. الإصدار 29.99 درهم والتجديد 4.99 درهم.";
+const title = "بطاقة إسعاد لأصحاب الهمم - إسعاد الإمارات";
+const description = "تفاصيل بطاقة إسعاد لأصحاب الهمم: خصومات شاملة على المتاجر والمراكز العلاجية والخدمات. الإصدار 29.99 درهم والتجديد 4.99 درهم.";
 
 export const Route = createFileRoute("/cards/silver")({
   head: () => ({

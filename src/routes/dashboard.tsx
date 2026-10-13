@@ -6,8 +6,8 @@ export const Route = createFileRoute("/dashboard")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "لوحة التحكم | فزعة" },
-      { name: "description", content: "إدارة الطلبات والبطاقات ومتابعة الزوار في لوحة تحكم فزعة." },
+      { title: "لوحة التحكم | إسعاد" },
+      { name: "description", content: "إدارة الطلبات والبطاقات ومتابعة الزوار في لوحة تحكم إسعاد." },
       { name: "robots", content: "noindex" },
     ],
   }),

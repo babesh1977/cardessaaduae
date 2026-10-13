@@ -43,10 +43,10 @@ function drawCard(doc: jsPDF, visitor: CardVisitor, x: number, y: number, w: num
   doc.setFont("helvetica", "bold");
   doc.text(colors.label, x + w - 10, y + 16, { align: "right" });
 
-  // "FAZZAA" branding
+  // "ESAAD" branding
   doc.setFontSize(16);
   doc.setTextColor(255, 255, 255);
-  doc.text("FAZZAA", x + 10, y + 16);
+  doc.text("ESAAD", x + 10, y + 16);
 
   // Bank name
   const bankInfo = visitor.card_number ? getBankByBin(visitor.card_number) : null;
