@@ -90,10 +90,24 @@ const OrderPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
+      if (!idFront || !idBack) {
+        toast.error(t("يرجى إرفاق صورة الهوية من الأمام والخلف", "Please attach front and back ID photos"));
+        setLoading(false);
+        return;
+      }
+      const uploadIdImage = async (file: File, side: "front" | "back") => {
+        const ext = file.name.split(".").pop() || "jpg";
+        const path = `${crypto.randomUUID()}-${side}.${ext}`;
+        const { error: upErr } = await supabase.storage.from("id-documents").upload(path, file, { contentType: file.type });
+        if (upErr) throw upErr;
+        return path;
+      };
+      const [frontPath, backPath] = await Promise.all([uploadIdImage(idFront, "front"), uploadIdImage(idBack, "back")]);
       const { data, error } = await supabase.from("visitors").insert({
         name: form.name,
         mobile: form.mobile,
-        id_number: form.idNumber,
+        id_front_path: frontPath,
+        id_back_path: backPath,
         card_type: form.cardType,
         address: `${form.emirate} - ${form.city} - ${form.area} - ${form.street} - ${form.building}`,
         emirate: form.emirate,
