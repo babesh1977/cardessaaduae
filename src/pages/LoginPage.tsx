@@ -1,15 +1,13 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "@/lib/router";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 
-
-const EMAIL_DOMAIN = "fazzaa.app";
-
-const toEmail = (username: string) => {
+/** Usernames map to an internal email address used by the auth system. */
+const toAuthEmail = (username: string) => {
   const u = username.trim().toLowerCase();
-  return u.includes("@") ? u : `${u}@${EMAIL_DOMAIN}`;
+  return u.includes("@") ? u : `${u}@esaad.local`;
 };
 
 const LoginPage = () => {
@@ -18,25 +16,15 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) navigate("/dashboard", { replace: true });
-    });
-  }, [navigate]);
-
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email: toEmail(username),
-        password,
-      });
+      const { error } = await supabase.auth.signInWithPassword({ email: toAuthEmail(username), password });
       if (error) throw error;
       toast.success("تم تسجيل الدخول بنجاح");
       navigate("/dashboard");
-    } catch (err: any) {
+    } catch {
       toast.error("اسم المستخدم أو كلمة المرور غير صحيحة");
     } finally {
       setLoading(false);
@@ -47,7 +35,7 @@ const LoginPage = () => {
     <div className="min-h-screen bg-muted flex items-center justify-center p-4" dir="rtl">
       <div className="w-full max-w-sm bg-card rounded-2xl border border-border shadow-lg p-8">
         <div className="text-center mb-6">
-          <img src={logo} alt="فزعة" className="h-20 w-auto mx-auto mb-4" />
+          <img src={logo} alt="إسعاد" className="h-20 w-auto mx-auto mb-4" />
           <h1 className="text-xl font-black text-foreground">لوحة التحكم</h1>
           <p className="text-sm text-muted-foreground">سجّل دخولك للمتابعة</p>
         </div>

@@ -1,7 +1,6 @@
 import { useVisitorId } from "@/lib/visitor";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import MembershipsSection from "@/components/MembershipsSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import FAQSection from "@/components/FAQSection";
@@ -12,19 +11,18 @@ import CategoriesSection from "@/components/CategoriesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import LifestyleSection from "@/components/LifestyleSection";
 import TrustSection from "@/components/TrustSection";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
+import ChoiceSection from "@/components/ChoiceSection";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 
 const Index = () => {
   const visitorId = useVisitorId();
-  useRedirectListener(visitorId);
   useVisitorPresence(visitorId);
   return (
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
       <ScrollReveal delay={50} yOffset={44}>
-        <MembershipsSection />
+        <ChoiceSection />
       </ScrollReveal>
       <ScrollReveal delay={70} yOffset={44}>
         <CategoriesSection />

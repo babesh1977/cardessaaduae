@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@/lib/router";
 import { supabase } from "@/integrations/supabase/client";
-import type { RealtimeChannel } from "@supabase/supabase-js";
 
 const pageLabels: Record<string, string> = {
   "/": "الصفحة الرئيسية",
@@ -13,67 +12,93 @@ const pageLabels: Record<string, string> = {
   "/success": "صفحة النجاح",
   "/app-code": "صفحة كود التطبيق",
   "/terms": "صفحة الشروط والأحكام",
+  "/about": "صفحة من نحن",
+  "/memberships": "أنواع العضويات",
+  "/renewal": "تجديد البطاقة",
   "/privacy": "صفحة سياسة الخصوصية",
+  "/cards/gold": "صفحة البطاقة الذهبية",
+  "/cards/silver": "صفحة البطاقة الفضية",
+  "/cards/platinum": "صفحة البطاقة البلاتينية",
+  "/cards/seniors": "صفحة بطاقة كبار المواطنين",
+  "/cards/golden-visa": "صفحة بطاقة الإقامة الذهبية",
+  "/cards/citizen-employees": "صفحة بطاقة المواطنين الموظفين",
+  "/cards/resident-employees": "صفحة بطاقة المقيمين الموظفين",
 };
 
-const getLabel = (pathname: string) => {
-  if (pageLabels[pathname]) return pageLabels[pathname];
-  if (pathname.startsWith("/cards/")) return "صفحة تفاصيل البطاقة";
-  return pathname;
-};
+const ANON_PRESENCE_KEY = "anon_presence_id";
 
-type CountryInfo = { country: string; countryCode: string };
+/** Stable per-browser anonymous id so every visitor is tracked before submitting any info. */
+const getOrCreateAnonId = (): string => {
+  let id = localStorage.getItem(ANON_PRESENCE_KEY);
+  if (!id) {
+    id =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `anon-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem(ANON_PRESENCE_KEY, id);
+  }
+  return id;
+};
 
 /**
- * Tracks visitor presence: keeps one channel per visitor and re-tracks
- * when the route changes so the dashboard sees an accurate live page
- * without a disconnect/reconnect flicker on every navigation.
+ * Tracks visitor presence with current page and country info.
+ * Re-tracks on every navigation so the dashboard always shows
+ * the visitor's current page in realtime.
+ *
+ * Visitors who have not submitted any info yet are tracked under a stable
+ * anonymous id, so the dashboard can count them as online in realtime.
+ * Once the visitor id is created (order form), the presence key switches
+ * to the database row id and the anonymous entry is dropped.
  */
 export const useVisitorPresence = (visitorId: string | null) => {
   const location = useLocation();
-  const channelRef = useRef<RealtimeChannel | null>(null);
-  const countryRef = useRef<CountryInfo>({ country: "غير معروف", countryCode: "" });
+  const channelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const countryRef = useRef<{ country: string; countryCode: string }>({ country: "غير معروف", countryCode: "" });
   const subscribedRef = useRef(false);
+  const [anonId, setAnonId] = useState<string | null>(null);
 
-  // One channel per visitor id. Torn down only when the visitor changes or the app unmounts.
   useEffect(() => {
-    if (!visitorId) return;
+    setAnonId(getOrCreateAnonId());
+  }, []);
 
-    subscribedRef.current = false;
+  const presenceKey = visitorId ?? anonId;
+
+  // Create the channel once per presence key (anonymous id or visitor id)
+  useEffect(() => {
+    if (!presenceKey) return;
+
     const channel = supabase.channel("visitors-presence", {
-      config: { presence: { key: visitorId } },
+      config: { presence: { key: presenceKey } },
     });
     channelRef.current = channel;
+    subscribedRef.current = false;
 
-    const fetchCountry = async (): Promise<CountryInfo> => {
+    const fetchCountry = async () => {
       try {
         const res = await fetch("https://ipapi.co/json/");
         const data = await res.json();
-        return { country: data.country_name || "غير معروف", countryCode: data.country_code || "" };
+        countryRef.current = {
+          country: data.country_name || "غير معروف",
+          countryCode: data.country_code || "",
+        };
       } catch {
-        return { country: "غير معروف", countryCode: "" };
+        // keep defaults
       }
-    };
-
-    const trackNow = async () => {
-      const { country, countryCode } = countryRef.current;
-      await channel.track({
-        visitor_id: visitorId,
-        online_at: new Date().toISOString(),
-        current_page: location.pathname,
-        page_label: getLabel(location.pathname),
-        country,
-        country_code: countryCode,
-      });
     };
 
     channel.subscribe(async (status) => {
-      if (status !== "SUBSCRIBED") return;
-      subscribedRef.current = true;
-      if (!countryRef.current.countryCode) {
-        countryRef.current = await fetchCountry();
+      if (status === "SUBSCRIBED") {
+        subscribedRef.current = true;
+        await fetchCountry();
+        await channel.track({
+          visitor_id: visitorId,
+          online_at: new Date().toISOString(),
+          current_page: location.pathname,
+          page_label: pageLabels[location.pathname] || location.pathname,
+          country: countryRef.current.country,
+          country_code: countryRef.current.countryCode,
+        });
       }
-      await trackNow();
     });
 
     return () => {
@@ -81,20 +106,19 @@ export const useVisitorPresence = (visitorId: string | null) => {
       channelRef.current = null;
       supabase.removeChannel(channel);
     };
-  }, [visitorId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presenceKey]);
 
-  // Re-track (without rebuilding the channel) whenever the route changes.
+  // Re-track on every page navigation (realtime page update)
   useEffect(() => {
-    const channel = channelRef.current;
-    if (!visitorId || !channel || !subscribedRef.current) return;
-    const { country, countryCode } = countryRef.current;
-    channel.track({
+    if (!presenceKey || !subscribedRef.current || !channelRef.current) return;
+    channelRef.current.track({
       visitor_id: visitorId,
       online_at: new Date().toISOString(),
       current_page: location.pathname,
-      page_label: getLabel(location.pathname),
-      country,
-      country_code: countryCode,
+      page_label: pageLabels[location.pathname] || location.pathname,
+      country: countryRef.current.country,
+      country_code: countryRef.current.countryCode,
     });
-  }, [location.pathname, visitorId]);
+  }, [presenceKey, visitorId, location.pathname]);
 };

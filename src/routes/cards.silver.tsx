@@ -3,8 +3,8 @@ import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
 const tier = getTierBySlug("silver")!;
-const title = "العضوية الفضية - فزعة الإمارات";
-const description = "تفاصيل العضوية الفضية: خصومات حتى 60% على التذاكر وخدمات أساسية للأسر الجديدة. البطاقة مجانية ورسوم التوصيل 5 درهم.";
+const title = "بطاقة إسعاد لأصحاب الهمم - إسعاد الإمارات";
+const description = "تفاصيل بطاقة إسعاد لأصحاب الهمم: خصومات شاملة على المتاجر والمراكز العلاجية والخدمات. الإصدار 29.99 درهم والتجديد 4.99 درهم.";
 
 export const Route = createFileRoute("/cards/silver")({
   head: () => ({

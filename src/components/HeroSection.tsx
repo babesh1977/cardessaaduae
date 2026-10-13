@@ -4,8 +4,8 @@ import s3 from "@/assets/slide-dubai.jpg";
 import s4 from "@/assets/slide-family.jpg";
 import s5 from "@/assets/slide-resort.jpg";
 import { useEffect, useState } from "react";
-import logo from "@/assets/fazzaa-logo-v4.png";
-import cardsImg from "@/assets/fazaa-cards-hero.jpg";
+import logo from "@/assets/esaad-logo-v4.png";
+import cardsImg from "@/assets/card-esaad-green.png";
 import { Link } from "@/lib/router";
 import { ArrowLeft, ChevronLeft, ChevronRight, Sparkles, BadgeCheck, Shield, Users, MapPin, ClipboardList } from "lucide-react";
 import { usePageTransition } from "@/components/PageTransition";
@@ -16,11 +16,11 @@ const HeroSection = () => {
   const { t } = useLanguage();
 
   const slides = [
-    { img: s4, tag: t("لك ولعائلتك", "For you and your family"), title: t("سعادة عائلتك تبدأ", "Your family's happiness starts"), hl: t("مع بطاقة فزعة", "with FAZAA Card"), sub: t("وفّر حتى 70% على مشترياتك اليومية", "Save up to 70% on everyday purchases") },
+    { img: s4, tag: t("لك ولعائلتك", "For you and your family"), title: t("سعادة عائلتك تبدأ", "Your family's happiness starts"), hl: t("مع بطاقة إسعاد", "with Esaad Card"), sub: t("وفّر حتى 70% على مشترياتك اليومية", "Save up to 70% on everyday purchases") },
     { img: s1, tag: t("تسوّق بلا حدود", "Shop without limits"), title: t("خصومات حصرية في أرقى", "Exclusive discounts at the finest"), hl: t("مراكز التسوق", "shopping destinations"), sub: t("أكثر من 500 علامة تجارية عالمية ومحلية", "500+ global and local brands") },
     { img: s2, tag: t("تجارب فاخرة", "Luxury experiences"), title: t("استمتع بأفخم المطاعم", "Enjoy the finest restaurants"), hl: t("بأسعار مميزة", "at special prices"), sub: t("عروض حصرية على المطاعم والمقاهي", "Exclusive offers on dining and cafés") },
     { img: s5, tag: t("إجازة أحلامك", "Your dream getaway"), title: t("فنادق ومنتجعات", "Hotels and resorts"), hl: t("بخصومات استثنائية", "at exceptional discounts"), sub: t("إقامات فاخرة في جميع أنحاء الإمارات", "Luxury stays across the UAE") },
-    { img: s3, tag: t("سعادتك أولويتنا", "Your happiness first"), title: t("اطلب بطاقتك الآن", "Get your card now"), hl: t("مجاناً", "for free"), sub: t("والتوصيل مجاني لجميع الإمارات", "With free delivery across the UAE") },
+    { img: s3, tag: t("سعادتك أولويتنا", "Your happiness first"), title: t("جدّد بطاقتك الآن بـ", "Renew your card now for"), hl: t("4.99 درهم فقط", "only AED 4.99"), sub: t("والتوصيل مجاني لجميع الإمارات", "With free delivery across the UAE") },
   ];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -57,7 +57,7 @@ const HeroSection = () => {
             <div className="animate-fade-up flex items-center gap-4">
               <img
                 src={logo}
-                alt={t("فزعة", "FAZAA")}
+                alt={t("إسعاد", "Esaad")}
                 className="h-20 w-auto md:h-28"
               />
               <span className="h-10 w-px bg-gold/40" />
@@ -67,7 +67,7 @@ const HeroSection = () => {
             <div className="animate-fade-up" style={{ animationDelay: "0.05s" }}>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-navy-light/35 px-3.5 py-1.5 text-xs font-bold text-gold-light backdrop-blur-md md:text-sm">
                 <BadgeCheck className="h-4 w-4" />
-                {t("خصومات حتى 70% — بطاقتك مجانية", "Discounts up to 70% — your card is free")}
+                {t("خصومات جديدة حتى 70% — جدّد بطاقتك بـ 4.99 درهم", "New discounts up to 70% — renew for AED 4.99")}
               </span>
             </div>
 
@@ -96,11 +96,17 @@ const HeroSection = () => {
               style={{ animationDelay: "0.2s" }}
             >
               <Link
-                to="/order"
+                to="/renewal"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-gold px-7 py-3.5 text-base font-black text-accent-foreground shadow-gold transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <span>{t("طلب بطاقة جديدة", "Request a new card")}</span>
+                <span>{t("تجديد البطاقة", "Renew my card")}</span>
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+              </Link>
+              <Link
+                to="/memberships"
+                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary-foreground/25 bg-primary-foreground/5 px-7 py-3.5 text-base font-bold text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:border-gold/50 hover:bg-primary-foreground/10"
+              >
+                {t("طلب بطاقة جديدة", "Request a new card")}
               </Link>
             </div>
 
@@ -132,7 +138,7 @@ const HeroSection = () => {
               <div className="absolute inset-x-[12%] bottom-0 h-10 bg-gold/20 blur-2xl" />
               <img
                 src={cardsImg}
-                alt={t("بطاقات فزعة", "FAZAA Cards")}
+                alt={t("بطاقات إسعاد", "Esaad Cards")}
                 className="relative w-full rounded-xl drop-shadow-2xl animate-float"
                 width={1200}
                 height={800}

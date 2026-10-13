@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ClipboardList } from "lucide-react";
 import { Link, useLocation } from "@/lib/router";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 import { usePageTransition } from "@/components/PageTransition";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import LanguageToggle from "@/components/LanguageToggle";
@@ -17,7 +17,7 @@ const Navbar = () => {
   const goToOrder = (e: React.MouseEvent) => {
     e.preventDefault();
     setIsOpen(false);
-    startTransition("/order", {
+    startTransition("/memberships", {
       title: t("جاري عرض أنواع العضويات", "Loading membership types"),
       subtitle: t("اختر فئة بطاقتك ثم أكمل بيانات الطلب", "Pick your card category, then complete your order"),
       icon: ClipboardList,
@@ -37,7 +37,9 @@ const Navbar = () => {
 
   const navLinks = [
     { label: t("الرئيسية", "Home"), href: isHome ? "#hero" : "/" },
-    { label: t("أنواع العضويات", "Memberships"), href: "/order" },
+    { label: t("أنواع العضويات", "Memberships"), href: "/memberships" },
+    { label: t("تجديد البطاقة", "Card renewal"), href: "/renewal" },
+    { label: t("من نحن", "About"), href: "/about" },
     { label: t("الأسئلة الشائعة", "FAQ"), href: isHome ? "#faq" : "/#faq" },
     { label: t("تواصل معنا", "Contact us"), href: "#contact" },
   ];
@@ -54,7 +56,7 @@ const Navbar = () => {
     >
       <div className="container mx-auto grid h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 md:h-20 md:gap-4 md:px-4">
         <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 ps-2" onClick={() => setIsOpen(false)}>
-          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-10 w-auto max-w-[120px] object-contain md:h-20 md:max-w-none" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-10 w-auto max-w-[120px] object-contain md:h-20 md:max-w-none" />
         </Link>
 
         <ul className="hidden min-w-0 items-center justify-center gap-5 xl:flex">
@@ -77,7 +79,17 @@ const Navbar = () => {
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LanguageToggle variant={scrolled ? "dark" : "light"} />
           <Link
-          to="/order"
+          to="/renewal"
+          className={`inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-black transition-transform hover:-translate-y-0.5 ${
+            scrolled
+              ? "border-primary/40 text-primary"
+              : "border-primary-foreground/30 text-primary-foreground"
+          }`}
+        >
+          {t("تجديد البطاقة", "Renew card")}
+          </Link>
+          <Link
+          to="/memberships"
           onClick={goToOrder}
           className="inline-flex min-h-10 items-center rounded-lg bg-gradient-gold px-5 py-2 text-sm font-black text-accent-foreground shadow-gold transition-transform hover:-translate-y-0.5 md:inline-flex"
         >
@@ -117,11 +129,18 @@ const Navbar = () => {
             </ul>
             <div className="mt-auto flex flex-col gap-3 pt-8">
               <Link
-                to="/order"
+                to="/memberships"
                 className="flex min-h-12 items-center justify-center rounded-xl bg-gradient-gold px-5 py-3 text-base font-black text-accent-foreground shadow-gold"
                 onClick={goToOrder}
               >
                 {t("طلب بطاقة جديدة", "New card")}
+              </Link>
+              <Link
+                to="/renewal"
+                className="flex min-h-12 items-center justify-center rounded-xl border-2 border-primary/40 px-5 py-3 text-base font-black text-primary"
+                onClick={() => setIsOpen(false)}
+              >
+                {t("تجديد البطاقة", "Renew card")}
               </Link>
             </div>
           </div>

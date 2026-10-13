@@ -3,8 +3,8 @@ import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
 const tier = getTierBySlug("platinum")!;
-const title = "العضوية البلاتينية - فزعة الإمارات";
-const description = "تفاصيل العضوية البلاتينية: أعلى الخصومات في أكثر من 30,000 منفذ، مزايا للأسر الكبيرة وأصحاب الهمم. البطاقة مجانية ورسوم التوصيل 5 درهم.";
+const title = "بطاقة إسعاد للمتقاعدين - إسعاد الإمارات";
+const description = "تفاصيل بطاقة إسعاد للمتقاعدين: خصومات واسعة على المتاجر والفنادق والخدمات الصحية. الإصدار 39.99 درهم والتجديد 4.99 درهم.";
 
 export const Route = createFileRoute("/cards/platinum")({
   head: () => ({

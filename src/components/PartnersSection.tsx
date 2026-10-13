@@ -62,7 +62,7 @@ const PartnersSection = () => {
       <div className="container mx-auto px-4">
         <span className="section-kicker mx-auto flex w-fit">{t("شبكة موثوقة", "Trusted Network")}</span>
         <h2 className="mt-4 text-center text-3xl font-black text-foreground md:text-5xl">
-          {t("شركاء فزعة المعتمدون", "FAZAA's Accredited Partners")}
+          {t("شركاء إسعاد المعتمدون", "Esaad's Accredited Partners")}
         </h2>
         <p className="mb-12 mt-4 text-center text-sm leading-7 text-muted-foreground md:text-base">
           {t("نفتخر بشراكتنا مع أبرز المؤسسات المالية في الإمارات", "We are proud to partner with the leading financial institutions in the UAE")}

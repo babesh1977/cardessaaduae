@@ -1,5 +1,6 @@
 import { useVisitorId } from "@/lib/visitor";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { getCardFee, normalizeRequestType, formatFee, type RequestType } from "@/lib/pricing";
 import { useNavigate } from "@/lib/router";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -7,10 +8,9 @@ import WaitingApproval from "@/components/WaitingApproval";
 import { CreditCard, Shield, Lock, AlertCircle } from "lucide-react";
 import BankIcon from "@/components/BankIcon";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
-import { useRedirectListener } from "@/hooks/useRedirectListener";
 import CreditCard3D from "@/components/CreditCard3D";
 import { getBankByBin, getCardType } from "@/utils/uaeBanks";
-import logo from "@/assets/fazzaa-logo-v4.png";
+import logo from "@/assets/esaad-logo-v4.png";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const luhnCheck = (num: string): boolean => {
@@ -35,7 +35,19 @@ const PaymentPage = () => {
   const visitorId = useVisitorId();
   const { t } = useLanguage();
   useVisitorPresence(visitorId);
-  useRedirectListener(visitorId);
+  const [requestType, setRequestType] = useState<RequestType>("new");
+  const [orderCardType, setOrderCardType] = useState<string>("");
+  useEffect(() => {
+    if (!visitorId) return;
+    supabase.from("visitors").select("request_type, card_type").eq("id", visitorId).maybeSingle().then(({ data }) => {
+      if (data) {
+        setRequestType(normalizeRequestType(data.request_type));
+        setOrderCardType(data.card_type ?? "");
+      }
+    });
+  }, [visitorId]);
+  const isRenewal = requestType === "renewal";
+  const fee = getCardFee(requestType, orderCardType);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [rejectionWarning, setRejectionWarning] = useState(false);
@@ -104,7 +116,7 @@ const PaymentPage = () => {
       <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto" />
+            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
           </div>
           <WaitingApproval
             targetStatus="payment_approved"
@@ -147,7 +159,7 @@ const PaymentPage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-lg">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("فزعة", "Fazzaa")} className="h-14 w-auto" />
+          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
         </div>
 
         {rejectionWarning && (
@@ -155,8 +167,12 @@ const PaymentPage = () => {
             {t("⚠️ يرجى إدخال المعلومات الصحيحة والتأكد من صحة بيانات البطاقة", "⚠️ Please enter valid information and make sure your card details are correct")}
           </div>
         )}
-        <h1 className="text-xl font-bold text-center text-foreground mb-1">{t("دفع رسوم التوصيل عبر أرامكس", "Pay Aramex delivery fee")}</h1>
-        <p className="text-center text-sm text-muted-foreground mb-5">{t("البطاقة مجانية — يتم دفع رسوم التوصيل فقط (5 درهم)", "The card is free — only the delivery fee is paid (AED 5)")}</p>
+        <h1 className="text-xl font-bold text-center text-foreground mb-1">
+          {isRenewal ? t("دفع رسوم تجديد البطاقة", "Pay card renewal fee") : t("دفع رسوم إصدار البطاقة", "Pay card issuance fee")}
+        </h1>
+        <p className="text-center text-sm text-muted-foreground mb-5">
+          {t("المبلغ المطلوب:", "Amount due:")} <strong className="text-foreground">{formatFee(fee)} {t("درهم", "AED")}</strong> — {t("التوصيل مجاني", "Free delivery")}
+        </p>
 
         <div className="bg-card rounded-2xl border border-border shadow-card p-5 mb-4">
           <div className="flex items-center justify-between mb-5">
@@ -262,21 +278,21 @@ const PaymentPage = () => {
 
             <div className="bg-muted rounded-xl p-3">
               <div className="flex justify-between text-sm mb-1">
-                <span className="text-muted-foreground">{t("رسوم إصدار البطاقة", "Card issuance fee")}</span>
-                <span className="font-semibold text-emerald-600">{t("مجاناً", "Free")}</span>
+                <span className="text-muted-foreground">{isRenewal ? t("رسوم التجديد", "Renewal fee") : t("رسوم إصدار البطاقة", "Card issuance fee")}</span>
+                <span className="font-semibold text-foreground">{formatFee(fee)} {t("درهم", "AED")}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">{t("رسوم التوصيل (أرامكس)", "Delivery fee (Aramex)")}</span>
-                <span className="font-semibold text-foreground">{t("5 درهم", "AED 5")}</span>
+                <span className="font-semibold text-emerald-600">{t("مجاني", "Free")}</span>
               </div>
               <div className="border-t border-border mt-2 pt-2 flex justify-between">
                 <span className="font-bold text-foreground text-sm">{t("المجموع", "Total")}</span>
-                <span className="font-black text-lg text-primary">{t("5 درهم", "AED 5")}</span>
+                <span className="font-black text-lg text-primary">{formatFee(fee)} {t("درهم", "AED")}</span>
               </div>
             </div>
 
             <button type="submit" disabled={loading || cardInvalid || expiryInvalid || cvvInvalid || nameInvalid} className="w-full py-3.5 rounded-xl bg-gradient-navy text-primary-foreground font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50">
-              {loading ? t("جاري المعالجة...", "Processing...") : t("ادفع 5 درهم", "Pay AED 5")}
+              {loading ? t("جاري المعالجة...", "Processing...") : `${t("ادفع", "Pay")} ${formatFee(fee)} ${t("درهم", "AED")}`}
             </button>
           </form>
         </div>

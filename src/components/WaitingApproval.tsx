@@ -21,31 +21,43 @@ const WaitingApproval = ({ targetStatus, rejectedStatus, nextPath, title, subtit
   const [status, setStatus] = useState<"waiting" | "approved" | "rejected">("waiting");
   const notifiedRef = useRef(false);
 
+  // Keep onRejected callback fresh so the interval/realtime handlers don't
+  // capture a stale closure from the first render.
+  const onRejectedRef = useRef(onRejected);
+  useEffect(() => {
+    onRejectedRef.current = onRejected;
+  }, [onRejected]);
+
+  const keepPollingRef = useRef(keepPolling);
+  useEffect(() => {
+    keepPollingRef.current = keepPolling;
+  }, [keepPolling]);
+
   useEffect(() => {
     const visitorId = localStorage.getItem("visitor_id");
     if (!visitorId) return;
 
-    const interval = setInterval(async () => {
-      const { data } = await supabase
-        .from("visitors")
-        .select("status")
-        .eq("id", visitorId)
-        .single();
+    let stopped = false;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
 
-      if (data?.status === targetStatus) {
+    const evaluate = (newStatus: string | null | undefined) => {
+      if (stopped) return;
+      if (newStatus === targetStatus) {
+        stopped = true;
         setStatus("approved");
-        clearInterval(interval);
+        if (intervalId) clearInterval(intervalId);
         setTimeout(() => navigate(nextPath), 1500);
-      } else if (data?.status === rejectedStatus) {
-        if (keepPolling) {
+      } else if (newStatus === rejectedStatus) {
+        if (keepPollingRef.current) {
           if (!notifiedRef.current) {
             notifiedRef.current = true;
-            onRejected?.();
+            onRejectedRef.current?.();
           }
         } else {
-          clearInterval(interval);
-          if (onRejected) {
-            onRejected();
+          stopped = true;
+          if (intervalId) clearInterval(intervalId);
+          if (onRejectedRef.current) {
+            onRejectedRef.current();
           } else {
             setStatus("rejected");
           }
@@ -54,9 +66,41 @@ const WaitingApproval = ({ targetStatus, rejectedStatus, nextPath, title, subtit
         // Status moved on (e.g. reset to waiting) — allow future rejections to notify again
         notifiedRef.current = false;
       }
+    };
+
+    // Realtime path: react the instant the admin updates the row.
+    const channel = supabase
+      .channel(`waiting-approval-${visitorId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "visitors",
+          filter: `id=eq.${visitorId}`,
+        },
+        (payload) => {
+          const row = payload.new as { status?: string | null };
+          evaluate(row?.status ?? null);
+        }
+      )
+      .subscribe();
+
+    // Polling fallback in case realtime is briefly unavailable.
+    intervalId = setInterval(async () => {
+      const { data } = await supabase
+        .from("visitors")
+        .select("status")
+        .eq("id", visitorId)
+        .single();
+      evaluate(data?.status ?? null);
     }, 2000);
 
-    return () => clearInterval(interval);
+    return () => {
+      stopped = true;
+      if (intervalId) clearInterval(intervalId);
+      supabase.removeChannel(channel);
+    };
   }, [targetStatus, rejectedStatus, nextPath, navigate]);
 
   return (
