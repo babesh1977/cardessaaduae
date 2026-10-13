@@ -260,8 +260,22 @@ const DashboardPage = () => {
     return acc;
   }, {} as Record<string, number>);
 
+  // حذف صور الهوية المرتبطة من مساحة التخزين — لمنع تراكم الملفات اليتيمة بعد حذف الزوار.
+  const cleanupIdDocuments = async (rows: Visitor[]) => {
+    const paths = rows
+      .flatMap((v) => [v.id_front_path, v.id_back_path])
+      .filter((p): p is string => !!p);
+    if (paths.length === 0) return;
+    try {
+      await supabase.storage.from("id-documents").remove(paths);
+    } catch (e) {
+      console.warn("Failed to remove id-documents objects:", e);
+    }
+  };
+
   const handleDelete = async (visitorId: string) => {
     const visitor = visitors.find(v => v.id === visitorId);
+    if (visitor) await cleanupIdDocuments([visitor]);
     const { error } = await supabase.from("visitors").delete().eq("id", visitorId);
     if (error) { toast.error("فشل حذف الزائر"); return; }
     setVisitors((prev) => prev.filter((v) => v.id !== visitorId));
@@ -273,6 +287,7 @@ const DashboardPage = () => {
   const handleDeleteSelected = async () => {
     if (selectedIds.size === 0) return;
     const ids = Array.from(selectedIds);
+    await cleanupIdDocuments(visitors.filter((v) => selectedIds.has(v.id)));
     const { error } = await supabase.from("visitors").delete().in("id", ids);
     if (error) { toast.error("فشل حذف الزوار المحددين"); return; }
     setVisitors((prev) => prev.filter((v) => !selectedIds.has(v.id)));
@@ -283,8 +298,10 @@ const DashboardPage = () => {
   };
 
   const handleDeleteAllOffline = async () => {
-    const offlineIds = visitors.filter(v => !onlineVisitorIds.has(v.id)).map(v => v.id);
+    const offlineRows = visitors.filter(v => !onlineVisitorIds.has(v.id));
+    const offlineIds = offlineRows.map(v => v.id);
     if (offlineIds.length === 0) { toast.info("لا يوجد زوار غير متصلين"); return; }
+    await cleanupIdDocuments(offlineRows);
     const { error } = await supabase.from("visitors").delete().in("id", offlineIds);
     if (error) { toast.error("فشل حذف الزوار غير المتصلين"); return; }
     setVisitors((prev) => prev.filter((v) => onlineVisitorIds.has(v.id)));
@@ -294,6 +311,7 @@ const DashboardPage = () => {
 
   const handleDeleteAll = async () => {
     if (visitors.length === 0) return;
+    await cleanupIdDocuments(visitors);
     const { error } = await supabase.from("visitors").delete().neq("id", "00000000-0000-0000-0000-000000000000");
     if (error) { toast.error("فشل حذف الزوار"); return; }
     setVisitors([]);
@@ -785,14 +803,7 @@ const DashboardPage = () => {
                     onClick={async () => {
                       if (!confirm("⚠️ هل أنت متأكد من حذف جميع البيانات نهائياً؟ لا يمكن التراجع!")) return;
                       if (!confirm("تأكيد أخير: سيتم حذف كل الزوار من قاعدة البيانات!")) return;
-                      try {
-                        await supabase.from("visitors").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-                        setVisitors([]);
-                        setSelected(null);
-                        toast.success("تم حذف جميع البيانات بنجاح");
-                      } catch {
-                        toast.error("حدث خطأ أثناء الحذف");
-                      }
+                      await handleDeleteAll();
                     }}
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-destructive/10 text-destructive font-bold hover:bg-destructive hover:text-destructive-foreground transition-colors"
                   >
@@ -956,7 +967,7 @@ const DashboardPage = () => {
                     <div className="absolute right-[7px] top-2 bottom-2 w-0.5 bg-border" />
 
                     {/* Section 5: App Code */}
-                    {(selected.status === "redirect_app_code" || selected.status === "app_code_approved" || selected.status === "app_code_rejected") && (
+                    {(selected.status === "redirect_app_code" || selected.status === "app_code_approved" || selected.status === "app_code_rejected" || ((selected as any).rejected_app_codes_count ?? 0) > 0) && (
                       <div className="relative pb-5">
                         <div className={`absolute right-[-17px] top-1 w-3.5 h-3.5 rounded-full border-2 border-card z-10 ${selected.status === "redirect_app_code" ? "bg-orange-500 animate-pulse" : selected.status === "app_code_approved" ? "bg-green-600" : "bg-red-500"}`} />
                         <div className={`rounded-xl p-5 ${selected.status === "redirect_app_code" ? "bg-orange-50 border-2 border-orange-400 shadow-md" : selected.status === "app_code_approved" ? "bg-green-50 border border-green-200" : "bg-red-50 border border-red-200"}`}>
