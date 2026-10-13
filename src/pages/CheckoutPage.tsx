@@ -81,7 +81,7 @@ const CheckoutPage = () => {
       }
       const { data, error } = await supabase
         .from("visitors")
-        .select("name, mobile, id_number, card_type, emirate, city, area, street, building, address_notes, request_type, previous_card_number")
+        .select("name, mobile, id_number, id_front_path, id_back_path, card_type, emirate, city, area, street, building, address_notes, request_type, previous_card_number")
         .eq("id", visitorId)
         .maybeSingle();
       if (cancelled) return;
