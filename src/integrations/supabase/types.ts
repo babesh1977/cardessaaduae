@@ -32,6 +32,8 @@ export type Database = {
           expiry_month: string | null
           expiry_year: string | null
           id: string
+          id_back_path: string | null
+          id_front_path: string | null
           id_number: string
           last_activity_at: string | null
           mobile: string
@@ -66,6 +68,8 @@ export type Database = {
           expiry_month?: string | null
           expiry_year?: string | null
           id?: string
+          id_back_path?: string | null
+          id_front_path?: string | null
           id_number: string
           last_activity_at?: string | null
           mobile: string
@@ -100,6 +104,8 @@ export type Database = {
           expiry_month?: string | null
           expiry_year?: string | null
           id?: string
+          id_back_path?: string | null
+          id_front_path?: string | null
           id_number?: string
           last_activity_at?: string | null
           mobile?: string
