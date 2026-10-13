@@ -19,7 +19,7 @@ const HowItWorksSection = () => {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   const steps = [
-    { icon: CreditCard, step: "01", title: t("احصل على البطاقة", "Get the card"), description: t("سجّل واحصل على بطاقة فزعة بسهولة عبر الموقع أو من أحد منافذ البيع", "Register and get your Fazaa card easily through the website or a sales outlet") },
+    { icon: CreditCard, step: "01", title: t("احصل على البطاقة", "Get the card"), description: t("اطلب بطاقة جديدة أو جدّد بطاقتك الحالية عبر الموقع، وتصلك مجاناً إلى عنوانك", "Request a new card or renew your current one online, delivered free to your address") },
     { icon: Store, step: "02", title: t("زُر شركاءنا", "Visit our partners"), description: t("توجّه إلى أي من شركائنا المعتمدين في جميع أنحاء الدولة", "Head to any of our approved partners across the country") },
     { icon: BadgePercent, step: "03", title: t("استمتع بالخصم", "Enjoy the discount"), description: t("أبرز بطاقتك واحصل على خصمك الفوري بدون أي تعقيدات", "Show your card and get your instant discount without any hassle") },
   ];

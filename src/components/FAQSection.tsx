@@ -11,45 +11,45 @@ const FAQSection = () => {
 
   const faqs = [
     {
-      question: t("ما هي بطاقة فزعة؟", "What is the Fazzaa card?"),
+      question: t("ما هي بطاقة فزعة؟", "What is the FAZAA card?"),
       answer: t(
         "بطاقة فزعة هي بطاقة خصومات وامتيازات تمنح حاملها عروضاً حصرية لدى مئات الشركاء المعتمدين في مختلف القطاعات داخل دولة الإمارات العربية المتحدة.",
-        "The Fazzaa card is a discounts and privileges card that gives its holder exclusive offers from hundreds of accredited partners across various sectors within the United Arab Emirates.",
+        "The FAZAA card is a discounts and privileges card that gives its holder exclusive offers from hundreds of accredited partners across various sectors within the United Arab Emirates.",
       ),
     },
     {
-      question: t("من يحق له الحصول على بطاقة فزعة؟", "Who is eligible for the Fazzaa card?"),
+      question: t("من يحق له الحصول على بطاقة فزعة؟", "Who is eligible for the FAZAA card?"),
       answer: t(
-        "يحق لجميع المواطنين الإماراتيين والمقيمين في دولة الإمارات الحصول على بطاقة فزعة. نوع العضوية (فضية، ذهبية، بلاتينية) يعتمد على عدد أفراد الأسرة.",
-        "All UAE citizens and residents are eligible for the Fazzaa card. The membership type (Silver, Gold, Platinum) depends on the number of family members.",
+        "تُمنح بطاقة فزعة لفئات محددة: موظفو حكومة دبي، والمتقاعدون، وأصحاب الهمم، وكبار المواطنين، وحاملو الإقامة الذهبية. اختر الفئة التي تنطبق عليك عند التسجيل.",
+        "The FAZAA card is granted to specific categories: Dubai Government employees, retirees, people of determination, senior citizens, and golden visa holders. Choose the category that applies to you when registering.",
       ),
     },
     {
       question: t("كيف أحصل على البطاقة؟", "How do I get the card?"),
       answer: t(
-        "يمكنك التسجيل عبر موقعنا الإلكتروني وتعبئة نموذج الطلب، البطاقة مجانية ويتم دفع رسوم التوصيل عبر أرامكس فقط (5 درهم)، وسيتم توصيل البطاقة إلى عنوانك.",
-        "You can register on our website and fill out the application form. The card is free, and you only pay the Aramex delivery fee (5 AED); the card will then be delivered to your address.",
+        "من الصفحة الرئيسية اختر «طلب بطاقة جديدة» ثم حدّد فئتك من صفحة أنواع العضويات، أو اختر «تجديد البطاقة» إذا كانت لديك بطاقة سابقة، ثم أكمل نموذج الطلب. رسوم البطاقة الجديدة تختلف حسب الفئة وتبدأ من 29.99 درهم، ولحاملي البطاقات السابقة رسوم التجديد والاستبدال 4.99 درهم فقط، والتوصيل مجاني إلى عنوانك.",
+        "From the home page choose “Request a new card” and pick your category, or choose “Renew my card” if you already have one, then complete the order form. New card fees vary by category, starting at AED 29.99; existing cardholders renew for only AED 4.99, with free delivery to your address.",
       ),
     },
     {
       question: t("كم تبلغ رسوم البطاقة؟", "How much does the card cost?"),
       answer: t(
-        "البطاقة مجانية بالكامل، وتُدفع فقط رسوم التوصيل عبر شركة أرامكس بقيمة 5 درهم إماراتي، بدون أي رسوم إضافية مخفية.",
-        "The card is completely free; you only pay a 5 AED Aramex delivery fee, with no hidden additional charges.",
+        "رسوم إصدار البطاقة الجديدة تختلف حسب الفئة: أصحاب الهمم وكبار المواطنين 29.99 درهم، المتقاعدون 39.99 درهم، موظفو حكومة دبي 49.99 درهم، المواطنون الموظفون 54.99 درهم، المقيمون الموظفون 64.99 درهم، وحاملو الإقامة الذهبية 99.99 درهم. أما تجديد واستبدال البطاقة الحالية فبرسوم موحدة 4.99 درهم لأي فئة، والتوصيل مجاني بدون أي رسوم مخفية.",
+        "New card fees vary by category: People of Determination and Senior Citizens AED 29.99, Retirees AED 39.99, Dubai Government Employees AED 49.99, Citizen Employees AED 54.99, Resident Employees AED 64.99, and Golden Visa Holders AED 99.99. Renewing an existing card costs a flat AED 4.99 for any category; delivery is free with no hidden charges.",
       ),
     },
     {
       question: t("ما هي أنواع العضويات المتاحة؟", "What membership types are available?"),
       answer: t(
-        "تتوفر ثلاث عضويات: الفضية (للأسرة الجديدة بدون أبناء)، الذهبية (للأسرة من 1-3 أبناء)، والبلاتينية (للأسرة من 4 أبناء فأكثر أو التي يكون أحد أفرادها من أصحاب الهمم).",
-        "Three memberships are available: Silver (for new families with no children), Gold (for families with 1-3 children), and Platinum (for families with 4 or more children, or with a family member of determination).",
+        "تتوفر سبع فئات: بطاقة موظفي حكومة دبي، بطاقة المواطنين الموظفين، بطاقة المقيمين الموظفين، بطاقة المتقاعدين، بطاقة أصحاب الهمم، بطاقة كبار المواطنين، وبطاقة حاملي الإقامة الذهبية. لكل فئة صفحة تعرض مزاياها وشروطها وسعرها.",
+        "Seven categories are available: Dubai Government Employees, Citizen Employees, Resident Employees, Retirees, People of Determination, Senior Citizens, and Golden Visa Holders. Each category has its own page with benefits, requirements and pricing.",
       ),
     },
     {
       question: t("هل يمكن للمقيمين الحصول على البطاقة؟", "Can residents get the card?"),
       answer: t(
-        "نعم، نوفر بطاقة خاصة للمقيمين في دولة الإمارات تتيح لهم الاستفادة من خصومات وعروض حصرية.",
-        "Yes, we offer a special card for residents of the UAE, allowing them to enjoy exclusive discounts and offers.",
+        "نعم، يمكن للمقيمين الحصول عليها إذا كانوا من إحدى الفئات المستحقة، مثل حاملي الإقامة الذهبية أو موظفي حكومة دبي أو أصحاب الهمم.",
+        "Yes, residents can get it if they belong to an eligible category, such as golden visa holders, Dubai Government employees, or people of determination.",
       ),
     },
     {
@@ -73,7 +73,7 @@ const FAQSection = () => {
             {t("كل ما تحتاج", "Everything you need")} <span className="text-gradient-navy">{t("معرفته", "to know")}</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">
-            {t("إجابات على الأسئلة الأكثر شيوعاً حول بطاقة فزعة", "Answers to the most common questions about the Fazzaa card")}
+            {t("إجابات على الأسئلة الأكثر شيوعاً حول بطاقة فزعة", "Answers to the most common questions about the FAZAA card")}
           </p>
         </div>
 

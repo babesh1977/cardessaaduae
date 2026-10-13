@@ -38,42 +38,42 @@
 }
 
 :root {
-  --background: 40 33% 99%;
-  --foreground: 211 73% 15%;
+  --background: 80 25% 98%;
+  --foreground: 158 55% 9%;
   --card: 0 0% 100%;
-  --card-foreground: 220 30% 15%;
+  --card-foreground: 155 50% 12%;
   --popover: 0 0% 100%;
-  --popover-foreground: 220 30% 15%;
-  --primary: 211 72% 22%;
+  --popover-foreground: 155 50% 12%;
+  --primary: 145 83% 30%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 43 55% 50%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 42 25% 95%;
-  --muted-foreground: 220 10% 50%;
-  --accent: 43 55% 50%;
-  --accent-foreground: 0 0% 100%;
+  --secondary: 72 64% 52%;
+  --secondary-foreground: 155 70% 12%;
+  --muted: 90 25% 94%;
+  --muted-foreground: 150 10% 40%;
+  --accent: 72 64% 52%;
+  --accent-foreground: 155 70% 12%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --border: 40 20% 90%;
-  --input: 40 20% 90%;
-  --ring: 215 65% 35%;
+  --border: 100 18% 88%;
+  --input: 100 18% 88%;
+  --ring: 145 83% 33%;
   --radius: 0.75rem;
-  --gold: 43 52% 54%;
-  --gold-light: 43 58% 70%;
-  --gold-dark: 41 55% 36%;
-  --navy: 211 74% 15%;
-  --navy-light: 211 66% 22%;
-  --pearl: 43 36% 96%;
-  --platinum: 218 34% 20%;
+  --gold: 72 64% 52%;
+  --gold-light: 72 75% 66%;
+  --gold-dark: 90 65% 28%;
+  --navy: 158 65% 7%;
+  --navy-light: 150 60% 16%;
+  --pearl: 90 35% 96%;
+  --platinum: 152 55% 18%;
   --platinum-foreground: 0 0% 98%;
   --silver: 214 18% 72%;
   --silver-foreground: 220 30% 15%;
-  --gradient-gold: linear-gradient(135deg, hsl(43, 55%, 55%), hsl(43, 50%, 40%));
-  --gradient-navy: linear-gradient(135deg, hsl(215, 65%, 20%), hsl(215, 50%, 35%));
-  --gradient-hero: linear-gradient(135deg, hsl(215, 65%, 15%) 0%, hsl(215, 50%, 25%) 50%, hsl(43, 50%, 40%) 100%);
-  --shadow-gold: 0 10px 40px -10px hsl(43 55% 50% / 0.3);
-  --shadow-card: 0 10px 32px -18px hsl(211 74% 15% / 0.18);
-  --shadow-elevated: 0 24px 60px -30px hsl(211 74% 15% / 0.32);
+  --gradient-gold: linear-gradient(135deg, hsl(72, 78%, 62%) 0%, hsl(72, 64%, 52%) 45%, hsl(95, 60%, 38%) 100%);
+  --gradient-navy: linear-gradient(135deg, hsl(158, 65%, 6%), hsl(150, 70%, 14%) 55%, hsl(145, 83%, 24%));
+  --gradient-hero: linear-gradient(135deg, hsl(158, 65%, 5%) 0%, hsl(150, 70%, 14%) 55%, hsl(145, 83%, 26%) 100%);
+  --shadow-gold: 0 10px 40px -10px hsl(72 68% 50% / 0.35);
+  --shadow-card: 0 10px 32px -18px hsl(155 75% 11% / 0.18);
+  --shadow-elevated: 0 24px 60px -30px hsl(155 75% 11% / 0.32);
 }
 
 @layer base {
@@ -88,13 +88,13 @@
 }
 
 @utility text-gradient-gold {
-  background: linear-gradient(135deg, hsl(43, 60%, 55%), hsl(43, 50%, 40%));
+  background: linear-gradient(135deg, hsl(72, 80%, 55%), hsl(85, 70%, 38%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 @utility text-gradient-navy {
-  background: linear-gradient(135deg, hsl(215, 65%, 25%), hsl(215, 50%, 40%));
+  background: linear-gradient(135deg, hsl(155, 75%, 18%), hsl(150, 80%, 32%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -204,4 +204,26 @@
   .membership-luxury-card,
   .animate-float,
   .animate-fade-up { animation: none; }
+}
+
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+.animate-kenburns { animation: kenburns 7s ease-out forwards; }
+
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.animate-slide-progress { transform-origin: right; animation: slide-progress 6s linear forwards; }
+@keyframes hero-text-in { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.animate-hero-text { animation: hero-text-in 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+@utility lux-border { border: 1px solid hsl(var(--gold) / 0.22); }
+@utility glass-dark { background: hsl(var(--navy) / 0.45); backdrop-filter: blur(14px); border: 1px solid hsl(var(--primary-foreground) / 0.1); }
+
+:root {
+  --journey-photo-overlay: linear-gradient(90deg, hsl(var(--navy) / 0.22), hsl(var(--navy) / 0.72) 55%, hsl(var(--navy) / 0.95));
+  --journey-mobile-overlay: linear-gradient(0deg, hsl(var(--navy) / 0.94), hsl(var(--navy) / 0.65));
+}
+.journey-photo-shade { background: var(--journey-photo-overlay); }
+[dir="ltr"] .journey-photo-shade { transform: scaleX(-1); }
+.journey-hero-new > img { object-position: center 48%; }
+.journey-hero-renewal > img { object-position: center 58%; }
+@media (max-width: 639px) {
+  .journey-photo-shade { background: var(--journey-mobile-overlay); }
 }

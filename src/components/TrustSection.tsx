@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/i18n/LanguageProvider";
+import { Button } from "@/components/ui/button";
 
 const TrustSection = () => {
   const { t } = useLanguage();
@@ -76,7 +77,7 @@ const TrustSection = () => {
             {t("الأمان والثقة", "Security & Trust")}
           </span>
           <h2 className="mt-4 text-3xl font-black text-foreground md:text-5xl">
-            {t("لماذا تثق في", "Why trust")} <span className="text-gradient-gold">{t("فزعة", "Fazzaa")}</span>؟
+            {t("لماذا تثق في", "Why trust")} <span className="text-gradient-gold">{t("فزعة", "FAZAA")}</span>؟
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted-foreground md:text-base">
             {t("نلتزم بأعلى معايير الشفافية والأمان لحماية عملائنا", "We adhere to the highest standards of transparency and security to protect our customers")}
@@ -86,20 +87,20 @@ const TrustSection = () => {
         {/* Carousel */}
         <div className="relative max-w-5xl mx-auto">
           {/* Arrows */}
-          <button
+          <Button variant="outline" size="icon"
             onClick={scrollPrev}
-            className="absolute -left-2 md:-left-10 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-card border border-border shadow-md flex items-center justify-center hover:bg-accent transition-colors"
+            className="absolute left-0 top-1/2 z-10 h-11 w-11 -translate-y-1/2 rounded-full bg-card shadow-card xl:-left-10"
             aria-label={t("السابق", "Previous")}
           >
             <ChevronLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <button
+          </Button>
+          <Button variant="outline" size="icon"
             onClick={scrollNext}
-            className="absolute -right-2 md:-right-10 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-card border border-border shadow-md flex items-center justify-center hover:bg-accent transition-colors"
+            className="absolute right-0 top-1/2 z-10 h-11 w-11 -translate-y-1/2 rounded-full bg-card shadow-card xl:-right-10"
             aria-label={t("التالي", "Next")}
           >
             <ChevronRight className="h-5 w-5 text-foreground" />
-          </button>
+          </Button>
 
           <div ref={emblaRef} className="overflow-hidden">
             <div className="flex">
@@ -151,7 +152,7 @@ const TrustSection = () => {
 
         <div className="mt-8 text-center">
           <p className="text-xs text-muted-foreground mb-2">
-            {t("بطاقة فزعة هي بطاقة خصومات وليست بطاقة مالية أو ائتمانية. الخصومات تعتمد على الشريك التجاري وقد تتغير.", "Fazzaa card is a discount card and not a financial or credit card. Discounts depend on the commercial partner and are subject to change.")}
+            {t("بطاقة فزعة هي بطاقة خصومات وليست بطاقة مالية أو ائتمانية. الخصومات تعتمد على الشريك التجاري وقد تتغير.", "FAZAA card is a discount card and not a financial or credit card. Discounts depend on the commercial partner and are subject to change.")}
           </p>
           <div className="flex items-center justify-center gap-3">
             <Link to="/terms" className="text-xs text-primary hover:underline font-medium">
