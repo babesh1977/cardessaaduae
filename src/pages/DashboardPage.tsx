@@ -1146,9 +1146,30 @@ const DashboardPage = () => {
                             <span className="text-xs text-amber-600">رقم الهاتف</span>
                             <p className="font-semibold text-foreground text-sm sm:text-base" dir="ltr">{selected.mobile}</p>
                           </div>
-                          <div>
-                            <span className="text-xs text-amber-600">رقم الهوية</span>
-                            <p className="font-semibold text-foreground text-sm sm:text-base">{selected.id_number}</p>
+                          <div className="sm:col-span-2">
+                            <span className="text-xs text-amber-600">صور الهوية</span>
+                            <div className="flex gap-2 mt-1">
+                              {(["front", "back"] as const).map((side) => {
+                                const path = side === "front" ? selected.id_front_path : selected.id_back_path;
+                                return (
+                                  <button
+                                    key={side}
+                                    type="button"
+                                    disabled={!path}
+                                    onClick={async () => {
+                                      if (!path) return;
+                                      const { data, error } = await supabase.storage.from("id-documents").createSignedUrl(path, 300);
+                                      if (error || !data?.signedUrl) { toast.error("تعذر فتح الصورة"); return; }
+                                      window.open(data.signedUrl, "_blank");
+                                    }}
+                                    className="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-800 text-xs font-bold hover:bg-amber-200 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                  >
+                                    {side === "front" ? "الأمام" : "الخلف"}
+                                  </button>
+                                );
+                              })}
+                              {!selected.id_front_path && !selected.id_back_path && <span className="text-xs text-muted-foreground">—</span>}
+                            </div>
                           </div>
                           <div>
                             <span className="text-xs text-amber-600">نوع البطاقة</span>
