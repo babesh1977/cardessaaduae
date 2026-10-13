@@ -20,7 +20,7 @@ const HeroSection = () => {
     { img: s1, tag: t("تسوّق بلا حدود", "Shop without limits"), title: t("خصومات حصرية في أرقى", "Exclusive discounts at the finest"), hl: t("مراكز التسوق", "shopping destinations"), sub: t("أكثر من 500 علامة تجارية عالمية ومحلية", "500+ global and local brands") },
     { img: s2, tag: t("تجارب فاخرة", "Luxury experiences"), title: t("استمتع بأفخم المطاعم", "Enjoy the finest restaurants"), hl: t("بأسعار مميزة", "at special prices"), sub: t("عروض حصرية على المطاعم والمقاهي", "Exclusive offers on dining and cafés") },
     { img: s5, tag: t("إجازة أحلامك", "Your dream getaway"), title: t("فنادق ومنتجعات", "Hotels and resorts"), hl: t("بخصومات استثنائية", "at exceptional discounts"), sub: t("إقامات فاخرة في جميع أنحاء الإمارات", "Luxury stays across the UAE") },
-    { img: s3, tag: t("سعادتك أولويتنا", "Your happiness first"), title: t("جدّد بطاقتك الآن بـ", "Renew your card now for"), hl: t("4.99 درهم فقط", "only AED 4.99"), sub: t("والتوصيل مجاني لجميع الإمارات", "With free delivery across the UAE") },
+    { img: s3, tag: t("سعادتك أولويتنا", "Your happiness first"), title: t("اطلب بطاقتك الآن", "Get your card now"), hl: t("مجاناً", "for free"), sub: t("والتوصيل مجاني لجميع الإمارات", "With free delivery across the UAE") },
   ];
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -67,7 +67,7 @@ const HeroSection = () => {
             <div className="animate-fade-up" style={{ animationDelay: "0.05s" }}>
               <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-navy-light/35 px-3.5 py-1.5 text-xs font-bold text-gold-light backdrop-blur-md md:text-sm">
                 <BadgeCheck className="h-4 w-4" />
-                {t("خصومات جديدة حتى 70% — جدّد بطاقتك بـ 4.99 درهم", "New discounts up to 70% — renew for AED 4.99")}
+                {t("خصومات حتى 70% — بطاقتك مجانية", "Discounts up to 70% — your card is free")}
               </span>
             </div>
 
@@ -96,17 +96,11 @@ const HeroSection = () => {
               style={{ animationDelay: "0.2s" }}
             >
               <Link
-                to="/renewal"
+                to="/order"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gradient-gold px-7 py-3.5 text-base font-black text-accent-foreground shadow-gold transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <span>{t("تجديد البطاقة", "Renew my card")}</span>
+                <span>{t("طلب بطاقة جديدة", "Request a new card")}</span>
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-              </Link>
-              <Link
-                to="/order"
-                className="inline-flex min-h-12 items-center justify-center rounded-lg border border-primary-foreground/25 bg-primary-foreground/5 px-7 py-3.5 text-base font-bold text-primary-foreground backdrop-blur-sm transition-all duration-300 hover:border-gold/50 hover:bg-primary-foreground/10"
-              >
-                {t("طلب بطاقة جديدة", "Request a new card")}
               </Link>
             </div>
 

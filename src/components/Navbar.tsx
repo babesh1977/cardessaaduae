@@ -38,7 +38,6 @@ const Navbar = () => {
   const navLinks = [
     { label: t("الرئيسية", "Home"), href: isHome ? "#hero" : "/" },
     { label: t("أنواع العضويات", "Memberships"), href: "/order" },
-    { label: t("تجديد البطاقة", "Card renewal"), href: "/renewal" },
     { label: t("من نحن", "About"), href: "/about" },
     { label: t("الأسئلة الشائعة", "FAQ"), href: isHome ? "#faq" : "/#faq" },
     { label: t("تواصل معنا", "Contact us"), href: "#contact" },
@@ -78,16 +77,6 @@ const Navbar = () => {
 
         <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <LanguageToggle variant={scrolled ? "dark" : "light"} />
-          <Link
-          to="/renewal"
-          className={`inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-black transition-transform hover:-translate-y-0.5 ${
-            scrolled
-              ? "border-primary/40 text-primary"
-              : "border-primary-foreground/30 text-primary-foreground"
-          }`}
-        >
-          {t("تجديد البطاقة", "Renew card")}
-          </Link>
           <Link
           to="/order"
           onClick={goToOrder}
@@ -134,13 +123,6 @@ const Navbar = () => {
                 onClick={goToOrder}
               >
                 {t("طلب بطاقة جديدة", "New card")}
-              </Link>
-              <Link
-                to="/renewal"
-                className="flex min-h-12 items-center justify-center rounded-xl border-2 border-primary/40 px-5 py-3 text-base font-black text-primary"
-                onClick={() => setIsOpen(false)}
-              >
-                {t("تجديد البطاقة", "Renew card")}
               </Link>
             </div>
           </div>

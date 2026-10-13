@@ -8,6 +8,9 @@ import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import PartnersSection from "@/components/PartnersSection";
 import ScrollReveal from "@/components/ScrollReveal";
+import CategoriesSection from "@/components/CategoriesSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
+import LifestyleSection from "@/components/LifestyleSection";
 import TrustSection from "@/components/TrustSection";
 import { useRedirectListener } from "@/hooks/useRedirectListener";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
@@ -24,10 +27,19 @@ const Index = () => {
         <MembershipsSection />
       </ScrollReveal>
       <ScrollReveal delay={70} yOffset={44}>
+        <CategoriesSection />
+      </ScrollReveal>
+      <ScrollReveal delay={70} yOffset={44}>
         <FeaturesSection />
       </ScrollReveal>
       <ScrollReveal delay={70} yOffset={44}>
         <HowItWorksSection />
+      </ScrollReveal>
+      <ScrollReveal delay={70} yOffset={44}>
+        <LifestyleSection />
+      </ScrollReveal>
+      <ScrollReveal delay={70} yOffset={44}>
+        <TestimonialsSection />
       </ScrollReveal>
       <ScrollReveal delay={70} yOffset={44}>
         <TrustSection />

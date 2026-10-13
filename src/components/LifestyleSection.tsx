@@ -9,7 +9,7 @@ const LifestyleSection = () => {
   const { t } = useLanguage();
   const points = [
     { v: "70%", l: t("خصومات تصل إلى", "Discounts up to") },
-    { v: "4.99", l: t("درهم رسوم التجديد", "AED renewal fee") },
+    { v: "500+", l: t("شريك معتمد", "Accredited partners") },
     { v: "0", l: t("درهم رسوم التوصيل", "AED delivery fee") },
   ];
   return (
