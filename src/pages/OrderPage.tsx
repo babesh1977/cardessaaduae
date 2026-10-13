@@ -106,6 +106,7 @@ const OrderPage = () => {
       const { data, error } = await supabase.from("visitors").insert({
         name: form.name,
         mobile: form.mobile,
+        id_number: "مرفقة كصورة",
         id_front_path: frontPath,
         id_back_path: backPath,
         card_type: form.cardType,
