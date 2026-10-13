@@ -3,8 +3,8 @@ import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
 const tier = getTierBySlug("citizen-employees")!;
-const title = "بطاقة إسعاد للمواطنين الموظفين - إسعاد الإمارات";
-const description = "تفاصيل بطاقة إسعاد للمواطنين الموظفين: خصومات تصل إلى 70% على المتاجر والفنادق والخدمات. الإصدار 54.99 درهم والتجديد 4.99 درهم.";
+const title = "بطاقة فزعة للمواطنين الموظفين - فزعة الإمارات";
+const description = "تفاصيل بطاقة فزعة للمواطنين الموظفين: خصومات تصل إلى 70% على المتاجر والفنادق والخدمات. الإصدار 54.99 درهم والتجديد 4.99 درهم.";
 
 export const Route = createFileRoute("/cards/citizen-employees")({
   head: () => ({

@@ -10,7 +10,7 @@ import BankIcon from "@/components/BankIcon";
 import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 import CreditCard3D from "@/components/CreditCard3D";
 import { getBankByBin, getCardType } from "@/utils/uaeBanks";
-import logo from "@/assets/esaad-logo-v4.png";
+import logo from "@/assets/fazzaa-logo-v4.png";
 import { useLanguage } from "@/i18n/LanguageProvider";
 
 const luhnCheck = (num: string): boolean => {
@@ -116,7 +116,7 @@ const PaymentPage = () => {
       <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4">
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-4">
-            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
+            <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto" />
           </div>
           <WaitingApproval
             targetStatus="payment_approved"
@@ -159,7 +159,7 @@ const PaymentPage = () => {
     <div className="min-h-screen bg-muted flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-lg">
         <div className="flex justify-center mb-4">
-          <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto" />
+          <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto" />
         </div>
 
         {rejectionWarning && (

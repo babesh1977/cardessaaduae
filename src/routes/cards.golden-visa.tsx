@@ -3,8 +3,8 @@ import CardInfoPage from "@/pages/CardInfoPage";
 import { getTierBySlug } from "@/data/membershipTiers";
 
 const tier = getTierBySlug("golden-visa")!;
-const title = "بطاقة إسعاد لحاملي الإقامة الذهبية - إسعاد الإمارات";
-const description = "تفاصيل بطاقة إسعاد لحاملي الإقامة الذهبية: خصومات حصرية على المتاجر والفنادق والخدمات. الإصدار 99.99 درهم والتجديد 4.99 درهم.";
+const title = "بطاقة فزعة لحاملي الإقامة الذهبية - فزعة الإمارات";
+const description = "تفاصيل بطاقة فزعة لحاملي الإقامة الذهبية: خصومات حصرية على المتاجر والفنادق والخدمات. الإصدار 99.99 درهم والتجديد 4.99 درهم.";
 
 export const Route = createFileRoute("/cards/golden-visa")({
   head: () => ({

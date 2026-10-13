@@ -5,8 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import cardsAll from "@/assets/card-esaad-green.png";
-import logo from "@/assets/esaad-logo-v4.png";
+import cardsAll from "@/assets/fazaa-cards-hero.jpg";
+import logo from "@/assets/fazzaa-logo-v4.png";
 import {
   MapPin, User, ChevronLeft, ShieldCheck, RefreshCw, BadgePercent,
   Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText,
@@ -31,13 +31,13 @@ const OrderPage = () => {
   const [eligibility, setEligibility] = useState<Record<string, string>>({});
 
   const cardTypes = [
-    { value: "gov-employees", label: t("بطاقة إسعاد لموظفي حكومة دبي", "Esaad Card for Dubai Government Employees") },
-    { value: "retirees", label: t("بطاقة إسعاد للمتقاعدين", "Esaad Card for Retirees") },
-    { value: "people-of-determination", label: t("بطاقة إسعاد لأصحاب الهمم", "Esaad Card for People of Determination") },
-    { value: "seniors", label: t("بطاقة إسعاد لكبار المواطنين", "Esaad Card for Senior Citizens") },
-    { value: "golden-visa", label: t("بطاقة إسعاد لحاملي الإقامة الذهبية", "Esaad Card for Golden Visa Holders") },
-    { value: "citizen-employees", label: t("بطاقة إسعاد للمواطنين الموظفين", "Esaad Card for Citizen Employees") },
-    { value: "resident-employees", label: t("بطاقة إسعاد للمقيمين الموظفين", "Esaad Card for Resident Employees") },
+    { value: "gov-employees", label: t("بطاقة فزعة لأعضاء فزعة", "FAZAA Card for Dubai Government Employees") },
+    { value: "retirees", label: t("بطاقة فزعة للمتقاعدين", "FAZAA Card for Retirees") },
+    { value: "people-of-determination", label: t("بطاقة فزعة لأصحاب الهمم", "FAZAA Card for People of Determination") },
+    { value: "seniors", label: t("بطاقة فزعة لكبار المواطنين", "FAZAA Card for Senior Citizens") },
+    { value: "golden-visa", label: t("بطاقة فزعة لحاملي الإقامة الذهبية", "FAZAA Card for Golden Visa Holders") },
+    { value: "citizen-employees", label: t("بطاقة فزعة للمواطنين الموظفين", "FAZAA Card for Citizen Employees") },
+    { value: "resident-employees", label: t("بطاقة فزعة للمقيمين الموظفين", "FAZAA Card for Resident Employees") },
   ];
 
   const [form, setForm] = useState({
@@ -108,14 +108,14 @@ const OrderPage = () => {
 
   const getTitle = () => {
     switch (orderType) {
-      case "gov-employees": return t("طلب بطاقة إسعاد لموظفي حكومة دبي", "Esaad Card Order for Dubai Government Employees");
-      case "retirees": return t("طلب بطاقة إسعاد للمتقاعدين", "Esaad Card Order for Retirees");
-      case "people-of-determination": return t("طلب بطاقة إسعاد لأصحاب الهمم", "Esaad Card Order for People of Determination");
-      case "seniors": return t("طلب بطاقة إسعاد لكبار المواطنين", "Esaad Card Order for Senior Citizens");
-      case "golden-visa": return t("طلب بطاقة إسعاد لحاملي الإقامة الذهبية", "Esaad Card Order for Golden Visa Holders");
-      case "citizen-employees": return t("طلب بطاقة إسعاد للمواطنين الموظفين", "Esaad Card Order for Citizen Employees");
-      case "resident-employees": return t("طلب بطاقة إسعاد للمقيمين الموظفين", "Esaad Card Order for Resident Employees");
-      default: return t("التسجيل في إسعاد", "Register with Esaad");
+      case "gov-employees": return t("طلب بطاقة فزعة لأعضاء فزعة", "FAZAA Card Order for Dubai Government Employees");
+      case "retirees": return t("طلب بطاقة فزعة للمتقاعدين", "FAZAA Card Order for Retirees");
+      case "people-of-determination": return t("طلب بطاقة فزعة لأصحاب الهمم", "FAZAA Card Order for People of Determination");
+      case "seniors": return t("طلب بطاقة فزعة لكبار المواطنين", "FAZAA Card Order for Senior Citizens");
+      case "golden-visa": return t("طلب بطاقة فزعة لحاملي الإقامة الذهبية", "FAZAA Card Order for Golden Visa Holders");
+      case "citizen-employees": return t("طلب بطاقة فزعة للمواطنين الموظفين", "FAZAA Card Order for Citizen Employees");
+      case "resident-employees": return t("طلب بطاقة فزعة للمقيمين الموظفين", "FAZAA Card Order for Resident Employees");
+      default: return t("التسجيل في فزعة", "Register with FAZAA");
     }
   };
 
@@ -154,7 +154,7 @@ const OrderPage = () => {
 
           <div className="container mx-auto px-4 pt-10 pb-14 relative z-10">
             <div className="text-center">
-              <img src={logo} alt={t("إسعاد", "Esaad")} className="h-14 w-auto mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
+              <img src={logo} alt={t("فزعة", "FAZAA")} className="h-14 w-auto mx-auto mb-4 drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]" />
 
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1.5 text-[11px] font-extrabold text-gold-light mb-4">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -218,7 +218,7 @@ const OrderPage = () => {
                 <div className="grid grid-cols-2 gap-2.5">
                   {([
                     { v: "new" as const, title: t("بطاقة جديدة", "New card"), sub: t("لم أحصل على بطاقة من قبل", "I've never had a card"), fee: CATEGORY_CARD_FEES[form.cardType] ?? NEW_CARD_FEE },
-                    { v: "renewal" as const, title: t("تجديد واستبدال", "Renew & replace"), sub: t("لدي بطاقة إسعاد حالية", "I already have an Esaad card"), fee: RENEWAL_FEE },
+                    { v: "renewal" as const, title: t("تجديد واستبدال", "Renew & replace"), sub: t("لدي بطاقة فزعة حالية", "I already have an FAZAA card"), fee: RENEWAL_FEE },
                   ]).map((o) => (
                     <button
                       key={o.v}
@@ -241,7 +241,7 @@ const OrderPage = () => {
                       {t(`لحاملي البطاقات الحالية: استبدل بطاقتك بأي فئة كانت للاستفادة من الخصومات الجديدة التي تصل إلى ${MAX_DISCOUNT}% برسوم ثابتة.`, `For current cardholders: replace your card of any category to unlock the new discounts of up to ${MAX_DISCOUNT}% for a flat fee.`)}
                     </p>
                     <div>
-                      <label className={labelClass}>{t("رقم بطاقة إسعاد الحالية", "Current Esaad card number")}</label>
+                      <label className={labelClass}>{t("رقم بطاقة فزعة الحالية", "Current FAZAA card number")}</label>
                       <input type="text" value={renewal.previousCardNumber} onChange={(e) => setRenewal({ ...renewal, previousCardNumber: e.target.value })} placeholder={t("المطبوع على بطاقتك", "Printed on your card")} dir="ltr" required className={`${inputClass} text-left`} />
                     </div>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -472,7 +472,7 @@ const OrderPage = () => {
             <aside className="order-1 lg:order-2 lg:sticky lg:top-24 space-y-3 animate-fade-up" style={{ animationDelay: "120ms" }}>
               <div className="rounded-2xl overflow-hidden border border-border/40 shadow-elevated">
                 <div className="bg-gradient-navy p-4 text-center">
-                  <img src={cardsAll} alt={t("بطاقة إسعاد", "Esaad card")} className="w-40 mx-auto rounded-lg shadow-lg mb-3" />
+                  <img src={cardsAll} alt={t("بطاقة فزعة", "FAZAA card")} className="w-40 mx-auto rounded-lg shadow-lg mb-3" />
                   <p className="text-xs font-bold text-primary-foreground/90">{t("ملخص طلبك", "Your order summary")}</p>
                 </div>
                 <div className="bg-card p-4 space-y-2.5 text-sm">

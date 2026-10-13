@@ -23,7 +23,7 @@ const LifestyleSection = () => {
             <span className="text-gradient-gold">{t("بامتيازات لا مثيل لها", "with unmatched privileges")}</span>
           </h2>
           <p className="max-w-lg leading-8 text-primary-foreground/70">
-            {t("من التسوق في أرقى المراكز إلى الإقامة في أفخم المنتجعات والعشاء في أفضل المطاعم — بطاقة إسعاد تفتح لك عالماً من التجارب الراقية بأسعار استثنائية.", "From shopping at the finest malls to staying at luxurious resorts and dining at top restaurants — Esaad opens a world of refined experiences at exceptional prices.")}
+            {t("من التسوق في أرقى المراكز إلى الإقامة في أفخم المنتجعات والعشاء في أفضل المطاعم — بطاقة فزعة تفتح لك عالماً من التجارب الراقية بأسعار استثنائية.", "From shopping at the finest malls to staying at luxurious resorts and dining at top restaurants — FAZAA opens a world of refined experiences at exceptional prices.")}
           </p>
           <div className="grid grid-cols-3 gap-3">
             {points.map((p, i) => (
@@ -34,7 +34,7 @@ const LifestyleSection = () => {
             ))}
           </div>
           <Link to="/memberships" className="group inline-flex min-h-12 items-center gap-2 rounded-lg bg-gradient-gold px-7 py-3 font-black text-accent-foreground shadow-gold transition hover:-translate-y-1">
-            {t("انضم إلى إسعاد", "Join Esaad")}<ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            {t("انضم إلى فزعة", "Join FAZAA")}<ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           </Link>
         </div>
         <div className="grid h-[460px] grid-cols-2 grid-rows-2 gap-4">

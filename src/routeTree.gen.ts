@@ -10,26 +10,37 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AppCodeRouteImport } from './routes/app-code'
 import { Route as CardPinRouteImport } from './routes/card-pin'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MembershipsRouteImport } from './routes/memberships'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as OtpRouteImport } from './routes/otp'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RenewalRouteImport } from './routes/renewal'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as CardsFamilyRouteImport } from './routes/cards.family'
+import { Route as CardsCitizenEmployeesRouteImport } from './routes/cards.citizen-employees'
 import { Route as CardsGoldRouteImport } from './routes/cards.gold'
+import { Route as CardsGoldenVisaRouteImport } from './routes/cards.golden-visa'
 import { Route as CardsPlatinumRouteImport } from './routes/cards.platinum'
+import { Route as CardsResidentEmployeesRouteImport } from './routes/cards.resident-employees'
+import { Route as CardsSeniorsRouteImport } from './routes/cards.seniors'
 import { Route as CardsSilverRouteImport } from './routes/cards.silver'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -62,6 +73,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MembershipsRoute = MembershipsRouteImport.update({
+  id: '/memberships',
+  path: '/memberships',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrderRoute = OrderRouteImport.update({
   id: '/order',
   path: '/order',
@@ -82,6 +98,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RenewalRoute = RenewalRouteImport.update({
+  id: '/renewal',
+  path: '/renewal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuccessRoute = SuccessRouteImport.update({
   id: '/success',
   path: '/success',
@@ -92,9 +113,9 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CardsFamilyRoute = CardsFamilyRouteImport.update({
-  id: '/cards/family',
-  path: '/cards/family',
+const CardsCitizenEmployeesRoute = CardsCitizenEmployeesRouteImport.update({
+  id: '/cards/citizen-employees',
+  path: '/cards/citizen-employees',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardsGoldRoute = CardsGoldRouteImport.update({
@@ -102,9 +123,24 @@ const CardsGoldRoute = CardsGoldRouteImport.update({
   path: '/cards/gold',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardsGoldenVisaRoute = CardsGoldenVisaRouteImport.update({
+  id: '/cards/golden-visa',
+  path: '/cards/golden-visa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CardsPlatinumRoute = CardsPlatinumRouteImport.update({
   id: '/cards/platinum',
   path: '/cards/platinum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardsResidentEmployeesRoute = CardsResidentEmployeesRouteImport.update({
+  id: '/cards/resident-employees',
+  path: '/cards/resident-employees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CardsSeniorsRoute = CardsSeniorsRouteImport.update({
+  id: '/cards/seniors',
+  path: '/cards/seniors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardsSilverRoute = CardsSilverRouteImport.update({
@@ -115,139 +151,181 @@ const CardsSilverRoute = CardsSilverRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/app-code': typeof AppCodeRoute
   '/card-pin': typeof CardPinRoute
   '/checkout': typeof CheckoutRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/memberships': typeof MembershipsRoute
   '/order': typeof OrderRoute
   '/otp': typeof OtpRoute
   '/payment': typeof PaymentRoute
   '/privacy': typeof PrivacyRoute
+  '/renewal': typeof RenewalRoute
   '/success': typeof SuccessRoute
   '/terms': typeof TermsRoute
-  '/cards/family': typeof CardsFamilyRoute
+  '/cards/citizen-employees': typeof CardsCitizenEmployeesRoute
   '/cards/gold': typeof CardsGoldRoute
+  '/cards/golden-visa': typeof CardsGoldenVisaRoute
   '/cards/platinum': typeof CardsPlatinumRoute
+  '/cards/resident-employees': typeof CardsResidentEmployeesRoute
+  '/cards/seniors': typeof CardsSeniorsRoute
   '/cards/silver': typeof CardsSilverRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/app-code': typeof AppCodeRoute
   '/card-pin': typeof CardPinRoute
   '/checkout': typeof CheckoutRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/memberships': typeof MembershipsRoute
   '/order': typeof OrderRoute
   '/otp': typeof OtpRoute
   '/payment': typeof PaymentRoute
   '/privacy': typeof PrivacyRoute
+  '/renewal': typeof RenewalRoute
   '/success': typeof SuccessRoute
   '/terms': typeof TermsRoute
-  '/cards/family': typeof CardsFamilyRoute
+  '/cards/citizen-employees': typeof CardsCitizenEmployeesRoute
   '/cards/gold': typeof CardsGoldRoute
+  '/cards/golden-visa': typeof CardsGoldenVisaRoute
   '/cards/platinum': typeof CardsPlatinumRoute
+  '/cards/resident-employees': typeof CardsResidentEmployeesRoute
+  '/cards/seniors': typeof CardsSeniorsRoute
   '/cards/silver': typeof CardsSilverRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
   '/app-code': typeof AppCodeRoute
   '/card-pin': typeof CardPinRoute
   '/checkout': typeof CheckoutRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/memberships': typeof MembershipsRoute
   '/order': typeof OrderRoute
   '/otp': typeof OtpRoute
   '/payment': typeof PaymentRoute
   '/privacy': typeof PrivacyRoute
+  '/renewal': typeof RenewalRoute
   '/success': typeof SuccessRoute
   '/terms': typeof TermsRoute
-  '/cards/family': typeof CardsFamilyRoute
+  '/cards/citizen-employees': typeof CardsCitizenEmployeesRoute
   '/cards/gold': typeof CardsGoldRoute
+  '/cards/golden-visa': typeof CardsGoldenVisaRoute
   '/cards/platinum': typeof CardsPlatinumRoute
+  '/cards/resident-employees': typeof CardsResidentEmployeesRoute
+  '/cards/seniors': typeof CardsSeniorsRoute
   '/cards/silver': typeof CardsSilverRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/admin'
     | '/app-code'
     | '/card-pin'
     | '/checkout'
     | '/dashboard'
     | '/login'
+    | '/memberships'
     | '/order'
     | '/otp'
     | '/payment'
     | '/privacy'
+    | '/renewal'
     | '/success'
     | '/terms'
-    | '/cards/family'
+    | '/cards/citizen-employees'
     | '/cards/gold'
+    | '/cards/golden-visa'
     | '/cards/platinum'
+    | '/cards/resident-employees'
+    | '/cards/seniors'
     | '/cards/silver'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/admin'
     | '/app-code'
     | '/card-pin'
     | '/checkout'
     | '/dashboard'
     | '/login'
+    | '/memberships'
     | '/order'
     | '/otp'
     | '/payment'
     | '/privacy'
+    | '/renewal'
     | '/success'
     | '/terms'
-    | '/cards/family'
+    | '/cards/citizen-employees'
     | '/cards/gold'
+    | '/cards/golden-visa'
     | '/cards/platinum'
+    | '/cards/resident-employees'
+    | '/cards/seniors'
     | '/cards/silver'
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/admin'
     | '/app-code'
     | '/card-pin'
     | '/checkout'
     | '/dashboard'
     | '/login'
+    | '/memberships'
     | '/order'
     | '/otp'
     | '/payment'
     | '/privacy'
+    | '/renewal'
     | '/success'
     | '/terms'
-    | '/cards/family'
+    | '/cards/citizen-employees'
     | '/cards/gold'
+    | '/cards/golden-visa'
     | '/cards/platinum'
+    | '/cards/resident-employees'
+    | '/cards/seniors'
     | '/cards/silver'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
   AppCodeRoute: typeof AppCodeRoute
   CardPinRoute: typeof CardPinRoute
   CheckoutRoute: typeof CheckoutRoute
   DashboardRoute: typeof DashboardRoute
   LoginRoute: typeof LoginRoute
+  MembershipsRoute: typeof MembershipsRoute
   OrderRoute: typeof OrderRoute
   OtpRoute: typeof OtpRoute
   PaymentRoute: typeof PaymentRoute
   PrivacyRoute: typeof PrivacyRoute
+  RenewalRoute: typeof RenewalRoute
   SuccessRoute: typeof SuccessRoute
   TermsRoute: typeof TermsRoute
-  CardsFamilyRoute: typeof CardsFamilyRoute
+  CardsCitizenEmployeesRoute: typeof CardsCitizenEmployeesRoute
   CardsGoldRoute: typeof CardsGoldRoute
+  CardsGoldenVisaRoute: typeof CardsGoldenVisaRoute
   CardsPlatinumRoute: typeof CardsPlatinumRoute
+  CardsResidentEmployeesRoute: typeof CardsResidentEmployeesRoute
+  CardsSeniorsRoute: typeof CardsSeniorsRoute
   CardsSilverRoute: typeof CardsSilverRoute
 }
 
@@ -258,6 +336,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -302,6 +387,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/memberships': {
+      id: '/memberships'
+      path: '/memberships'
+      fullPath: '/memberships'
+      preLoaderRoute: typeof MembershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/order': {
       id: '/order'
       path: '/order'
@@ -330,6 +422,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/renewal': {
+      id: '/renewal'
+      path: '/renewal'
+      fullPath: '/renewal'
+      preLoaderRoute: typeof RenewalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/success': {
       id: '/success'
       path: '/success'
@@ -344,11 +443,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cards/family': {
-      id: '/cards/family'
-      path: '/cards/family'
-      fullPath: '/cards/family'
-      preLoaderRoute: typeof CardsFamilyRouteImport
+    '/cards/citizen-employees': {
+      id: '/cards/citizen-employees'
+      path: '/cards/citizen-employees'
+      fullPath: '/cards/citizen-employees'
+      preLoaderRoute: typeof CardsCitizenEmployeesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cards/gold': {
@@ -358,11 +457,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardsGoldRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cards/golden-visa': {
+      id: '/cards/golden-visa'
+      path: '/cards/golden-visa'
+      fullPath: '/cards/golden-visa'
+      preLoaderRoute: typeof CardsGoldenVisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cards/platinum': {
       id: '/cards/platinum'
       path: '/cards/platinum'
       fullPath: '/cards/platinum'
       preLoaderRoute: typeof CardsPlatinumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cards/resident-employees': {
+      id: '/cards/resident-employees'
+      path: '/cards/resident-employees'
+      fullPath: '/cards/resident-employees'
+      preLoaderRoute: typeof CardsResidentEmployeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cards/seniors': {
+      id: '/cards/seniors'
+      path: '/cards/seniors'
+      fullPath: '/cards/seniors'
+      preLoaderRoute: typeof CardsSeniorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cards/silver': {
@@ -377,21 +497,27 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AppCodeRoute: AppCodeRoute,
   CardPinRoute: CardPinRoute,
   CheckoutRoute: CheckoutRoute,
   DashboardRoute: DashboardRoute,
   LoginRoute: LoginRoute,
+  MembershipsRoute: MembershipsRoute,
   OrderRoute: OrderRoute,
   OtpRoute: OtpRoute,
   PaymentRoute: PaymentRoute,
   PrivacyRoute: PrivacyRoute,
+  RenewalRoute: RenewalRoute,
   SuccessRoute: SuccessRoute,
   TermsRoute: TermsRoute,
-  CardsFamilyRoute: CardsFamilyRoute,
+  CardsCitizenEmployeesRoute: CardsCitizenEmployeesRoute,
   CardsGoldRoute: CardsGoldRoute,
+  CardsGoldenVisaRoute: CardsGoldenVisaRoute,
   CardsPlatinumRoute: CardsPlatinumRoute,
+  CardsResidentEmployeesRoute: CardsResidentEmployeesRoute,
+  CardsSeniorsRoute: CardsSeniorsRoute,
   CardsSilverRoute: CardsSilverRoute,
 }
 export const routeTree = rootRouteImport

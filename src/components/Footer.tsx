@@ -1,4 +1,4 @@
-import logo from "@/assets/esaad-logo-v4.png";
+import logo from "@/assets/fazzaa-logo-v4.png";
 import { Link } from "@/lib/router";
 import { Shield, Lock } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -20,9 +20,9 @@ const Footer = () => {
       <div className="container mx-auto px-4">
         <div className="relative flex flex-col items-center justify-between gap-8 border-b border-primary-foreground/10 pb-10 md:flex-row">
           <div className="grid max-w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-            <img src={logo} alt={t("إسعاد", "Esaad")} className="h-16 w-auto shrink-0 sm:h-20" />
+            <img src={logo} alt={t("فزعة", "FAZAA")} className="h-16 w-auto shrink-0 sm:h-20" />
             <div className="min-w-0">
-               <span className="block text-xl font-black text-primary-foreground">{t("بطاقة إسعاد", "Esaad Card")}</span>
+               <span className="block text-xl font-black text-primary-foreground">{t("بطاقة فزعة", "FAZAA Card")}</span>
                <span className="text-xs text-primary-foreground/45">{t("أسلوب حياة للسعادة والإيجابية", "A lifestyle of happiness and positivity")}</span>
             </div>
           </div>
@@ -60,8 +60,8 @@ const Footer = () => {
         <div className="mt-4 text-center">
           <p className="text-[0.65rem] text-primary-foreground/30 leading-relaxed max-w-2xl mx-auto mb-3">
             {t(
-              "بطاقة إسعاد هي بطاقة خصومات وامتيازات وليست بطاقة مالية أو ائتمانية. الخصومات والعروض تعتمد على الشريك التجاري وقد تتغير دون إشعار مسبق. الخدمة متاحة للمقيمين في دولة الإمارات العربية المتحدة (18 سنة وأكثر). تطبّق الشروط والأحكام.",
-              "The Esaad card is a discounts and privileges card and not a financial or credit card. Discounts and offers depend on the commercial partner and may change without prior notice. The service is available to residents of the United Arab Emirates (18 years and above). Terms and conditions apply.",
+              "بطاقة فزعة هي بطاقة خصومات وامتيازات وليست بطاقة مالية أو ائتمانية. الخصومات والعروض تعتمد على الشريك التجاري وقد تتغير دون إشعار مسبق. الخدمة متاحة للمقيمين في دولة الإمارات العربية المتحدة (18 سنة وأكثر). تطبّق الشروط والأحكام.",
+              "The FAZAA card is a discounts and privileges card and not a financial or credit card. Discounts and offers depend on the commercial partner and may change without prior notice. The service is available to residents of the United Arab Emirates (18 years and above). Terms and conditions apply.",
             )}
           </p>
           <div className="flex items-center justify-center gap-4 mb-3">
@@ -74,7 +74,7 @@ const Footer = () => {
             </Link>
           </div>
           <p className="text-xs text-primary-foreground/30">
-            © {new Date().getFullYear()} {t("بطاقة إسعاد الإمارات. جميع الحقوق محفوظة.", "Esaad Emarat Cards. All rights reserved.")}
+            © {new Date().getFullYear()} {t("بطاقة فزعة الإمارات. جميع الحقوق محفوظة.", "FAZAA Emarat Cards. All rights reserved.")}
           </p>
         </div>
       </div>
