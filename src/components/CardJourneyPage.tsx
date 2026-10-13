@@ -43,7 +43,7 @@ export default function CardJourneyPage({ request }: { request: RequestType }) {
       <Navbar />
       <main>
         <section className={`journey-hero relative isolate overflow-hidden bg-navy ${renewal ? "journey-hero-renewal" : "journey-hero-new"}`}>
-          <img src={renewal ? resortPhoto.url : dubaiPhoto.url} alt={renewal ? t("منتجع بمسبح وحدائق نخيل", "Resort with a pool and palm gardens") : t("أفق مدينة دبي وبرج خليفة", "Dubai skyline and Burj Khalifa")} className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
+          <img src={renewal ? resortPhoto : dubaiPhoto} alt={renewal ? t("منتجع بمسبح وحدائق نخيل", "Resort with a pool and palm gardens") : t("أفق مدينة دبي وبرج خليفة", "Dubai skyline and Burj Khalifa")} className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
           <div className="journey-photo-shade absolute inset-0 -z-10" />
           <div className="container mx-auto px-5 pb-10 pt-24 sm:px-8 sm:pb-12 sm:pt-32 lg:pt-36">
             <nav aria-label={t("مسار الصفحة", "Breadcrumb")} className="mb-8 flex items-center gap-2 text-xs font-semibold text-primary-foreground/75">
