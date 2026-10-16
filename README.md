@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# ESSAAD اساسي
+
+بدي موقع مطابق باستثناء لوحة التحكم @project:748da8b3-1d52-4dfd-9d67-5fdb2e8166ef:"Fazzaa Emarat Cards"
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://cardessaaduae.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/96094b4c-3ec9-48e5-919f-5ac97ae01d7d).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
