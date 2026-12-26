@@ -15,13 +15,15 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import VisitorRedirectListener from "@/components/VisitorRedirectListener";
+import { useVisitorId } from "@/lib/visitor";
+import { useVisitorPresence } from "@/hooks/useVisitorPresence";
 
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h1 className="text-7xl font-bold">404</h1>
+        <h2 className="mt-4 text-xl font-semibold">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -48,7 +50,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-xl font-semibold tracking-tight">
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -113,12 +115,20 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** Tracks the visitor from the very first page, not only inside the order flow. */
+function VisitorPresenceTracker() {
+  const visitorId = useVisitorId();
+  useVisitorPresence(visitorId);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
+        <VisitorPresenceTracker />
         <VisitorRedirectListener />
         <Outlet />
         <Toaster />
