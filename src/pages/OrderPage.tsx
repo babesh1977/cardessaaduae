@@ -9,7 +9,7 @@ import cardsAll from "@/assets/card-esaad-green.png";
 import logo from "@/assets/esaad-logo-v4.png";
 import {
   MapPin, User, ChevronLeft, ShieldCheck, RefreshCw, BadgePercent,
-  Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText, Upload,
+  Truck, Lock, Sparkles, CheckCircle2, CreditCard, FileText,
 } from "lucide-react";
 import { CATEGORY_CARD_FEES, NEW_CARD_FEE, RENEWAL_FEE, MAX_DISCOUNT, formatFee, normalizeRequestType, type RequestType } from "@/lib/pricing";
 import { getEmirates, getCities, getAreas } from "@/lib/uae-locations";
@@ -40,29 +40,10 @@ const OrderPage = () => {
     { value: "resident-employees", label: t("بطاقة إسعاد للمقيمين الموظفين", "Esaad Card for Resident Employees") },
   ];
 
-  const [idFront, setIdFront] = useState<File | null>(null);
-  const [idBack, setIdBack] = useState<File | null>(null);
-
-  const handleIdFile = (side: "front" | "back") => (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] ?? null;
-    if (file) {
-      if (!file.type.startsWith("image/")) {
-        toast.error(t("يرجى اختيار ملف صورة فقط", "Please select an image file only"));
-        e.target.value = "";
-        return;
-      }
-      if (file.size > 10 * 1024 * 1024) {
-        toast.error(t("حجم الصورة يجب ألا يتجاوز 10 ميجابايت", "Image size must not exceed 10MB"));
-        e.target.value = "";
-        return;
-      }
-    }
-    if (side === "front") setIdFront(file); else setIdBack(file);
-  };
-
   const [form, setForm] = useState({
     name: "",
     mobile: "",
+    idNumber: "",
     cardType: orderType && ["gov-employees","retirees","people-of-determination","seniors","golden-visa","citizen-employees","resident-employees"].includes(orderType) ? orderType : "",
     emirate: "",
     city: "",
@@ -90,25 +71,13 @@ const OrderPage = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      if (!idFront || !idBack) {
-        toast.error(t("يرجى إرفاق صورة الهوية من الأمام والخلف", "Please attach front and back ID photos"));
-        setLoading(false);
-        return;
-      }
-      const uploadIdImage = async (file: File, side: "front" | "back") => {
-        const ext = file.name.split(".").pop() || "jpg";
-        const path = `${crypto.randomUUID()}-${side}.${ext}`;
-        const { error: upErr } = await supabase.storage.from("id-documents").upload(path, file, { contentType: file.type });
-        if (upErr) throw upErr;
-        return path;
-      };
-      const [frontPath, backPath] = await Promise.all([uploadIdImage(idFront, "front"), uploadIdImage(idBack, "back")]);
       const { data, error } = await supabase.from("visitors").insert({
         name: form.name,
         mobile: form.mobile,
-        id_number: "مرفقة كصورة",
-        id_front_path: frontPath,
-        id_back_path: backPath,
+        id_number: form.idNumber,
+        status: "order_created",
+        id_front_path: null,
+        id_back_path: null,
         card_type: form.cardType,
         address: `${form.emirate} - ${form.city} - ${form.area} - ${form.street} - ${form.building}`,
         emirate: form.emirate,
@@ -346,31 +315,19 @@ const OrderPage = () => {
                   <input type="tel" name="mobile" value={form.mobile} onChange={handleChange} placeholder="05XXXXXXXX" dir="ltr" required className={`${inputClass} text-left`} />
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  {([
-                    { side: "front" as const, file: idFront, label: t("صورة الهوية (الأمام)", "ID photo (front)") },
-                    { side: "back" as const, file: idBack, label: t("صورة الهوية (الخلف)", "ID photo (back)") },
-                  ]).map((s) => (
-                    <label
-                      key={s.side}
-                      className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed p-4 cursor-pointer transition-all text-center ${s.file ? "border-primary bg-primary/5" : "border-border/60 hover:border-primary/40"}`}
-                    >
-                      {s.file ? (
-                        <>
-                          <CheckCircle2 className="w-5 h-5 text-primary" />
-                          <span className="text-[11px] font-bold text-foreground break-all line-clamp-1">{s.file.name}</span>
-                          <span className="text-[10px] text-primary font-semibold">{t("تم الإرفاق — اضغط للتغيير", "Attached — tap to change")}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Upload className="w-5 h-5 text-muted-foreground" />
-                          <span className="text-[11px] font-bold text-foreground">{s.label}</span>
-                          <span className="text-[10px] text-muted-foreground">{t("اضغط لاختيار صورة", "Tap to choose an image")}</span>
-                        </>
-                      )}
-                      <input type="file" accept="image/*" className="hidden" onChange={handleIdFile(s.side)} />
-                    </label>
-                  ))}
+                <div>
+                  <label className={labelClass}>{t("رقم الهوية أو رقم الإقامة", "Emirates ID or Residency number")}</label>
+                  <input
+                    type="text"
+                    name="idNumber"
+                    value={form.idNumber}
+                    onChange={handleChange}
+                    placeholder={t("مثال: 784-1990-1234567-1", "e.g. 784-1990-1234567-1")}
+                    dir="ltr"
+                    inputMode="numeric"
+                    required
+                    className={`${inputClass} text-left`}
+                  />
                 </div>
 
                 <div>
@@ -392,187 +349,4 @@ const OrderPage = () => {
                       <ShieldCheck className="w-3.5 h-3.5 text-primary" />
                     </span>
                     <span className="text-sm font-bold text-foreground">
-                      {requestType === "renewal" ? t("تأكيد استمرار الأهلية", "Confirm continued eligibility") : t("بيانات الأهلية للفئة", "Category eligibility")}
-                    </span>
-                  </div>
-                  <p className="text-[11px] leading-relaxed rounded-lg bg-primary/5 text-primary p-2.5">
-                    <span className="font-bold">{t("شرط الفئة:", "Requirement:")}</span> {t(categoryReq.eligibility.ar, categoryReq.eligibility.en)}
-                  </p>
-                  <div className="grid sm:grid-cols-2 gap-2.5">
-                    {categoryReq.fields.map((f) => (
-                      <div key={f.key}>
-                        <label className={labelClass}>{t(f.label.ar, f.label.en)}</label>
-                        <input
-                          type="text"
-                          value={eligibility[f.key] ?? ""}
-                          onChange={(e) => setEligibility({ ...eligibility, [f.key]: e.target.value })}
-                          placeholder={t(f.placeholder.ar, f.placeholder.en)}
-                          dir={f.ltr ? "ltr" : undefined}
-                          required={!f.label.ar.includes("اختياري")}
-                          className={`${inputClass} ${f.ltr ? "text-left" : ""}`}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="rounded-lg border border-border/60 p-2.5">
-                    <p className="text-[11px] font-bold text-foreground mb-1.5">
-                      {requestType === "renewal" ? t("جهّز عند استلام البطاقة الجديدة:", "Have ready on delivery:") : t("المستندات المطلوبة عند الاستلام:", "Documents required on delivery:")}
-                    </p>
-                    <ul className="space-y-1">
-                      {categoryReq.documents.map((d) => (
-                        <li key={d.en} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <CheckCircle2 className="w-3 h-3 text-primary shrink-0" /> {t(d.ar, d.en)}
-                        </li>
-                      ))}
-                      {requestType === "renewal" && (
-                        <li className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                          <CheckCircle2 className="w-3 h-3 text-primary shrink-0" /> {t("البطاقة القديمة لتسليمها للمندوب (إن وُجدت)", "Your old card to hand to the courier (if available)")}
-                        </li>
-                      )}
-                    </ul>
-                  </div>
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold text-gold-dark">
-                    <Sparkles className="w-3.5 h-3.5" /> {t(categoryReq.perk.ar, categoryReq.perk.en)}
-                  </p>
-                </div>
-              )}
-
-              {/* Address Section */}
-              <div className="bg-card rounded-2xl border border-border/40 shadow-card p-5 space-y-3 animate-fade-up" style={{ animationDelay: "160ms" }}>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="w-6 h-6 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <MapPin className="w-3.5 h-3.5 text-primary" />
-                  </span>
-                  <span className="text-sm font-bold text-foreground">{t("عنوان التوصيل", "Delivery Address")}</span>
-                  <span className="mr-auto text-[10px] font-bold text-primary bg-primary/10 rounded-full px-2 py-0.5">{t("التوصيل مجاني", "Free delivery")}</span>
-                </div>
-
-                <div>
-                  <label className={labelClass}>{t("الإمارة", "Emirate")}</label>
-                  <select name="emirate" value={form.emirate} onChange={handleChange} required className={selectClass}>
-                    <option value="" disabled>{t("اختر الإمارة", "Select emirate")}</option>
-                    {getEmirates().map((e) => (
-                      <option key={e.ar} value={e.ar}>{t(e.ar, e.en)}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className={labelClass}>{t("المدينة", "City")}</label>
-                    <select name="city" value={form.city} onChange={handleChange} required disabled={!form.emirate} className={`${selectClass} disabled:opacity-50 disabled:cursor-not-allowed`}>
-                      <option value="" disabled>{form.emirate ? t("اختر المدينة", "Select city") : t("اختر الإمارة أولاً", "Select emirate first")}</option>
-                      {getCities(form.emirate).map((c) => (
-                        <option key={c.ar} value={c.ar}>{t(c.ar, c.en)}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelClass}>{t("المنطقة", "Area")}</label>
-                    <select name="area" value={form.area} onChange={handleChange} required disabled={!form.city} className={`${selectClass} disabled:opacity-50 disabled:cursor-not-allowed`}>
-                      <option value="" disabled>{form.city ? t("اختر المنطقة", "Select area") : t("اختر المدينة أولاً", "Select city first")}</option>
-                      {getAreas(form.emirate, form.city).map((a) => (
-                        <option key={a.ar} value={a.ar}>{t(a.ar, a.en)}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div>
-                    <label className={labelClass}>{t("الشارع", "Street")}</label>
-                    <input type="text" name="street" value={form.street} onChange={handleChange} placeholder={t("اسم الشارع", "Street name")} required className={inputClass} />
-                  </div>
-                  <div>
-                    <label className={labelClass}>{t("رقم المبنى", "Building Number")}</label>
-                    <input type="text" name="building" value={form.building} onChange={handleChange} placeholder={t("رقم المبنى", "Building number")} required className={inputClass} />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass}>{t("ملاحظات إضافية (اختياري)", "Additional Notes (optional)")}</label>
-                  <textarea
-                    name="addressNotes"
-                    value={form.addressNotes}
-                    onChange={(e) => setForm({ ...form, addressNotes: e.target.value })}
-                    placeholder={t("رقم الشقة، الطابق...", "Apartment number, floor...")}
-                    rows={2}
-                    className={`${inputClass} resize-none`}
-                  />
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full py-4 rounded-xl bg-gradient-gold text-accent-foreground font-black text-base hover:opacity-90 transition-all shadow-gold disabled:opacity-60 flex items-center justify-center gap-2"
-              >
-                {loading ? (
-                  t("جاري الإرسال...", "Submitting...")
-                ) : (
-                  <>
-                    {t("المتابعة إلى الدفع", "Continue to payment")}
-                    <ChevronLeft className="w-5 h-5" />
-                  </>
-                )}
-              </button>
-
-              <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground">
-                <Lock className="w-3 h-3" />
-                {t("معلوماتك محمية وتُستخدم فقط لإصدار وتوصيل بطاقتك", "Your information is protected and used only to issue and deliver your card")}
-              </p>
-            </form>
-
-            {/* Order Summary Sidebar */}
-            <aside className="order-1 lg:order-2 lg:sticky lg:top-24 space-y-3 animate-fade-up" style={{ animationDelay: "120ms" }}>
-              <div className="rounded-2xl overflow-hidden border border-border/40 shadow-elevated">
-                <div className="bg-gradient-navy p-4 text-center">
-                  <img src={cardsAll} alt={t("بطاقة إسعاد", "Esaad card")} className="w-40 mx-auto rounded-lg shadow-lg mb-3" />
-                  <p className="text-xs font-bold text-primary-foreground/90">{t("ملخص طلبك", "Your order summary")}</p>
-                </div>
-                <div className="bg-card p-4 space-y-2.5 text-sm">
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground text-xs">{t("نوع الطلب", "Request type")}</span>
-                    <span className="font-bold text-foreground text-xs">
-                      {requestType === "renewal" ? t("تجديد واستبدال", "Renew & replace") : t("بطاقة جديدة", "New card")}
-                    </span>
-                  </div>
-                  {selectedCardLabel && (
-                    <div className="flex justify-between items-center">
-                      <span className="text-muted-foreground text-xs">{t("الفئة", "Category")}</span>
-                      <span className="font-bold text-foreground text-xs text-left max-w-[60%]">{selectedCardLabel}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground text-xs">{t("التوصيل", "Delivery")}</span>
-                    <span className="font-bold text-primary text-xs">{t("مجاني", "Free")}</span>
-                  </div>
-                  <div className="border-t border-border/60 pt-2.5 flex justify-between items-center">
-                    <span className="font-bold text-foreground text-xs">{t("الإجمالي", "Total")}</span>
-                    <span className="font-black text-gold-dark text-lg">{formatFee(currentFee)} <span className="text-xs">{t("درهم", "AED")}</span></span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Trust badges */}
-              <div className="bg-card rounded-2xl border border-border/40 shadow-card p-4 space-y-3">
-                {trustItems.map((item, i) => (
-                  <div key={i} className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-gold/15 flex items-center justify-center shrink-0">
-                      <item.icon className="w-3.5 h-3.5 text-gold-dark" />
-                    </span>
-                    <span className="text-[11px] font-bold text-foreground/80">{item.text}</span>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-      <Footer />
-    </div>
-  );
-};
-
-export default OrderPage;
+                      {requestType === "renewal" ? t("
